@@ -88,3 +88,12 @@ def test_lint_long_voice_line():
 def test_stats_counts_lines_on_top():
     st = song_stats(load_song("dune_one.json"))
     assert st["top_lines"] == 11  # t, h, w, six voices, y, tone
+
+
+def test_lint_unused_helper():
+    from desmos_music.stats import lint
+    s = one_voice(latex="h\\left(x\\right)")
+    s["helpers"] = {"h": "x", "w": "h\\left(x\\right)", "q": "x"}
+    warns = lint(s)
+    assert "helper 'q' is never used" in warns
+    assert "helper 'w' is never used" in warns and not any("'h'" in w for w in warns)

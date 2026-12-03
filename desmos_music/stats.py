@@ -139,6 +139,12 @@ def lint(song: dict) -> list[str]:
             if 1e-9 < into < loop - 1e-9:
                 warns.append(f"voice '{v['name']}' enters section '{name}' {into:g} beats into its "
                              f"{loop:g}-beat phrase; set \"offset\": {start:g} to start it from the top")
+    helpers = song.get("helpers", {})
+    used_in = [v.get("latex", "") + str(v.get("env", "")) for v in song["voices"]] + list(helpers.values())
+    for name, own in helpers.items():
+        call = f"{name}\\left("
+        if not any(call in text for text in used_in if text is not own):
+            warns.append(f"helper '{name}' is never used")
     from .pretty import latex_to_text
     for e in build_state(song)["expressions"]["list"]:
         latex = e.get("latex", "")
