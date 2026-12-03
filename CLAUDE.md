@@ -35,6 +35,7 @@ Our reading of it is that `y` is pitch in octaves (that's why the denominators a
 - Desmos `\min(a,b,c)` accepts multiple args. Never join LaTeX factors as `\cdot` + letter (`\cdotm` breaks); use `\cdot ` with a space.
 - Piecewise takes the first matching branch, so drum hits are cut off at the next hit.
 - **Graph layout must stay like the clip** (owner's request, 2026-12-02): on top only `t`, helpers, one `v_name(x)` line per track, one `y=[...]` line and one `tone(B·2^{F(t)}·K, G(t))` line; everything else in one collapsed `settings` folder. Collapsed folders still draw and sound.
+- Desmos `join()` needs **at least two** arguments (`join(H_a)` is an error), and keeps list lengths stable: `join(W·f(x), …)` with `f` undefined still gives undefined entries in the right slots.
 - `tone()` takes lists: one oscillator per entry, and an undefined entry (`0/0`) is silent on its own while the others play (checked via Web Audio gain nodes, 2026-12-02). Melodies are `P_name` lists of semitones; drums use `h_name` = time since the last hit, with swung grid cells starting on the late hits.
 - The clip-style layout was checked against the old one in Desmos: identical pitch and tone frequency/gain for all 11 songs at ~500 samples each (2026-12-02).
 - `calc.setState()` silently disconnects every `HelperExpression`. Re-create helpers after each setState (see `setGraph` in web/index.html).
