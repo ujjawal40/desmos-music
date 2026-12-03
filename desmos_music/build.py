@@ -236,6 +236,15 @@ def _grid(times: list[float]) -> float | None:
     return g / den if g else None
 
 
+def _period(items: list) -> int:
+    """Length of the shortest block that the list repeats (the whole list if none)."""
+    n = len(items)
+    for k in range(1, n):
+        if n % k == 0 and all(items[i] == items[i % k] for i in range(n)):
+            return k
+    return n
+
+
 def _index(u: str, s: float) -> str:
     """List index of the grid cell that time u falls in (Desmos lists start at 1)."""
     if s == 1:
@@ -272,6 +281,9 @@ def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: flo
         if glide > 0 and prev is not None and abs(prev[1] - start) < 1e-9 and prev[2] != p and k0 < n:
             bend[k0] = prev[2] - p
         prev = (start, end, p)
+    if loop:  # a phrase that repeats inside its loop is written once
+        k = _period(list(zip(pitch, bend)))
+        pitch, bend, loop = pitch[:k], bend[:k], k * s
     if loop and None not in pitch and len(set(pitch)) == 1 and not any(bend):
         return _octaves(pitch[0]), []  # one held note: just a number, like v_drone = -1
     u = _clock(loop, offset)

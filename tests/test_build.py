@@ -228,3 +228,9 @@ def test_held_note_is_just_a_number():
     assert get(ls, "v_{a}") == "v_{a}\\left(x\\right)=-1"
     assert get(latexes(build_state(song(seq="C4:4"))), "v_{a}").endswith("\\frac{3}{12}")
     assert not any(l.startswith("P_{a}") for l in ls)
+
+
+def test_repeating_phrase_is_written_once():
+    ls = latexes(build_state(song(seq="A3 C4 A3 C4 A3 C4", step=0.5)))
+    assert get(ls, "P_{a}") == "P_{a}=\\left[0,3\\right]"
+    assert "\\operatorname{mod}\\left(x,1\\right)" in get(ls, "v_{a}")
