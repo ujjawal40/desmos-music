@@ -470,6 +470,9 @@ def validate(song: dict) -> None:
     if song.get("curves", "one") not in ("one", "voice"):
         raise SongError(f"'curves' must be 'one' (the clip: one line) or 'voice' (a coloured line each), "
                         f"got {song['curves']!r}")
+    for key in ("window", "bpm", "time_scale", "length"):
+        if key in song and not (_is_num(song[key]) and song[key] > 0):
+            raise SongError(f"'{key}' must be a positive number, got {song[key]!r}")
     if song.get("note", "settings") not in ("top", "settings"):
         raise SongError(f"'note' must be 'top' or 'settings', got {song['note']!r}")
     helpers = song.get("helpers", {})

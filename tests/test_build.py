@@ -286,3 +286,11 @@ def test_note_can_sit_on_top():
 def test_color_must_be_hex():
     with pytest.raises(SongError, match="color"):
         build_state(song(latex="0", color="orange"))
+
+
+@pytest.mark.parametrize("key,bad", [("window", 0), ("bpm", "fast"), ("length", -4), ("time_scale", None)])
+def test_song_numbers_must_be_positive(key, bad):
+    s = song(latex="0")
+    s[key] = bad
+    with pytest.raises(SongError, match=key):
+        build_state(s)
