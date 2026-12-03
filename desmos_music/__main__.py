@@ -6,6 +6,7 @@
   python -m desmos_music stats [songs...]        duration, tone count, ranges, warnings
   python -m desmos_music import-midi FILE.mid    convert a MIDI file into songs/<name>.json
   python -m desmos_music watch                   rebuild songs whenever they change
+  python -m desmos_music explain SONG [--all]    print the graph's lines as plain text
 """
 
 import argparse
@@ -193,6 +194,40 @@ def cmd_import_midi(argv) -> int:
     return 0
 
 
+def cmd_explain(argv) -> int:
+    from .build import build_state
+    from .pretty import latex_to_text
+
+    p = argparse.ArgumentParser(prog="desmos_music explain")
+    p.add_argument("songs", nargs="+", type=Path)
+    p.add_argument("--all", action="store_true", help="also print the settings folder")
+    args = p.parse_args(argv)
+    for path in args.songs:
+        try:
+            song = load_song(path)
+            items = build_state(song)["expressions"]["list"]
+        except SongError as e:
+            print(f"{path}: {e}", file=sys.stderr)
+            return 1
+        print(f"\n{song['title']}  ({path})\n")
+        for e in items:
+            inside = "folderId" in e
+            if e["type"] == "folder":
+                if args.all:
+                    print(f"\n  [{e['title']}]")
+                continue
+            if inside and not args.all:
+                continue
+            pad = "    " if inside else "  "
+            if e["type"] == "text":
+                print(pad + e["text"].splitlines()[0])
+            else:
+                print(pad + latex_to_text(e["latex"]))
+        if not args.all:
+            print("\n  (settings folder hidden; --all shows it)")
+    return 0
+
+
 def rebuild_changed(seen: dict, out: Path = Path("build")) -> list[Path]:
     """Build every song whose mtime changed since `seen` (updated in place)."""
     changed = []
@@ -232,6 +267,8 @@ def main(argv=None) -> int:
         return cmd_import_midi(argv[1:])
     if argv and argv[0] == "watch":
         return cmd_watch(argv[1:])
+    if argv and argv[0] == "explain":
+        return cmd_explain(argv[1:])
     p = argparse.ArgumentParser(prog="desmos_music", description="Build Desmos music graphs from song files.")
     p.add_argument("songs", nargs="*", type=Path, help="song JSON files (default: songs/*.json)")
     p.add_argument("-o", "--out", type=Path, default=Path("build"), help="output folder")

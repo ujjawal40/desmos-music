@@ -119,3 +119,13 @@ def test_version_matches_pyproject():
     import desmos_music
     pyproject = (ROOT / "pyproject.toml").read_text()
     assert re.search(r'^version = "(.+)"', pyproject, re.M).group(1) == desmos_music.__version__
+
+
+def test_explain_prints_the_lines_as_text(capsys):
+    from conftest import ROOT
+    assert main(["explain", str(ROOT / "songs" / "dune_one.json")]) == 0
+    out = capsys.readouterr().out
+    assert "h(x) = mod(x/2, 1)" in out and "tone(B·2^F(t)·K, G(t))" in out
+    assert "B = 220" not in out  # settings hidden by default
+    assert main(["explain", "--all", str(ROOT / "songs" / "dune_one.json")]) == 0
+    assert "B = 220" in capsys.readouterr().out
