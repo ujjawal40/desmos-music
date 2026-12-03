@@ -49,6 +49,8 @@ def latex_to_text(s: str) -> str:
             num, i = _group(s, i + 5)
             den, i = _group(s, i)
             out.append(f"{_wrap(latex_to_text(num))}/{_wrap(latex_to_text(den))}")
+            if i < len(s) and (s[i].isalpha() or s[i] == "\\" and not s.startswith(("\\right", "\\le", "\\ge", "\\cdot"), i)):
+                out.append("·")  # 0.35/12·sin(6πx), not 0.35/12sin(6πx)
             continue
         if s.startswith("\\operatorname", i):
             name, i = _group(s, i + 13)

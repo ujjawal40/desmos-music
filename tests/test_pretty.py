@@ -17,6 +17,8 @@ from desmos_music.pretty import latex_to_text
     ("\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)",
      "tone(B·2^F(t)·K, G(t))"),
     ("y=\\frac{a+b}{c}", "y = (a + b)/c"),
+    ("y=\\frac{0.35}{12}\\sin\\left(6\\pi x\\right)", "y = 0.35/12·sin(6πx)"),
+    ("y=\\frac{a}{2}x", "y = a/2·x"),
     ("y=\\frac{\\operatorname{mod}\\left(x,16\\right)}{8}", "y = mod(x, 16)/8"),
 ])
 def test_latex_to_text(latex, text):
