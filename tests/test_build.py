@@ -294,3 +294,9 @@ def test_song_numbers_must_be_positive(key, bad):
     s[key] = bad
     with pytest.raises(SongError, match=key):
         build_state(s)
+
+
+@pytest.mark.parametrize("bad", [{"gain": 1.5}, {"gain": "loud"}, {"gain": -0.1}, {"muted": "yes"}])
+def test_gain_and_muted_are_checked(bad):
+    with pytest.raises(SongError, match="gain|muted"):
+        build_state(song(latex="0", **bad))

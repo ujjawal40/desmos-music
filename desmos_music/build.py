@@ -498,6 +498,10 @@ def validate(song: dict) -> None:
             raise SongError(f"voice '{name}' needs exactly one of {', '.join(KINDS)}")
         _check_pairs(v, "vibrato", name, single=True)
         _check_pairs(v, "dynamics", name)
+        if "gain" in v and not (_is_num(v["gain"]) and 0 <= v["gain"] <= 1):
+            raise SongError(f"voice '{name}': gain must be a number from 0 to 1, got {v['gain']!r}")
+        if "muted" in v and not isinstance(v["muted"], bool):
+            raise SongError(f"voice '{name}': muted must be true or false, got {v['muted']!r}")
         if "color" in v and not COLOR_RE.match(str(v["color"])):
             raise SongError(f"voice '{name}': color must look like #c47f1a, got {v['color']!r}")
 
