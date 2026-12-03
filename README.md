@@ -11,11 +11,12 @@ Inspired by [@measure_plan's "Dune soundtrack on a graphing calculator"](https:/
 | Time | `x` on the graph; a ticker moves the playhead `t` forward |
 | Pitch | each voice is `v_name(x)`, in **octaves** relative to base frequency `B` (1/12 = semitone, 7/12 = fifth) |
 | Rhythm | clocks like `h(x) = mod(x/2, 1)`, plus piecewise `{condition: value}`. Where a voice is undefined, it's silent. |
-| Drums | fast exponential pitch drops, e.g. kick `1.5e^(−14h) − 2.1` |
-| Sound | `tone(B·2^(v_name(t)), gain·mute)` for each voice |
-| Visuals | each curve scrolls left into the playhead at `x = 0` |
+| Melodies | a list of semitones read at the playhead: `P = [0,0,0,1,…]`, `v(x) = P[floor(mod(x,16))+1]/12`. A rest is `0/0`. |
+| Drums | fast exponential pitch drops, e.g. kick `{h < 1: −1.9 + 1.2e^(−4h)}`, where `h` is the time since the last hit |
+| Sound | one line: `tone(B·2^F(t)·K, G(t))`, where `F`, `K`, `G` list every voice's pitch, harmonic and gain |
+| Visuals | one line: `y = [v_a(x+t), v_b(x+t), …]` scrolls every curve into the playhead at `x = 0` |
 
-Each generated graph includes sliders for tempo (`S`), base pitch (`B`), visible window (`L`), and mute/gain for every voice (`m_name`, `g_name`).
+The graph looks like the clip: on top only `t`, your helpers, one line per voice, the `y = […]` line and the `tone(…)` line. Everything else sits in one collapsed **settings** folder: tempo (`S`), base pitch (`B`), visible window (`L`), a gain slider per voice (`g_name`, 0 = muted), the note lists and the envelopes.
 
 ## Quick start
 
@@ -112,12 +113,17 @@ Anywhere a pitch goes (`seq` tokens, `notes` third field):
 | `swing` | `0.5` | For `hits`: where off-beats land (0.5 straight, ~0.67 shuffle) |
 | `gain`, `muted`, `color` | `0.3`, `false`, orange | Mixer and look |
 
-Helper names (`"helpers": {"h": ...}`) must be single letters, other than `t x y B S L e`.
+Helper names (`"helpers": {"h": ...}`) must be single letters, other than `t x y B S L e F K G`.
 
 ### What gets generated
 
-For voice `arp`: `v_{arp}(x)` is pitch in octaves (`p_{arp}` holds the ungated pattern when `in` is used), `a_{arp}(x)` is the note envelope, `d_{arp}(x)` is dynamics, and `g_{arp}`/`m_{arp}` are its gain and mute sliders. Chords become `v_{pad1}`, `v_{pad2}`, ..., which share one gain. Each `tone()` is
-`tone(B·2^(v(t))·k, weight·g·m·a(t)·d(t))`.
+For voice `arp`, on top: `v_{arp}(x)`, its pitch in octaves. In the settings folder:
+- `P_{arp}`: its notes, one semitone value per grid step (`D_{arp}` and `i_{arp}` appear when it glides). Phrases that don't fit a grid of at most 256 steps fall back to a piecewise.
+- `O_{arp}`, `A_{arp}`, `h_{arp}` for drums: the time and loudness of the last hit, and the time since it.
+- `a_{arp}(x)`: the note envelope; `d_{arp}(x)`: dynamics; `g_{arp}`: the gain slider.
+- `p_{arp}`: the ungated pattern, only when `in` names sections that don't touch.
+
+Chords become `v_{pad1}`, `v_{pad2}`, ..., which share one gain. Each partial of each voice is one entry in the lists `F` (pitch), `K` (harmonic) and `G` (gain = weight·g·a·d) that the single `tone()` line plays.
 
 ## Importing MIDI
 
