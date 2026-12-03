@@ -48,7 +48,7 @@ PLAYHEAD_ID = "playhead"  # stable id so players can seek with setExpression
 TICK_MS = 50  # ticker step; Desmos fires roughly every 20ms at best
 RESERVED_HELPERS = {"t", "x", "y", "B", "S", "L", "e", "F", "K", "G"}  # F, K, G feed tone()
 KINDS = ("latex", "notes", "seq", "hits", "shepard")
-SONG_KEYS = {"title", "description", "base", "base_hz", "key", "bpm", "time_scale", "window",
+SONG_KEYS = {"title", "description", "curves", "base", "base_hz", "key", "bpm", "time_scale", "window",
              "length", "sections", "helpers", "voices", "comment"}
 VOICE_KEYS = set(KINDS) | {"name", "key", "step", "loop", "offset", "in", "env", "timbre", "detune",
                            "glide", "vibrato", "transpose", "swing", "arp", "arp_step", "dynamics", "drum", "gain", "muted", "color", "comment"}
@@ -466,6 +466,9 @@ def validate(song: dict) -> None:
         if key not in song:
             raise SongError(f"song is missing '{key}'")
     _check_keys(song, SONG_KEYS, "song")
+    if song.get("curves", "one") not in ("one", "voice"):
+        raise SongError(f"'curves' must be 'one' (the clip: one line) or 'voice' (a coloured line each), "
+                        f"got {song['curves']!r}")
     helpers = song.get("helpers", {})
     for name in helpers:
         if len(name) != 1 or not name.isalpha() or name in RESERVED_HELPERS:
@@ -587,8 +590,8 @@ def build_state(song: dict) -> dict:
             if tr.amp:
                 expr(f"a_{{{tr.name}}}\\left(x\\right)={tr.amp}", settings, hidden=True)
             if not v.get("muted"):  # a muted voice stays defined but isn't drawn
-                curves.append(f"v_{{{tr.name}}}\\left(x+t\\right)")
-                dots.append(f"v_{{{tr.name}}}\\left(t\\right)")
+                curves.append((n, tr.color, f"v_{{{tr.name}}}\\left(x+t\\right)"))
+                dots.append((n, tr.color, f"v_{{{tr.name}}}\\left(t\\right)"))
             for mult, cents, weight in _partials(v):
                 weight *= tr.share
                 f = f"v_{{{tr.name}}}\\left(x\\right)"
@@ -606,7 +609,18 @@ def build_state(song: dict) -> dict:
     def lst(items: list[str]) -> str:
         return "\\left[" + ",".join(items) + "\\right]"
 
-    expr(f"y={lst(curves)}\\left\\{{-L<x<0\\right\\}}", top, color=color, lineWidth="3")
+    def one(items: list[str]) -> str:
+        return items[0] if len(items) == 1 else lst(items)
+
+    if song.get("curves", "one") == "voice":  # one coloured line per voice
+        groups = {}
+        for n, c, latex in curves:
+            groups.setdefault(n, (c, []))[1].append(latex)
+        for c, items in groups.values():
+            expr(f"y={one(items)}\\left\\{{-L<x<0\\right\\}}", top, color=c, lineWidth="3")
+    else:  # the clip: every curve from one line
+        expr(f"y={lst([c for _, _, c in curves])}\\left\\{{-L<x<0\\right\\}}", top,
+             color=color, lineWidth="3")
     expr("\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)", top)
 
     # --- Settings: tempo, mix and the plumbing behind the lines above -----
@@ -631,7 +645,14 @@ def build_state(song: dict) -> dict:
     expr(f"F\\left(x\\right)={lst(freqs)}", settings, hidden=True)
     expr(f"K={lst(mults)}", settings)
     expr(f"G\\left(x\\right)={lst(gains)}", settings, hidden=True)
-    expr(f"\\left(0,{lst(dots)}\\right)", settings, color=color, pointSize="12")
+    if song.get("curves", "one") == "voice":
+        groups = {}
+        for n, c, latex in dots:
+            groups.setdefault(n, (c, []))[1].append(latex)
+        for c, items in groups.values():
+            expr(f"\\left(0,{one(items)}\\right)", settings, color=c, pointSize="12")
+    else:
+        expr(f"\\left(0,{lst([d for _, _, d in dots])}\\right)", settings, color=color, pointSize="12")
     expr("x=0", settings, color="#888888", lineStyle="DASHED", lineOpacity="0.4")
     for sname, (a, _) in sections.items():
         expr(f"\\left({_fmt(a)}-t,2.6\\right)", settings, color="#888888", label=sname,

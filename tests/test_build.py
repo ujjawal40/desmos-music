@@ -261,3 +261,13 @@ def test_voice_in_every_section_has_no_condition():
     s = song(latex="0", **{"in": ["a", "b"]})
     s["sections"] = [["a", 0, 8], ["b", 8, 16]]
     assert get(latexes(build_state(s)), "v_{a}") == "v_{a}\\left(x\\right)=0"
+
+
+def test_curves_can_be_one_coloured_line_per_voice():
+    s = {"title": "x", "base": "A3", "curves": "voice", "voices": [
+        {"name": "a", "seq": "A3+C4", "color": "#111111"}, {"name": "b", "latex": "0", "color": "#222222"}]}
+    lines = [e for e in build_state(s)["expressions"]["list"] if e.get("latex", "").startswith("y=")]
+    assert [e["color"] for e in lines] == ["#111111", "#222222"]
+    assert lines[0]["latex"].startswith("y=\\left[v_{a1}") and lines[1]["latex"].startswith("y=v_{b}")
+    with pytest.raises(SongError, match="curves"):
+        build_state({**s, "curves": "rainbow"})
