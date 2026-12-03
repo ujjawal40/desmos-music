@@ -138,6 +138,9 @@
       setGraph(next);
       if (Number.isFinite(t)) calc.setExpression({ id: 'playhead', latex: `t=${t}` });
     }, 1000);
+    const live = document.getElementById('live');
+    live.checked = localStorage.getItem('desmos-music:live') === '1';
+    live.onchange = () => localStorage.setItem('desmos-music:live', live.checked ? '1' : '0');
     document.getElementById('load').onclick = load;
     window.calc = calc;
     init();
