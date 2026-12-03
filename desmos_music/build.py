@@ -75,6 +75,11 @@ def _frac(num: float, den: int = 12) -> str:
     return f"\\frac{{{_fmt(num)}}}{{{den}}}"
 
 
+def _octaves(semis: float) -> str:
+    """Semitones -> octaves the way you'd write them: -1 for an octave down, else n/12."""
+    return _fmt(semis / 12) if float(semis / 12).is_integer() else _frac(semis)
+
+
 def _clock(loop: float | None, offset: float = 0) -> str:
     x = f"x-{_fmt(offset)}" if offset else "x"
     if loop:
@@ -267,6 +272,8 @@ def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: flo
         if glide > 0 and prev is not None and abs(prev[1] - start) < 1e-9 and prev[2] != p and k0 < n:
             bend[k0] = prev[2] - p
         prev = (start, end, p)
+    if loop and None not in pitch and len(set(pitch)) == 1 and not any(bend):
+        return _octaves(pitch[0]), []  # one held note: just a number, like v_drone = -1
     u = _clock(loop, offset)
     idx = _index(u, s)
     data = [f"P_{{{name}}}={_list(pitch)}"]

@@ -221,3 +221,10 @@ def test_muted_voice_has_zero_gain():
     ls = latexes(build_state(s))
     assert "g_{a}=0" in ls
     assert "v_{a}" not in get(ls, "y=") and "v_{b}" in get(ls, "y=")  # not drawn either
+
+
+def test_held_note_is_just_a_number():
+    ls = latexes(build_state(song(seq="A2:4")))
+    assert get(ls, "v_{a}") == "v_{a}\\left(x\\right)=-1"
+    assert get(latexes(build_state(song(seq="C4:4"))), "v_{a}").endswith("\\frac{3}{12}")
+    assert not any(l.startswith("P_{a}") for l in ls)
