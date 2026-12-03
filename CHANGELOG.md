@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 — 2026-12-02
 
 ### Clip-style graphs
 - Graphs now look like the @measure_plan clip: on top only `t`, helpers, one line per voice, one `y = […]` line and one `tone(…)` line. Arrakis went from 81 expressions in 5 open folders to 10 lines plus one collapsed `settings` folder.
