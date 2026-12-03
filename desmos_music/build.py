@@ -80,6 +80,13 @@ def _octaves(semis: float) -> str:
     return _fmt(semis / 12) if float(semis / 12).is_integer() else _frac(semis)
 
 
+def _plus(a: str, b: str) -> str:
+    """a + b, written a-1 rather than a+-1."""
+    if b.startswith("\\frac{-"):
+        return f"{a}-\\frac{{{b[7:]}"
+    return f"{a}{b}" if b.startswith("-") else f"{a}+{b}"
+
+
 def _clock(loop: float | None, offset: float = 0) -> str:
     x = f"x-{_fmt(offset)}" if offset else "x"
     if loop:
@@ -566,7 +573,7 @@ def build_state(song: dict) -> dict:
                 expr(d, settings, hidden=True)
             body = tr.pitch
             if v.get("transpose"):
-                body = f"{body}+{_frac(float(v['transpose']))}"
+                body = _plus(body, _octaves(float(v["transpose"])))
             if vib:
                 rate, depth = vib
                 body = f"{body}+{_frac(depth)}\\sin\\left({_fmt(2 * rate)}\\pi x\\right)"

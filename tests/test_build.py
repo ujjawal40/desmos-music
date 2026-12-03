@@ -147,7 +147,10 @@ def test_song_key_enables_degrees_and_voice_key_overrides():
 def test_transpose_shifts_any_voice_kind():
     for kind in ({"latex": "0"}, {"seq": "A3"}, {"hits": "x"}):
         v = next(l for l in latexes(build_state(song(transpose=-12, **kind))) if l.startswith("v_{a}"))
-        assert v.endswith("+\\frac{-12}{12}")
+        assert v.endswith("-1")
+    v = get(latexes(build_state(song(latex="0", transpose=-5))), "v_{a}")
+    assert v.endswith("0-\\frac{5}{12}")
+    assert get(latexes(build_state(song(latex="0", transpose=7))), "v_{a}").endswith("0+\\frac{7}{12}")
 
 
 def test_ghost_notes_get_an_amplitude_curve_even_without_env():
