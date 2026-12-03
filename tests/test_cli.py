@@ -150,3 +150,12 @@ def test_explain_reports_a_broken_song(in_tmp, capsys):
     (in_tmp / "bad.json").write_text('{"title": "x", "voices": [{"name": "a", "latex": "0", "gain": 3}]}')
     assert main(["explain", "bad.json"]) == 1
     assert "gain must be a number from 0 to 1" in capsys.readouterr().err
+
+
+def test_watch_prints_lint_warnings_for_changed_songs(in_tmp, capsys):
+    from desmos_music.__main__ import rebuild_changed
+    (in_tmp / "songs").mkdir()
+    (in_tmp / "songs" / "low.json").write_text(
+        '{"title": "x", "base": "A3", "voices": [{"name": "a", "latex": "-5"}]}')
+    rebuild_changed({})
+    assert "! low.json: voice 'a' reaches" in capsys.readouterr().out

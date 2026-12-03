@@ -253,7 +253,10 @@ def rebuild_changed(seen: dict, out: Path = Path("build")) -> list[Path]:
         if seen.get(path) != mtime:
             seen[path] = mtime
             changed.append(path)
-            build_all([path], out)
+            if build_all([path], out) == 0:
+                from .stats import lint
+                for w in lint(load_song(path)):  # warn on save, not only in `stats`
+                    print(f"  ! {path.name}: {w}")
     return changed
 
 
