@@ -144,3 +144,9 @@ def test_new_clip_style_is_hand_written_and_lint_clean(in_tmp):
     song = json.loads((in_tmp / "songs" / "mine.json").read_text())
     assert set(song["helpers"]) == {"h", "w"} and all("latex" in v for v in song["voices"])
     assert lint(song) == []
+
+
+def test_explain_reports_a_broken_song(in_tmp, capsys):
+    (in_tmp / "bad.json").write_text('{"title": "x", "voices": [{"name": "a", "latex": "0", "gain": 3}]}')
+    assert main(["explain", "bad.json"]) == 1
+    assert "gain must be a number from 0 to 1" in capsys.readouterr().err
