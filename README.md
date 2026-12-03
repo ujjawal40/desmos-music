@@ -22,10 +22,11 @@ The graph looks like the clip: on top only `t`, your helpers, one line per voice
 
 ```bash
 python -m desmos_music serve       # build every song, serve http://localhost:8000/web/ (--port N)
-python -m desmos_music new my_song --style dune   # or interstellar / basic
+python -m desmos_music new my_song --style dune   # or clip / interstellar / basic
 python -m desmos_music             # just build songs/*.json into build/
 python -m desmos_music watch       # rebuild on save (tick "live" in the player)
 python -m desmos_music stats       # duration, tone count, frequency ranges, warnings
+python -m desmos_music explain songs/dune_one.json   # the graph's lines as plain text (--all: settings too)
 python -m desmos_music import-midi tune.mid   # MIDI -> songs/tune.json
 python -m pytest -q                # tests
 ```
@@ -40,7 +41,9 @@ Songs included:
 | `tesseract` | Original Interstellar-style piece in E minor: 3+3+2 clock, organ "pulse" arpeggio, never-ending Shepard rise, bell coda |
 | `docking` | Original high-tension piece in C minor: driving organ pulse, octave bass, fast Shepard rise, taiko, final locked chord |
 | `sietch` | Original Dune-style piece in D double-harmonic: falling Shepard wind, chant with ghost notes, swung taiko, braam, wail |
-| `tutorial_1`…`tutorial_5` | One idea each: drone → melody → chords/arpeggio → drums → sections and dynamics |
+| `harvester` | Original Dune-style piece **written by hand like the clip**: three clocks and one short formula per voice (drone, Phrygian sway, machine pulse, half-step howl, engine whine) |
+| `slingshot` | Original Interstellar-style piece **written by hand**: a chord counter indexes root and third lists, and one formula plays the whole organ arpeggio |
+| `tutorial_1`…`tutorial_6` | One idea each: drone → melody → chords/arpeggio → drums → sections and dynamics → writing it by hand like the clip |
 
 You can open a result in one of two ways:
 
@@ -59,6 +62,9 @@ Time is in **beats** (set `bpm`), pitch is in note names or semitones, and every
   "base": "A3",            // B = this note's frequency (or "base_hz": 220)
   "bpm": 72,               // or "time_scale": units per second
   "window": 8,             // beats of history drawn behind the playhead
+  "curves": "one",         // "one" y=[...] line like the clip, or "voice" for a coloured line each
+  "note": "settings",      // where the title/description note goes: "settings" or "top"
+  "helpers": {"h": "\\operatorname{mod}\\left(x,1\\right)"},   // your own clocks, used by latex voices
   "sections": [            // optional; the playhead loops at the end of the last section
     {"name": "intro", "start": 0, "end": 16},
     {"name": "main",  "start": 16, "end": 48}
@@ -136,10 +142,11 @@ Chords become `v_{pad1}`, `v_{pad2}`, ..., which share one gain. Each partial of
 
 ## Player
 
-`python -m desmos_music serve` opens a song picker with ▶/⏸ (or Space), ⏮ restart, a beat/section readout and a **Copy for desmos.com** button. Tick **live** while `watch` runs to hot-reload the graph on every save without losing the playhead.
+`python -m desmos_music serve` opens a song picker with ▶/⏸ (or Space; pressing Play also unmutes Desmos), ⏮ restart (or R), **⚙ settings** to open the settings folder, a beat/section readout, the song's description, and a **Copy for desmos.com** button. Tick **live** while `watch` runs to hot-reload the graph on every save without losing the playhead.
 
 ## Known limits
 
 - The Desmos ticker fires about every 20–50 ms, so timing isn't sample-accurate. That matters most for fast drums.
 - `tone()` plays only sine waves. Richer timbres come from stacking several voices (overtones, detuning).
-- Many voices × timbre partials means many `tone()` calls (≈20–25 in the bundled songs). Keep it moderate if playback stutters.
+- Many voices × timbre partials means many tones in the `tone()` list (≈20–30 in the bundled songs). Keep it moderate if playback stutters.
+- With `"curves": "one"` (the clip's look) every curve has the same colour.
