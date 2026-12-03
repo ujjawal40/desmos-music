@@ -42,6 +42,7 @@ Our reading of it is that `y` is pitch in octaves (that's why the denominators a
 - `calc.setState()` silently disconnects every `HelperExpression`. Re-create helpers after each setState (see `setGraph` in web/index.html).
 - The playhead slider has the stable id `playhead`, so seek with `calc.setExpression({id: 'playhead', latex: 't=…'})`.
 - Desmos starts every graph with tones **muted** (global speaker button `.dcg-global-mute-button.dcg-is-muted` above the expression list). It ignores `.click()`; dispatching pointerdown/mousedown/pointerup/mouseup unmutes it, and it stays unmuted across `setState`. The player does this inside the Play click so the browser lets audio start. Checked 2026-11-25: after one Play click the AudioContext is `running` and tone oscillators start (no human has listened yet).
+- Checked 2026-12-02 in Desmos (API v1.11): all 14 bundled songs load with zero errors; the 11 older ones give identical pitch and F/K/G values to the first clip-style build at ~500 samples each; the cookbook's hand-written `latex` snippets parse. Lists inside helpers (`r(x)=[0,-4,-7,-5][c(x)]`) and list literals with expressions (`[0,m(x),7,12][…]`) work. Harvester plays through the player with the AudioContext running and no console errors.
 - `web/index.html` must fit a narrow window: the header wraps and `#calc` fills the rest. A fixed-height header pushed Play off-screen.
 
 ## Roadmap / ideas (not built yet)
