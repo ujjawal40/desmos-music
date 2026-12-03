@@ -4,8 +4,12 @@ Model (same as the @measure_plan demo):
   * x is time. A ticker advances the playhead variable t.
   * Each voice is a function v_name(x) returning pitch in OCTAVES relative
     to the base frequency B (so 1/12 = one semitone, 7/12 = a fifth).
-  * The graph draws each voice's curve scrolling past the playhead, and a
-    tone() expression plays it: tone(B * 2^(v_name(t)) * k, gain).
+  * One y = [...] line draws every voice's curve scrolling past the playhead,
+    and one tone() line plays them all: tone(B * 2^F(t) * K, G(t)), where
+    F, K and G are lists (pitch, harmonic multiple, gain) with an entry per
+    partial of each voice.
+  * Phrases are written like you'd write them by hand: a list of semitones
+    read at the playhead (P_name), drums as time since the last hit (h_name).
   * Where a voice is undefined (a piecewise with no matching branch), it is
     silent and nothing is drawn — that's how rhythm/gating works.
 
@@ -17,8 +21,10 @@ from __future__ import annotations
 
 import difflib
 import json
+import math
 import re
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 
 from .music import (
@@ -40,7 +46,7 @@ from .music import (
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*$")
 PLAYHEAD_ID = "playhead"  # stable id so players can seek with setExpression
 TICK_MS = 50  # ticker step; Desmos fires roughly every 20ms at best
-RESERVED_HELPERS = {"t", "x", "y", "B", "S", "L", "e"}
+RESERVED_HELPERS = {"t", "x", "y", "B", "S", "L", "e", "F", "K", "G"}  # F, K, G feed tone()
 KINDS = ("latex", "notes", "seq", "hits", "shepard")
 SONG_KEYS = {"title", "description", "base", "base_hz", "key", "bpm", "time_scale", "window",
              "length", "sections", "helpers", "voices", "comment"}
@@ -141,27 +147,6 @@ def _melody_env_latex(evs: list[tuple], u: str, env: dict) -> str:
     return _piecewise(branches)
 
 
-def _drum_latex(hits: list[Hit], u: str, loop, drum: dict) -> tuple[str, str]:
-    top, bottom, decay, ln = (float(drum[k]) for k in ("top", "bottom", "decay", "len"))
-    pitch, amp = [], []
-    for i, h in enumerate(hits):
-        # A hit is cut off by the next one (or the loop end): Desmos takes
-        # the first matching branch, so overlaps would hide later hits.
-        end = h.start + ln
-        if i + 1 < len(hits):
-            end = min(end, hits[i + 1].start)
-        if loop:
-            end = min(end, float(loop))
-        cond = _cond(u, h.start, end)
-        since = f"{u}-{_fmt(h.start)}"
-        if top and decay:
-            pitch.append(f"{cond}:{_fmt(bottom)}+{_fmt(top)}e^{{-{_fmt(decay)}\\left({since}\\right)}}")
-        else:
-            pitch.append(f"{cond}:{_fmt(bottom + top)}")
-        amp.append(f"{cond}:{_fmt(h.amp)}\\left(1-\\frac{{{since}}}{{{_fmt(ln)}}}\\right)")
-    return _piecewise(pitch), _piecewise(amp)
-
-
 def _dynamics_latex(points: list) -> str:
     pts = sorted((float(a), float(b)) for a, b in points)
     if not pts:
@@ -179,16 +164,21 @@ def _dynamics_latex(points: list) -> str:
 
 # --- song -> tracks ---------------------------------------------------------
 
+MAX_GRID = 256  # longest note list we write; longer phrases fall back to piecewise
+UNDEF = "\\frac{0}{0}"  # a rest: Desmos treats it as undefined, so the tone is silent
+
+
 @dataclass
 class Track:
-    """One sounding line: one pitch function, one or more tone() calls."""
-    name: str            # subscript for v_/p_/a_
-    ctrl: str            # subscript for g_/m_/d_ (shared by chord voices)
+    """One sounding line: one pitch function, one or more entries in the tone list."""
+    name: str            # subscript for v_/a_
+    ctrl: str            # subscript for g_/d_ (shared by chord voices)
     pitch: str           # LaTeX in x, octaves vs B
     amp: str | None      # LaTeX in x, 0..1 envelope
     color: str
     share: float = 1.0   # chord voices split the voice's gain
     partials: list = field(default_factory=list)  # [(multiple, cents, weight)]
+    data: list = field(default_factory=list)      # [latex] note lists / helpers it needs
 
 
 def _partials(v: dict) -> list:
@@ -204,6 +194,7 @@ def _partials(v: dict) -> list:
 
 
 def _section_gate(v: dict, sections: dict) -> list[tuple[float, float]] | None:
+    """The spans a voice plays in, with touching spans merged (storm+worm -> one span)."""
     names = v.get("in")
     if names is None:
         return None
@@ -214,7 +205,116 @@ def _section_gate(v: dict, sections: dict) -> list[tuple[float, float]] | None:
         if n not in sections:
             raise SongError(f"voice '{v['name']}' is in unknown section '{n}'")
         spans.append(sections[n])
-    return spans
+    merged: list[list[float]] = []
+    for a, b in sorted(spans):
+        if merged and a <= merged[-1][1] + 1e-9:
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    return [(a, b) for a, b in merged]
+
+
+def _grid(times: list[float]) -> float | None:
+    """Largest step that every time is a multiple of (1/96 resolution), or None."""
+    fr = []
+    for t in times:
+        f = Fraction(t).limit_denominator(96)
+        if abs(float(f) - t) > 1e-9:
+            return None
+        fr.append(f)
+    den = 1
+    for f in fr:
+        den = den * f.denominator // math.gcd(den, f.denominator)
+    g = 0
+    for f in fr:
+        g = math.gcd(g, int(f * den))
+    return g / den if g else None
+
+
+def _index(u: str, s: float) -> str:
+    """List index of the grid cell that time u falls in (Desmos lists start at 1)."""
+    if s == 1:
+        inner = u
+    elif (1 / s).is_integer():
+        inner = f"{_fmt(1 / s)}{u}"
+    else:
+        inner = f"\\frac{{{u}}}{{{_fmt(s)}}}"
+    return f"\\operatorname{{floor}}\\left({inner}\\right)+1"
+
+
+def _list(values) -> str:
+    return "\\left[" + ",".join(UNDEF if v is None else _fmt(v) for v in values) + "\\right]"
+
+
+def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: float):
+    """Write a phrase the way you'd write it by hand: a list of semitones, one
+    per grid step, read at the playhead. Returns (pitch latex, data) or None."""
+    if not evs:
+        return None
+    span = float(loop) if loop else max(e for _, e, *_ in evs)
+    s = _grid([span] + [t for ev in evs for t in ev[:2]])
+    if not s or span / s > MAX_GRID:
+        return None
+    n = round(span / s)
+    pitch: list = [None] * n
+    bend = [0.0] * n
+    prev = None
+    for start, end, p, *_ in evs:
+        k0, k1 = round(start / s), min(n, round(end / s))
+        for k in range(k0, k1):
+            if pitch[k] is None:  # first event wins, like a piecewise
+                pitch[k] = p
+        if glide > 0 and prev is not None and abs(prev[1] - start) < 1e-9 and prev[2] != p and k0 < n:
+            bend[k0] = prev[2] - p
+        prev = (start, end, p)
+    u = _clock(loop, offset)
+    idx = _index(u, s)
+    data = [f"P_{{{name}}}={_list(pitch)}"]
+    if glide > 0 and any(bend):
+        data.append(f"D_{{{name}}}={_list(bend)}")
+        data.append(f"i_{{{name}}}\\left(x\\right)={idx}")
+        i = f"i_{{{name}}}\\left(x\\right)"
+        r = _clock(s, offset)
+        ramp = f"\\max\\left(0,1-\\frac{{{r}}}{{{_fmt(glide)}}}\\right)"
+        return f"\\frac{{P_{{{name}}}\\left[{i}\\right]+D_{{{name}}}\\left[{i}\\right]{ramp}}}{{12}}", data
+    return f"\\frac{{P_{{{name}}}\\left[{idx}\\right]}}{{12}}", data
+
+
+def _drum_as_list(name: str, hits: list[Hit], loop, offset: float, step: float, drum: dict,
+                  delay: float = 0):
+    """A drum the way the clip writes its kick: h = time since the last hit,
+    pitch = bottom + top·e^(-decay·h) while h < len. The hit times live in a list.
+
+    With swing, every second grid cell starts `delay` late, so cells always
+    begin exactly where a hit can land and h is never negative."""
+    top, bottom, decay, ln = (float(drum[k]) for k in ("top", "bottom", "decay", "len"))
+    span = float(loop) if loop else (max(h.start for h in hits) + ln if hits else step)
+    n = math.ceil(span / step - 1e-9)
+    if n > MAX_GRID:
+        raise SongError(f"voice '{name}': drum pattern longer than {MAX_GRID} steps")
+    cell = [k * step + (delay if k % 2 else 0) for k in range(n)]
+    onset: list = [None] * n
+    level: list = [None] * n
+    for h in sorted(hits, key=lambda h: h.start):
+        for k in range(n):
+            if cell[k] >= h.start - 1e-9:
+                onset[k], level[k] = h.start, h.amp
+    u = _clock(loop, offset)
+    if delay:
+        pair = f"\\operatorname{{mod}}\\left({u},{_fmt(2 * step)}\\right)"
+        pairs = u if 2 * step == 1 else f"\\frac{{{u}}}{{{_fmt(2 * step)}}}"
+        idx = (f"2\\operatorname{{floor}}\\left({pairs}\\right)"
+               f"+\\left\\{{{pair}\\ge {_fmt(step + delay)}:2,1\\right\\}}")
+    else:
+        idx = _index(u, step)
+    hx = f"h_{{{name}}}\\left(x\\right)"
+    data = [f"O_{{{name}}}={_list(onset)}",
+            f"A_{{{name}}}={_list(level)}",
+            f"{hx}={u}-O_{{{name}}}\\left[{idx}\\right]"]
+    body = f"{_fmt(bottom)}+{_fmt(top)}e^{{-{_fmt(decay)}{hx}}}" if top and decay else _fmt(bottom + top)
+    pitch = f"\\left\\{{{hx}<{_fmt(ln)}:{body}\\right\\}}"
+    amp = f"A_{{{name}}}\\left[{idx}\\right]\\max\\left(0,1-\\frac{{{hx}}}{{{_fmt(ln)}}}\\right)"
+    return pitch, amp, data
 
 
 def _tracks_for_voice(v: dict, base_hz: float, song_key=None) -> list[Track]:
@@ -234,14 +334,14 @@ def _tracks_for_voice(v: dict, base_hz: float, song_key=None) -> list[Track]:
         return _shepard_tracks(v, offset)
 
     if "hits" in v:
-        hits, length = parse_hits(v["hits"], step, float(v.get("swing", 0.5)))
+        swing = float(v.get("swing", 0.5))
+        hits, length = parse_hits(v["hits"], step, swing)
         loop = v.get("loop", length)
-        u = _clock(loop, offset)
         drum = dict(resolve_preset(v.get("drum", "kick"), DRUMS, "drum"))
         for k in ("top", "bottom", "decay", "len"):
             drum.setdefault(k, DRUMS["kick"][k])
-        pitch, amp = _drum_latex(hits, u, loop, drum)
-        return [Track(name, name, pitch, amp, color)]
+        pitch, amp, data = _drum_as_list(name, hits, loop, offset, step, drum, (swing - 0.5) * 2 * step)
+        return [Track(name, name, pitch, amp, color, data=data)]
 
     if "seq" in v:
         notes, length = parse_seq(v["seq"], step, base_hz, key)
@@ -258,13 +358,14 @@ def _tracks_for_voice(v: dict, base_hz: float, song_key=None) -> list[Track]:
     for i in range(width):
         evs = [(n.start, n.end, n.pitches[i], n.amp) for n in notes if len(n.pitches) > i]
         tname = name if width == 1 else f"{name}{i + 1}"
-        pitch = _melody_latex(evs, u, glide)
+        as_list = _melody_as_list(tname, evs, loop, offset, glide)
+        pitch, data = as_list if as_list else (_melody_latex(evs, u, glide), [])
         amp = None
         if isinstance(env, str) and env not in ENVELOPES:
             amp = env
         elif env_dict or any(e[3] != 1 for e in evs):
             amp = _melody_env_latex(evs, u, env_dict or {})
-        tracks.append(Track(tname, name, pitch, amp, color, share=1 / width))
+        tracks.append(Track(tname, name, pitch, amp, color, share=1 / width, data=data))
     return tracks
 
 
@@ -363,6 +464,13 @@ class _Ids:
 
 
 def build_state(song: dict) -> dict:
+    """Song -> Desmos state, laid out like the @measure_plan clip.
+
+    On top, only the music: the playhead t, the song's helpers, one short line
+    per voice, one y = [...] line that draws every curve and one tone() line
+    that plays them all. Everything else (tempo, mix, note lists, envelopes)
+    sits in a single collapsed "settings" folder at the bottom.
+    """
     validate(song)
     base_hz = base_frequency(song)
     sections = _sections(song)
@@ -377,113 +485,103 @@ def build_state(song: dict) -> dict:
         raise SongError(f"voice names collide after chord expansion: {all_names}")
 
     nid = _Ids()
-    exprs: list[dict] = []
+    top: list[dict] = []
+    settings: list[dict] = []
+    fid = "settings"
 
-    def folder(title: str, collapsed: bool = True) -> str:
-        fid = nid()
-        exprs.append({"type": "folder", "id": fid, "title": title, "collapsed": collapsed})
-        return fid
-
-    def expr(latex: str, folder_id: str | None = None, **extra) -> None:
+    def expr(latex: str, where: list, **extra) -> None:
         e = {"type": "expression", "id": nid(), "latex": latex}
-        if folder_id:
-            e["folderId"] = folder_id
+        if where is settings:
+            e["folderId"] = fid
         e.update(extra)
-        exprs.append(e)
-
-    def note(text: str, folder_id: str | None = None) -> None:
-        e = {"type": "text", "id": nid(), "text": text}
-        if folder_id:
-            e["folderId"] = folder_id
-        exprs.append(e)
+        where.append(e)
 
     window = song.get("window", 8)
-    plan = ""
-    if sections:
-        plan = "\nSections: " + " → ".join(f"{n} ({_fmt(a)}–{_fmt(b)})" for n, (a, b) in sections.items())
-    note(f"{song['title']}\n{song.get('description', '')}{plan}\n"
-         "Press ▶ on the ticker (top of the list), then click the speaker icon above the "
-         "list to unmute (Desmos starts muted).")
+    color = voices[0].get("color", "#c47f1a")
 
-    # --- Controls -------------------------------------------------------
-    c = folder("Controls", collapsed=False)
-    expr("t=0", c, slider={"hardMin": True, "min": "0", "max": _fmt(length or 64)})
-    exprs[-1]["id"] = PLAYHEAD_ID
-    expr(f"B={_fmt(round(base_hz, 4))}", c,
-         slider={"hardMin": True, "hardMax": True, "min": "55", "max": "880"})
-    expr(f"S={_fmt(round(speed, 4))}", c,
-         slider={"hardMin": True, "min": "0.25", "max": _fmt(max(4, round(speed * 2, 2))), "step": "0.05"})
-    expr(f"L={_fmt(window)}", c, slider={"hardMin": True, "min": "1", "max": "32"})
-    for v in voices:
-        n = v["name"]
-        expr(f"m_{{{n}}}={0 if v.get('muted') else 1}", c,
-             slider={"hardMin": True, "hardMax": True, "min": "0", "max": "1", "step": "1"})
-        expr(f"g_{{{n}}}={_fmt(v.get('gain', 0.3))}", c,
-             slider={"hardMin": True, "hardMax": True, "min": "0", "max": "1", "step": "0.01"})
+    # --- On top: the music ----------------------------------------------
+    expr("t=0", top, slider={"hardMin": True, "min": "0", "max": _fmt(length or 64)})
+    top[-1]["id"] = PLAYHEAD_ID
+    for name, latex in song.get("helpers", {}).items():
+        expr(f"{name}\\left(x\\right)={latex}", top, hidden=True)
 
-    # --- Clock helpers --------------------------------------------------
-    helpers = song.get("helpers", {})
-    if helpers:
-        h = folder("Clocks / helpers")
-        for name, latex in helpers.items():
-            expr(f"{name}\\left(x\\right)={latex}", h, hidden=True)
-
-    # --- Voice definitions ---------------------------------------------
-    vf = folder("Voices (pitch in octaves vs B)")
+    curves, dots, freqs, mults, gains = [], [], [], [], []
     for v, tracks in tracks_by_voice:
+        n = v["name"]
         gate = _section_gate(v, sections)
         vib = v.get("vibrato")
+        if v.get("dynamics"):
+            expr(f"d_{{{n}}}\\left(x\\right)={_dynamics_latex(v['dynamics'])}", settings, hidden=True)
         for tr in tracks:
+            for d in tr.data:
+                expr(d, settings, hidden=True)
             body = tr.pitch
             if v.get("transpose"):
                 body = f"{body}+{_frac(float(v['transpose']))}"
             if vib:
                 rate, depth = vib
                 body = f"{body}+{_frac(depth)}\\sin\\left({_fmt(2 * rate)}\\pi x\\right)"
-            if gate:
-                expr(f"p_{{{tr.name}}}\\left(x\\right)={body}", vf, hidden=True)
+            if gate and len(gate) == 1:
+                (a, b), = gate
+                body = _piecewise([f"{_cond('x', a, b)}:{body}"])
+            elif gate:
+                expr(f"p_{{{tr.name}}}\\left(x\\right)={body}", settings, hidden=True)
                 body = _piecewise([f"{_cond('x', a, b)}:p_{{{tr.name}}}\\left(x\\right)" for a, b in gate])
-            expr(f"v_{{{tr.name}}}\\left(x\\right)={body}", vf, hidden=True)
+            expr(f"v_{{{tr.name}}}\\left(x\\right)={body}", top, hidden=True)
             if tr.amp:
-                expr(f"a_{{{tr.name}}}\\left(x\\right)={tr.amp}", vf, hidden=True)
-        if v.get("dynamics"):
-            expr(f"d_{{{v['name']}}}\\left(x\\right)={_dynamics_latex(v['dynamics'])}", vf, hidden=True)
-
-    # --- Visuals: the last L units of each curve, ending at the playhead --
-    g = folder("Graph", collapsed=False)
-    for v, tracks in tracks_by_voice:
-        n = v["name"]
-        for tr in tracks:
-            expr(f"y=v_{{{tr.name}}}\\left(x+t\\right)\\left\\{{-L<x<0\\right\\}}\\left\\{{m_{{{n}}}=1\\right\\}}",
-                 g, color=tr.color, lineWidth="3")
-            expr(f"\\left(0,v_{{{tr.name}}}\\left(t\\right)\\right)\\left\\{{m_{{{n}}}=1\\right\\}}",
-                 g, color=tr.color, pointSize="12")
-    expr("x=0", g, color="#888888", lineStyle="DASHED", lineOpacity="0.4")
-    for sname, (a, _) in sections.items():
-        expr(f"\\left({_fmt(a)}-t,2.6\\right)", g, color="#888888", label=sname,
-             showLabel=True, pointSize="6")
-
-    # --- Audio ---------------------------------------------------------
-    a = folder("Audio", collapsed=False)
-    for v, tracks in tracks_by_voice:
-        n = v["name"]
-        for tr in tracks:
+                expr(f"a_{{{tr.name}}}\\left(x\\right)={tr.amp}", settings, hidden=True)
+            if not v.get("muted"):  # a muted voice stays defined but isn't drawn
+                curves.append(f"v_{{{tr.name}}}\\left(x+t\\right)")
+                dots.append(f"v_{{{tr.name}}}\\left(t\\right)")
             for mult, cents, weight in _partials(v):
                 weight *= tr.share
-                freq = f"B\\cdot2^{{v_{{{tr.name}}}\\left(t\\right)"
-                freq += f"+{_fmt(cents / 1200)}}}" if cents else "}"
-                if mult != 1:
-                    freq += f"\\cdot{mult}"
-                gain = [f"g_{{{n}}}m_{{{n}}}"]
+                f = f"v_{{{tr.name}}}\\left(x\\right)"
+                freqs.append(f"{f}+{_fmt(cents / 1200)}" if cents else f)
+                mults.append(str(mult))
+                gain = [f"g_{{{n}}}"]
                 if abs(weight - 1) > 1e-9:
                     gain.insert(0, _fmt(round(weight, 4)))
                 if tr.amp:
-                    gain.append(f"a_{{{tr.name}}}\\left(t\\right)")
+                    gain.append(f"a_{{{tr.name}}}\\left(x\\right)")
                 if v.get("dynamics"):
-                    gain.append(f"d_{{{n}}}\\left(t\\right)")
-                gain_latex = "\\cdot ".join(gain)
-                expr(f"\\operatorname{{tone}}\\left({freq},{gain_latex}\\right)", a)
+                    gain.append(f"d_{{{n}}}\\left(x\\right)")
+                gains.append("\\cdot ".join(gain))
 
+    def lst(items: list[str]) -> str:
+        return "\\left[" + ",".join(items) + "\\right]"
+
+    expr(f"y={lst(curves)}\\left\\{{-L<x<0\\right\\}}", top, color=color, lineWidth="3")
+    expr("\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)", top)
+
+    # --- Settings: tempo, mix and the plumbing behind the lines above -----
+    plan = ""
+    if sections:
+        plan = "\nSections: " + " → ".join(f"{s} ({_fmt(a)}–{_fmt(b)})" for s, (a, b) in sections.items())
+    head = [{"type": "text", "id": nid(), "folderId": fid,
+             "text": f"{song['title']}\n{song.get('description', '')}{plan}\n"
+                     "Press ▶ on the ticker, then click the speaker icon above the list "
+                     "to unmute (Desmos starts muted)."}]
+    expr(f"B={_fmt(round(base_hz, 4))}", head,
+         slider={"hardMin": True, "hardMax": True, "min": "55", "max": "880"})
+    expr(f"S={_fmt(round(speed, 4))}", head,
+         slider={"hardMin": True, "min": "0.25", "max": _fmt(max(4, round(speed * 2, 2))), "step": "0.05"})
+    expr(f"L={_fmt(window)}", head, slider={"hardMin": True, "min": "1", "max": "32"})
+    for v in voices:
+        expr(f"g_{{{v['name']}}}={0 if v.get('muted') else _fmt(v.get('gain', 0.3))}", head,
+             slider={"hardMin": True, "hardMax": True, "min": "0", "max": "1", "step": "0.01"})
+    for e in head:
+        e["folderId"] = fid
+    settings[:0] = head
+    expr(f"F\\left(x\\right)={lst(freqs)}", settings, hidden=True)
+    expr(f"K={lst(mults)}", settings)
+    expr(f"G\\left(x\\right)={lst(gains)}", settings, hidden=True)
+    expr(f"\\left(0,{lst(dots)}\\right)", settings, color=color, pointSize="12")
+    expr("x=0", settings, color="#888888", lineStyle="DASHED", lineOpacity="0.4")
+    for sname, (a, _) in sections.items():
+        expr(f"\\left({_fmt(a)}-t,2.6\\right)", settings, color="#888888", label=sname,
+             showLabel=True, pointSize="6")
+
+    folder = {"type": "folder", "id": fid, "title": "settings", "collapsed": True}
     step = _fmt(TICK_MS / 1000)
     handler = (f"t\\to\\operatorname{{mod}}\\left(t+{step}S,{_fmt(length)}\\right)"
                if length else f"t\\to t+{step}S")
@@ -496,7 +594,7 @@ def build_state(song: dict) -> dict:
             "squareAxes": False,
         },
         "expressions": {
-            "list": exprs,
+            "list": top + [folder] + settings,
             "ticker": {
                 "handlerLatex": handler,
                 "minStepLatex": str(TICK_MS),
@@ -505,6 +603,13 @@ def build_state(song: dict) -> dict:
             },
         },
     }
+
+
+def tone_count(song: dict) -> int:
+    """How many oscillators the tone() list asks Desmos for."""
+    base_hz = base_frequency(song)
+    song_key = parse_key(song["key"]) if "key" in song else None
+    return sum(len(_tracks_for_voice(v, base_hz, song_key)) * len(_partials(v)) for v in song["voices"])
 
 
 def load_song(song_path: Path) -> dict:

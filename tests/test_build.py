@@ -8,11 +8,16 @@ from conftest import one_voice as song
 from desmos_music.build import SongError, build_state, notes_to_latex
 
 
+def get(ls, prefix):
+    return next(l for l in ls if l.startswith(prefix))
+
+
 def test_dune_builds():
     state = build_state(load("dune_one.json"))
-    latex = [e.get("latex", "") for e in state["expressions"]["list"]]
-    assert any(l.startswith("v_{kick}") for l in latex)
-    assert sum("\\operatorname{tone}" in l for l in latex) == 6
+    latex = latexes(state)
+    assert get(latex, "v_{kick}").endswith("1.5e^{-14h\\left(x\\right)}-2.1\\right\\}")
+    assert sum("\\operatorname{tone}" in l for l in latex) == 1
+    assert get(latex, "K=") == "K=\\left[1,1,1,1,1,1\\right]"
     assert state["expressions"]["ticker"]["handlerLatex"].startswith("t\\to")
 
 
@@ -42,21 +47,21 @@ def test_rejects_bad_helper():
 def test_chord_splits_into_voices_and_shares_gain():
     ls = latexes(build_state(song(seq="A3+C4+E4:4")))
     assert any(l.startswith("v_{a1}") for l in ls) and any(l.startswith("v_{a3}") for l in ls)
-    tones = [l for l in ls if "tone" in l]
-    assert len(tones) == 3 and all("0.3333\\cdot g_{a}m_{a}" in l for l in tones)
+    assert get(ls, "G\\left(x\\right)").count("0.3333\\cdot g_{a}") == 3
+    assert not any(l.startswith("m_{") for l in ls)  # no mute sliders any more
 
 
 def test_timbre_adds_partials():
-    tones = [l for l in latexes(build_state(song(latex="0", timbre="organ"))) if "tone" in l]
-    assert len(tones) == 3 and any("\\cdot4," in l for l in tones)
+    ls = latexes(build_state(song(latex="0", timbre="organ")))
+    assert get(ls, "K=") == "K=\\left[1,2,4\\right]"
 
 
 def test_envelope_and_dynamics_in_gain():
     ls = latexes(build_state(song(seq="A3 C4", env="pluck", dynamics=[[0, 0], [4, 1]])))
     assert any(l.startswith("a_{a}") and "\\min" in l for l in ls)
     assert any(l.startswith("d_{a}") for l in ls)
-    tone = next(l for l in ls if "tone" in l)
-    assert "a_{a}\\left(t\\right)" in tone and "d_{a}\\left(t\\right)" in tone
+    gain = get(ls, "G\\left(x\\right)")
+    assert "a_{a}\\left(x\\right)" in gain and "d_{a}\\left(x\\right)" in gain
 
 
 def test_sections_gate_voice_and_loop_ticker():
@@ -64,23 +69,31 @@ def test_sections_gate_voice_and_loop_ticker():
     s["sections"] = [["a", 0, 8], ["b", 8, 16]]
     state = build_state(s)
     ls = latexes(state)
-    assert any(l.startswith("p_{a}") for l in ls)
-    assert any(l.startswith("v_{a}") and "8\\le x<16" in l for l in ls)
+    assert "8\\le x<16" in get(ls, "v_{a}")
+    assert not any(l.startswith("p_{a}") for l in ls)  # one span: written inline
     assert "mod" in state["expressions"]["ticker"]["handlerLatex"]
     with pytest.raises(SongError):
         build_state({**s, "voices": [{"name": "a", "seq": "A3", "in": "nope"}]})
 
 
-def test_drum_hits_do_not_overlap():
-    ls = latexes(build_state(song(hits="Xx", step=0.25, drum="taiko")))
-    v = next(l for l in ls if l.startswith("v_{a}"))
-    assert "0\\le \\operatorname{mod}\\left(x,0.5\\right)<0.25" in v
+def test_drums_read_time_since_last_hit_from_a_list():
+    ls = latexes(build_state(song(hits="X.x.", step=0.25, drum="taiko")))
+    assert get(ls, "O_{a}") == "O_{a}=\\left[0,0,0.5,0.5\\right]"
+    assert get(ls, "A_{a}") == "A_{a}=\\left[1,1,0.6,0.6\\right]"
+    assert get(ls, "v_{a}").startswith("v_{a}\\left(x\\right)=\\left\\{h_{a}\\left(x\\right)<")
+
+
+def test_swung_drum_cells_start_on_the_late_hits():
+    ls = latexes(build_state(song(hits="XxXx", step=0.5, swing=0.6)))
+    assert get(ls, "O_{a}") == "O_{a}=\\left[0,0.6,1,1.6\\right]"
+    assert "\\ge 0.6:2,1" in get(ls, "h_{a}")
 
 
 def test_glide_and_offset():
     ls = latexes(build_state(song(seq="A3 E4", glide=0.2, offset=4)))
-    v = next(l for l in ls if l.startswith("v_{a}"))
-    assert "\\min" in v and "x-4" in v
+    assert "\\max" in get(ls, "v_{a}") and "D_{a}" in get(ls, "v_{a}")
+    assert get(ls, "D_{a}") == "D_{a}=\\left[0,-7\\right]"
+    assert "x-4" in get(ls, "i_{a}")
 
 
 def test_no_backslash_command_mashups():
@@ -126,11 +139,9 @@ def test_unknown_song_key_suggests_fix():
 def test_song_key_enables_degrees_and_voice_key_overrides():
     s = song(seq="^1 ^3")
     s["key"] = "A3 minor"
-    v = next(l for l in latexes(build_state(s)) if l.startswith("v_{a}"))
-    assert "\\frac{3}{12}" in v
+    assert get(latexes(build_state(s)), "P_{a}") == "P_{a}=\\left[0,3\\right]"
     s["voices"][0]["key"] = "A3 major"
-    v = next(l for l in latexes(build_state(s)) if l.startswith("v_{a}"))
-    assert "\\frac{4}{12}" in v
+    assert get(latexes(build_state(s)), "P_{a}") == "P_{a}=\\left[0,4\\right]"
 
 
 def test_transpose_shifts_any_voice_kind():
@@ -169,3 +180,44 @@ def test_playhead_has_stable_id():
 def test_malformed_options_are_song_errors(bad):
     with pytest.raises(SongError):
         build_state(song(seq="A3", **bad))
+
+
+# --- clip-style layout --------------------------------------------------------
+
+def test_layout_is_a_few_lines_plus_one_closed_folder():
+    state = build_state(load("arrakis.json"))
+    items = state["expressions"]["list"]
+    top = [e for e in items if "folderId" not in e]
+    folders = [e for e in items if e["type"] == "folder"]
+    assert len(folders) == 1 and folders[0]["collapsed"]
+    voices = len(load("arrakis.json")["voices"])
+    assert len(top) == voices + 4  # t, the voices, y, tone, settings folder
+    assert [e["latex"][:2] for e in top if e["type"] == "expression"][-2:] == ["y=", "\\o"]
+
+
+def test_melody_is_a_list_of_semitones_with_rests():
+    ls = latexes(build_state(song(seq="A3 . C4:2", step=0.5)))
+    assert get(ls, "P_{a}") == "P_{a}=\\left[0,\\frac{0}{0},3,3,3,3\\right]"
+    assert "\\operatorname{floor}\\left(2\\operatorname{mod}" in get(ls, "v_{a}")
+
+
+def test_off_grid_notes_fall_back_to_piecewise():
+    ls = latexes(build_state(song(notes=[[0, 0.1234, "A3"], [0.1234, 1, "C4"]])))
+    assert "\\le x<" in get(ls, "v_{a}") and not any(l.startswith("P_{a}") for l in ls)
+
+
+def test_touching_sections_merge_and_split_ones_use_a_helper():
+    s = song(latex="0", **{"in": ["a", "b"]})
+    s["sections"] = [["a", 0, 8], ["b", 8, 16], ["c", 16, 24]]
+    assert "0\\le x<16" in get(latexes(build_state(s)), "v_{a}")
+    s["voices"][0]["in"] = ["a", "c"]
+    ls = latexes(build_state(s))
+    assert get(ls, "p_{a}") and "16\\le x<24:p_{a}" in get(ls, "v_{a}")
+
+
+def test_muted_voice_has_zero_gain():
+    s = song(latex="0", muted=True)
+    s["voices"].append({"name": "b", "latex": "1"})
+    ls = latexes(build_state(s))
+    assert "g_{a}=0" in ls
+    assert "v_{a}" not in get(ls, "y=") and "v_{b}" in get(ls, "y=")  # not drawn either

@@ -27,7 +27,7 @@ def test_lint_frequency_range():
 def test_lint_too_many_tones():
     from desmos_music.stats import lint
     many = one_voice(seq="[A3m9]+[C5m9]", timbre="full_organ")
-    assert any("tone() expressions" in w for w in lint(many))
+    assert any("tones in tone()" in w for w in lint(many))
 
 
 def test_lint_total_gain():

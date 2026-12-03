@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .build import _partials, _sections, build_state
+from .build import _partials, _sections, build_state, tone_count
 from .music import (
     DRUMS,
     arpeggiate,
@@ -82,7 +82,6 @@ def song_stats(song: dict) -> dict:
     length = song.get("length") or (max(e for _, e in sections.values()) if sections else None)
     speed = song.get("time_scale") or (song["bpm"] / 60 if "bpm" in song else 1)
     song_key = parse_key(song["key"]) if "key" in song else None
-    tones = [e for e in state["expressions"]["list"] if "\\operatorname{tone}" in e.get("latex", "")]
     voices = []
     for v in song["voices"]:
         rng = _range(v, base_hz, song_key)
@@ -100,7 +99,7 @@ def song_stats(song: dict) -> dict:
         "base_hz": base_hz,
         "length_beats": length,
         "seconds": length / speed if length else None,
-        "tones": len(tones),
+        "tones": tone_count(song),
         "expressions": len(state["expressions"]["list"]),
         "voices": voices,
         "sections": [{"name": n, "start": a, "end": b} for n, (a, b) in sections.items()],
@@ -139,6 +138,6 @@ def lint(song: dict) -> list[str]:
                 warns.append(f"voice '{v['name']}' enters section '{name}' {into:g} beats into its "
                              f"{loop:g}-beat phrase; set \"offset\": {start:g} to start it from the top")
     if st["tones"] > MAX_TONES:
-        warns.append(f"{st['tones']} tone() expressions; above ~{MAX_TONES} playback may stutter "
+        warns.append(f"{st['tones']} tones in tone(); above ~{MAX_TONES} playback may stutter "
                      "(use simpler timbres or fewer voices)")
     return warns
