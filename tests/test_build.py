@@ -154,8 +154,10 @@ def test_transpose_shifts_any_voice_kind():
 
 
 def test_ghost_notes_get_an_amplitude_curve_even_without_env():
-    a = next(l for l in latexes(build_state(song(seq="A3 C4?"))) if l.startswith("a_{a}"))
-    assert "1\\le x<2:0.5" in a.replace("\\operatorname{mod}\\left(x,2\\right)", "x")
+    ls = latexes(build_state(song(seq="A3 C4?")))
+    assert get(ls, "V_{a}") == "V_{a}=\\left[1,0.5\\right]"
+    assert get(ls, "a_{a}") == "a_{a}\\left(x\\right)=V_{a}\\left[i_{a}\\left(x\\right)\\right]"
+    assert not any(l.startswith("S_{a}") for l in ls)  # no envelope: no note times needed
 
 
 def test_arp_voice_is_monophonic():
@@ -300,3 +302,15 @@ def test_song_numbers_must_be_positive(key, bad):
 def test_gain_and_muted_are_checked(bad):
     with pytest.raises(SongError, match="gain|muted"):
         build_state(song(latex="0", **bad))
+
+
+def test_envelope_reads_note_times_from_lists():
+    ls = latexes(build_state(song(seq="A3 C4:2 .", env="pluck")))
+    assert get(ls, "S_{a}") == "S_{a}=\\left[0,1,1,\\frac{0}{0}\\right]"
+    assert get(ls, "E_{a}") == "E_{a}=\\left[1,3,3,\\frac{0}{0}\\right]"
+    assert "S_{a}\\left[i_{a}" in get(ls, "a_{a}") and "\\le " not in get(ls, "a_{a}")
+
+
+def test_glide_longer_than_a_step_is_not_cut_short():
+    ls = latexes(build_state(song(seq="A3 E4:2", step=0.25, glide=0.4)))
+    assert get(ls, "D_{a}") == "D_{a}=\\left[0" + ",-7" * 8 + "\\right]"  # the whole note glides

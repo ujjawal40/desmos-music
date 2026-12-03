@@ -37,80 +37,80 @@
       },
       {
         "type": "expression",
-        "id": "11",
-        "latex": "v_{arp}\\left(x\\right)=\\left\\{16\\le x<64:\\frac{P_{arp}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,16\\right)\\right)+1\\right]}{12}\\right\\}",
-        "hidden": true
-      },
-      {
-        "type": "expression",
         "id": "14",
-        "latex": "v_{pad1}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad1}\\left[\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1\\right]}{12}\\right\\}",
-        "hidden": true
-      },
-      {
-        "type": "expression",
-        "id": "17",
-        "latex": "v_{pad2}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad2}\\left[\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1\\right]}{12}\\right\\}",
+        "latex": "v_{arp}\\left(x\\right)=\\left\\{16\\le x<64:\\frac{P_{arp}\\left[i_{arp}\\left(x\\right)\\right]}{12}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "20",
-        "latex": "v_{pad3}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad3}\\left[\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1\\right]}{12}\\right\\}",
-        "hidden": true
-      },
-      {
-        "type": "expression",
-        "id": "23",
-        "latex": "v_{pad4}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad4}\\left[\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1\\right]}{12}\\right\\}",
+        "latex": "v_{pad1}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad1}\\left[i_{pad1}\\left(x\\right)\\right]}{12}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "26",
-        "latex": "v_{bass}\\left(x\\right)=\\left\\{48\\le x<80:\\frac{P_{bass}\\left[\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1\\right]}{12}\\right\\}",
+        "latex": "v_{pad2}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad2}\\left[i_{pad2}\\left(x\\right)\\right]}{12}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "29",
+        "id": "32",
+        "latex": "v_{pad3}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad3}\\left[i_{pad3}\\left(x\\right)\\right]}{12}\\right\\}",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "38",
+        "latex": "v_{pad4}\\left(x\\right)=\\left\\{48\\le x<64:\\frac{P_{pad4}\\left[i_{pad4}\\left(x\\right)\\right]}{12}\\right\\}",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "44",
+        "latex": "v_{bass}\\left(x\\right)=\\left\\{48\\le x<80:\\frac{P_{bass}\\left[i_{bass}\\left(x\\right)\\right]}{12}\\right\\}",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "47",
         "latex": "v_{rise1}\\left(x\\right)=\\left\\{48\\le x<64:-1+4\\operatorname{mod}\\left(\\frac{x}{8}+0,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "31",
+        "id": "49",
         "latex": "v_{rise2}\\left(x\\right)=\\left\\{48\\le x<64:-1+4\\operatorname{mod}\\left(\\frac{x}{8}+0.25,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "33",
+        "id": "51",
         "latex": "v_{rise3}\\left(x\\right)=\\left\\{48\\le x<64:-1+4\\operatorname{mod}\\left(\\frac{x}{8}+0.5,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "35",
+        "id": "53",
         "latex": "v_{rise4}\\left(x\\right)=\\left\\{48\\le x<64:-1+4\\operatorname{mod}\\left(\\frac{x}{8}+0.75,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "40",
-        "latex": "v_{bell}\\left(x\\right)=\\left\\{64\\le x<80:\\frac{P_{bell}\\left[i_{bell}\\left(x\\right)\\right]+D_{bell}\\left[i_{bell}\\left(x\\right)\\right]\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-64,1\\right)}{0.05}\\right)}{12}\\right\\}",
+        "id": "60",
+        "latex": "v_{bell}\\left(x\\right)=\\left\\{64\\le x<80:\\frac{P_{bell}\\left[i_{bell}\\left(x\\right)\\right]+D_{bell}\\left[i_{bell}\\left(x\\right)\\right]\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-64,16\\right)-S_{bell}\\left[i_{bell}\\left(x\\right)\\right]}{0.05}\\right)}{12}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "42",
+        "id": "62",
         "latex": "y=\\left[v_{tick}\\left(x+t\\right),v_{pedal}\\left(x+t\\right),v_{arp}\\left(x+t\\right),v_{pad1}\\left(x+t\\right),v_{pad2}\\left(x+t\\right),v_{pad3}\\left(x+t\\right),v_{pad4}\\left(x+t\\right),v_{bass}\\left(x+t\\right),v_{rise1}\\left(x+t\\right),v_{rise2}\\left(x+t\\right),v_{rise3}\\left(x+t\\right),v_{rise4}\\left(x+t\\right),v_{bell}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
         "color": "#e8e0c8",
         "lineWidth": "3"
       },
       {
         "type": "expression",
-        "id": "43",
+        "id": "63",
         "latex": "\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)"
       },
       {
@@ -121,13 +121,13 @@
       },
       {
         "type": "text",
-        "id": "44",
+        "id": "64",
         "text": "Tesseract (Interstellar-style, original)\nOriginal space-organ piece in E minor: an off-kilter clock (3+3+2), an organ 'pulse' arpeggio over i–VI–III–VII, a Shepard tone that never stops rising, then a quiet bell line. Time unit = 1 beat.\nSections: drift (0–16) → fold (16–48) → collapse (48–64) → return (64–80)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "45",
+        "id": "65",
         "latex": "B=164.8138",
         "slider": {
           "hardMin": true,
@@ -139,7 +139,7 @@
       },
       {
         "type": "expression",
-        "id": "46",
+        "id": "66",
         "latex": "S=1.0667",
         "slider": {
           "hardMin": true,
@@ -151,7 +151,7 @@
       },
       {
         "type": "expression",
-        "id": "47",
+        "id": "67",
         "latex": "L=8",
         "slider": {
           "hardMin": true,
@@ -162,7 +162,7 @@
       },
       {
         "type": "expression",
-        "id": "48",
+        "id": "68",
         "latex": "g_{tick}=0.1",
         "slider": {
           "hardMin": true,
@@ -175,7 +175,7 @@
       },
       {
         "type": "expression",
-        "id": "49",
+        "id": "69",
         "latex": "g_{pedal}=0.22",
         "slider": {
           "hardMin": true,
@@ -188,7 +188,7 @@
       },
       {
         "type": "expression",
-        "id": "50",
+        "id": "70",
         "latex": "g_{arp}=0.26",
         "slider": {
           "hardMin": true,
@@ -201,7 +201,7 @@
       },
       {
         "type": "expression",
-        "id": "51",
+        "id": "71",
         "latex": "g_{pad}=0.26",
         "slider": {
           "hardMin": true,
@@ -214,7 +214,7 @@
       },
       {
         "type": "expression",
-        "id": "52",
+        "id": "72",
         "latex": "g_{bass}=0.24",
         "slider": {
           "hardMin": true,
@@ -227,7 +227,7 @@
       },
       {
         "type": "expression",
-        "id": "53",
+        "id": "73",
         "latex": "g_{rise}=0.14",
         "slider": {
           "hardMin": true,
@@ -240,7 +240,7 @@
       },
       {
         "type": "expression",
-        "id": "54",
+        "id": "74",
         "latex": "g_{bell}=0.3",
         "slider": {
           "hardMin": true,
@@ -302,167 +302,307 @@
       },
       {
         "type": "expression",
+        "id": "11",
+        "latex": "S_{arp}=\\left[0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
         "id": "12",
-        "latex": "a_{arp}\\left(x\\right)=\\left\\{0\\le \\operatorname{mod}\\left(x,16\\right)<0.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-0}{0.04},\\frac{0.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),0.5\\le \\operatorname{mod}\\left(x,16\\right)<1:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-0.5}{0.04},\\frac{1-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),1\\le \\operatorname{mod}\\left(x,16\\right)<1.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-1}{0.04},\\frac{1.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),1.5\\le \\operatorname{mod}\\left(x,16\\right)<2:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-1.5}{0.04},\\frac{2-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),2\\le \\operatorname{mod}\\left(x,16\\right)<2.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-2}{0.04},\\frac{2.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),2.5\\le \\operatorname{mod}\\left(x,16\\right)<3:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-2.5}{0.04},\\frac{3-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),3\\le \\operatorname{mod}\\left(x,16\\right)<3.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-3}{0.04},\\frac{3.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),3.5\\le \\operatorname{mod}\\left(x,16\\right)<4:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-3.5}{0.04},\\frac{4-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),4\\le \\operatorname{mod}\\left(x,16\\right)<4.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-4}{0.04},\\frac{4.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),4.5\\le \\operatorname{mod}\\left(x,16\\right)<5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-4.5}{0.04},\\frac{5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),5\\le \\operatorname{mod}\\left(x,16\\right)<5.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-5}{0.04},\\frac{5.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),5.5\\le \\operatorname{mod}\\left(x,16\\right)<6:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-5.5}{0.04},\\frac{6-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),6\\le \\operatorname{mod}\\left(x,16\\right)<6.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-6}{0.04},\\frac{6.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),6.5\\le \\operatorname{mod}\\left(x,16\\right)<7:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-6.5}{0.04},\\frac{7-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),7\\le \\operatorname{mod}\\left(x,16\\right)<7.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-7}{0.04},\\frac{7.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),7.5\\le \\operatorname{mod}\\left(x,16\\right)<8:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-7.5}{0.04},\\frac{8-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),8\\le \\operatorname{mod}\\left(x,16\\right)<8.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-8}{0.04},\\frac{8.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),8.5\\le \\operatorname{mod}\\left(x,16\\right)<9:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-8.5}{0.04},\\frac{9-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),9\\le \\operatorname{mod}\\left(x,16\\right)<9.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-9}{0.04},\\frac{9.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),9.5\\le \\operatorname{mod}\\left(x,16\\right)<10:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-9.5}{0.04},\\frac{10-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),10\\le \\operatorname{mod}\\left(x,16\\right)<10.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-10}{0.04},\\frac{10.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),10.5\\le \\operatorname{mod}\\left(x,16\\right)<11:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-10.5}{0.04},\\frac{11-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),11\\le \\operatorname{mod}\\left(x,16\\right)<11.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-11}{0.04},\\frac{11.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),11.5\\le \\operatorname{mod}\\left(x,16\\right)<12:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-11.5}{0.04},\\frac{12-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),12\\le \\operatorname{mod}\\left(x,16\\right)<12.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-12}{0.04},\\frac{12.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),12.5\\le \\operatorname{mod}\\left(x,16\\right)<13:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-12.5}{0.04},\\frac{13-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),13\\le \\operatorname{mod}\\left(x,16\\right)<13.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-13}{0.04},\\frac{13.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),13.5\\le \\operatorname{mod}\\left(x,16\\right)<14:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-13.5}{0.04},\\frac{14-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),14\\le \\operatorname{mod}\\left(x,16\\right)<14.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-14}{0.04},\\frac{14.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),14.5\\le \\operatorname{mod}\\left(x,16\\right)<15:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-14.5}{0.04},\\frac{15-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),15\\le \\operatorname{mod}\\left(x,16\\right)<15.5:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-15}{0.04},\\frac{15.5-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right),15.5\\le \\operatorname{mod}\\left(x,16\\right)<16:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-15.5}{0.04},\\frac{16-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right)\\right\\}",
+        "latex": "E_{arp}=\\left[0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "13",
-        "latex": "P_{pad1}=\\left[0,-4,3,-2\\right]",
+        "latex": "i_{arp}\\left(x\\right)=\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,16\\right)\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "15",
-        "latex": "a_{pad1}\\left(x\\right)=\\left\\{0\\le \\operatorname{mod}\\left(x,16\\right)<4:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-0}{0.8},\\frac{4-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),4\\le \\operatorname{mod}\\left(x,16\\right)<8:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-4}{0.8},\\frac{8-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),8\\le \\operatorname{mod}\\left(x,16\\right)<12:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-8}{0.8},\\frac{12-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),12\\le \\operatorname{mod}\\left(x,16\\right)<16:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-12}{0.8},\\frac{16-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)\\right\\}",
+        "latex": "a_{arp}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-S_{arp}\\left[i_{arp}\\left(x\\right)\\right]}{0.04},\\frac{E_{arp}\\left[i_{arp}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x,16\\right)}{0.08}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "16",
-        "latex": "P_{pad2}=\\left[3,0,7,2\\right]",
+        "latex": "P_{pad1}=\\left[0,-4,3,-2\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "17",
+        "latex": "S_{pad1}=\\left[0,4,8,12\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "18",
-        "latex": "a_{pad2}\\left(x\\right)=\\left\\{0\\le \\operatorname{mod}\\left(x,16\\right)<4:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-0}{0.8},\\frac{4-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),4\\le \\operatorname{mod}\\left(x,16\\right)<8:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-4}{0.8},\\frac{8-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),8\\le \\operatorname{mod}\\left(x,16\\right)<12:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-8}{0.8},\\frac{12-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),12\\le \\operatorname{mod}\\left(x,16\\right)<16:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-12}{0.8},\\frac{16-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)\\right\\}",
+        "latex": "E_{pad1}=\\left[4,8,12,16\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "19",
-        "latex": "P_{pad3}=\\left[7,3,10,5\\right]",
+        "latex": "i_{pad1}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "21",
-        "latex": "a_{pad3}\\left(x\\right)=\\left\\{0\\le \\operatorname{mod}\\left(x,16\\right)<4:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-0}{0.8},\\frac{4-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),4\\le \\operatorname{mod}\\left(x,16\\right)<8:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-4}{0.8},\\frac{8-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),8\\le \\operatorname{mod}\\left(x,16\\right)<12:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-8}{0.8},\\frac{12-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),12\\le \\operatorname{mod}\\left(x,16\\right)<16:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-12}{0.8},\\frac{16-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)\\right\\}",
+        "latex": "a_{pad1}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-S_{pad1}\\left[i_{pad1}\\left(x\\right)\\right]}{0.8},\\frac{E_{pad1}\\left[i_{pad1}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "22",
-        "latex": "P_{pad4}=\\left[\\frac{0}{0},7,\\frac{0}{0},\\frac{0}{0}\\right]",
+        "latex": "P_{pad2}=\\left[3,0,7,2\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "23",
+        "latex": "S_{pad2}=\\left[0,4,8,12\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "24",
-        "latex": "a_{pad4}\\left(x\\right)=\\left\\{4\\le \\operatorname{mod}\\left(x,16\\right)<8:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-4}{0.8},\\frac{8-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)\\right\\}",
+        "latex": "E_{pad2}=\\left[4,8,12,16\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "25",
-        "latex": "P_{bass}=\\left[-12,-16,-9,-14\\right]",
+        "latex": "i_{pad2}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "27",
-        "latex": "a_{bass}\\left(x\\right)=\\left\\{0\\le \\operatorname{mod}\\left(x,16\\right)<4:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-0}{0.8},\\frac{4-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),4\\le \\operatorname{mod}\\left(x,16\\right)<8:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-4}{0.8},\\frac{8-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),8\\le \\operatorname{mod}\\left(x,16\\right)<12:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-8}{0.8},\\frac{12-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right),12\\le \\operatorname{mod}\\left(x,16\\right)<16:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-12}{0.8},\\frac{16-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)\\right\\}",
+        "latex": "a_{pad2}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-S_{pad2}\\left[i_{pad2}\\left(x\\right)\\right]}{0.8},\\frac{E_{pad2}\\left[i_{pad2}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "28",
-        "latex": "d_{rise}\\left(x\\right)=\\left\\{x<48:0,x<56:0+0.125\\left(x-48\\right),1\\right\\}",
+        "latex": "P_{pad3}=\\left[7,3,10,5\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "29",
+        "latex": "S_{pad3}=\\left[0,4,8,12\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "30",
-        "latex": "a_{rise1}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0,1\\right)\\right)^{2}",
+        "latex": "E_{pad3}=\\left[4,8,12,16\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "32",
-        "latex": "a_{rise2}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0.25,1\\right)\\right)^{2}",
+        "id": "31",
+        "latex": "i_{pad3}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "33",
+        "latex": "a_{pad3}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-S_{pad3}\\left[i_{pad3}\\left(x\\right)\\right]}{0.8},\\frac{E_{pad3}\\left[i_{pad3}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "34",
-        "latex": "a_{rise3}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0.5,1\\right)\\right)^{2}",
+        "latex": "P_{pad4}=\\left[\\frac{0}{0},7,\\frac{0}{0},\\frac{0}{0}\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "35",
+        "latex": "S_{pad4}=\\left[\\frac{0}{0},4,\\frac{0}{0},\\frac{0}{0}\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "36",
-        "latex": "a_{rise4}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0.75,1\\right)\\right)^{2}",
+        "latex": "E_{pad4}=\\left[\\frac{0}{0},8,\\frac{0}{0},\\frac{0}{0}\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "37",
-        "latex": "P_{bell}=\\left[19,19,19,17,15,15,14,14,12,12,12,10,12,12,12,12\\right]",
-        "folderId": "settings",
-        "hidden": true
-      },
-      {
-        "type": "expression",
-        "id": "38",
-        "latex": "D_{bell}=\\left[0,0,0,2,2,0,1,0,2,0,0,2,-2,0,0,0\\right]",
+        "latex": "i_{pad4}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "39",
-        "latex": "i_{bell}\\left(x\\right)=\\operatorname{floor}\\left(\\operatorname{mod}\\left(x-64,16\\right)\\right)+1",
+        "latex": "a_{pad4}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-S_{pad4}\\left[i_{pad4}\\left(x\\right)\\right]}{0.8},\\frac{E_{pad4}\\left[i_{pad4}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "40",
+        "latex": "P_{bass}=\\left[-12,-16,-9,-14\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "41",
-        "latex": "a_{bell}\\left(x\\right)=\\left\\{0\\le \\operatorname{mod}\\left(x-64,16\\right)<3:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-0}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-0-0.005\\right)}{1.2}\\right),\\frac{3-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right),3\\le \\operatorname{mod}\\left(x-64,16\\right)<4:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-3}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-3-0.005\\right)}{1.2}\\right),\\frac{4-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right),4\\le \\operatorname{mod}\\left(x-64,16\\right)<6:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-4}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-4-0.005\\right)}{1.2}\\right),\\frac{6-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right),6\\le \\operatorname{mod}\\left(x-64,16\\right)<8:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-6}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-6-0.005\\right)}{1.2}\\right),\\frac{8-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right),8\\le \\operatorname{mod}\\left(x-64,16\\right)<11:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-8}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-8-0.005\\right)}{1.2}\\right),\\frac{11-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right),11\\le \\operatorname{mod}\\left(x-64,16\\right)<12:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-11}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-11-0.005\\right)}{1.2}\\right),\\frac{12-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right),12\\le \\operatorname{mod}\\left(x-64,16\\right)<16:\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-12}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-12-0.005\\right)}{1.2}\\right),\\frac{16-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right)\\right\\}",
+        "latex": "S_{bass}=\\left[0,4,8,12\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "42",
+        "latex": "E_{bass}=\\left[4,8,12,16\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "43",
+        "latex": "i_{bass}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{\\operatorname{mod}\\left(x,16\\right)}{4}\\right)+1",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "45",
+        "latex": "a_{bass}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-S_{bass}\\left[i_{bass}\\left(x\\right)\\right]}{0.8},\\frac{E_{bass}\\left[i_{bass}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x,16\\right)}{0.8}\\right)",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "46",
+        "latex": "d_{rise}\\left(x\\right)=\\left\\{x<48:0,x<56:0+0.125\\left(x-48\\right),1\\right\\}",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "48",
+        "latex": "a_{rise1}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0,1\\right)\\right)^{2}",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "50",
+        "latex": "a_{rise2}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0.25,1\\right)\\right)^{2}",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "52",
+        "latex": "a_{rise3}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0.5,1\\right)\\right)^{2}",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "54",
+        "latex": "a_{rise4}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{8}+0.75,1\\right)\\right)^{2}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "55",
-        "latex": "F\\left(x\\right)=\\left[v_{tick}\\left(x\\right),v_{pedal}\\left(x\\right),v_{pedal}\\left(x\\right),v_{pedal}\\left(x\\right),v_{pedal}\\left(x\\right)+0.004167,v_{arp}\\left(x\\right),v_{arp}\\left(x\\right),v_{arp}\\left(x\\right),v_{pad1}\\left(x\\right),v_{pad1}\\left(x\\right),v_{pad1}\\left(x\\right),v_{pad2}\\left(x\\right),v_{pad2}\\left(x\\right),v_{pad2}\\left(x\\right),v_{pad3}\\left(x\\right),v_{pad3}\\left(x\\right),v_{pad3}\\left(x\\right),v_{pad4}\\left(x\\right),v_{pad4}\\left(x\\right),v_{pad4}\\left(x\\right),v_{bass}\\left(x\\right),v_{bass}\\left(x\\right),v_{bass}\\left(x\\right),v_{rise1}\\left(x\\right),v_{rise2}\\left(x\\right),v_{rise3}\\left(x\\right),v_{rise4}\\left(x\\right),v_{bell}\\left(x\\right)\\right]",
+        "latex": "P_{bell}=\\left[19,19,19,17,15,15,14,14,12,12,12,10,12,12,12,12\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "56",
-        "latex": "K=\\left[1,1,2,4,1,1,2,4,1,2,4,1,2,4,1,2,4,1,2,4,1,2,4,1,1,1,1,1\\right]",
-        "folderId": "settings"
+        "latex": "S_{bell}=\\left[0,0,0,3,4,4,6,6,8,8,8,11,12,12,12,12\\right]",
+        "folderId": "settings",
+        "hidden": true
       },
       {
         "type": "expression",
         "id": "57",
-        "latex": "G\\left(x\\right)=\\left[g_{tick}\\cdot a_{tick}\\left(x\\right),0.339\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.2373\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.1525\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.2712\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.4651\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.3256\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.2093\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad4}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad4}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad4}\\left(x\\right),0.4651\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.3256\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.2093\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise1}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise2}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise3}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise4}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),g_{bell}\\cdot a_{bell}\\left(x\\right)\\right]",
+        "latex": "E_{bell}=\\left[3,3,3,4,6,6,8,8,11,11,11,12,16,16,16,16\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "58",
+        "latex": "i_{bell}\\left(x\\right)=\\operatorname{floor}\\left(\\operatorname{mod}\\left(x-64,16\\right)\\right)+1",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "59",
+        "latex": "D_{bell}=\\left[0,0,0,2,2,2,1,1,2,2,2,2,-2,-2,-2,-2\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "61",
+        "latex": "a_{bell}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-S_{bell}\\left[i_{bell}\\left(x\\right)\\right]}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-S_{bell}\\left[i_{bell}\\left(x\\right)\\right]-0.005\\right)}{1.2}\\right),\\frac{E_{bell}\\left[i_{bell}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right)",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "75",
+        "latex": "F\\left(x\\right)=\\left[v_{tick}\\left(x\\right),v_{pedal}\\left(x\\right),v_{pedal}\\left(x\\right),v_{pedal}\\left(x\\right),v_{pedal}\\left(x\\right)+0.004167,v_{arp}\\left(x\\right),v_{arp}\\left(x\\right),v_{arp}\\left(x\\right),v_{pad1}\\left(x\\right),v_{pad1}\\left(x\\right),v_{pad1}\\left(x\\right),v_{pad2}\\left(x\\right),v_{pad2}\\left(x\\right),v_{pad2}\\left(x\\right),v_{pad3}\\left(x\\right),v_{pad3}\\left(x\\right),v_{pad3}\\left(x\\right),v_{pad4}\\left(x\\right),v_{pad4}\\left(x\\right),v_{pad4}\\left(x\\right),v_{bass}\\left(x\\right),v_{bass}\\left(x\\right),v_{bass}\\left(x\\right),v_{rise1}\\left(x\\right),v_{rise2}\\left(x\\right),v_{rise3}\\left(x\\right),v_{rise4}\\left(x\\right),v_{bell}\\left(x\\right)\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "76",
+        "latex": "K=\\left[1,1,2,4,1,1,2,4,1,2,4,1,2,4,1,2,4,1,2,4,1,2,4,1,1,1,1,1\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "77",
+        "latex": "G\\left(x\\right)=\\left[g_{tick}\\cdot a_{tick}\\left(x\\right),0.339\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.2373\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.1525\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.2712\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),0.4651\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.3256\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.2093\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right),0.1163\\cdot g_{pad}\\cdot a_{pad4}\\left(x\\right),0.0814\\cdot g_{pad}\\cdot a_{pad4}\\left(x\\right),0.0523\\cdot g_{pad}\\cdot a_{pad4}\\left(x\\right),0.4651\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.3256\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.2093\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise1}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise2}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise3}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise4}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),g_{bell}\\cdot a_{bell}\\left(x\\right)\\right]",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "78",
         "latex": "\\left(0,\\left[v_{tick}\\left(t\\right),v_{pedal}\\left(t\\right),v_{arp}\\left(t\\right),v_{pad1}\\left(t\\right),v_{pad2}\\left(t\\right),v_{pad3}\\left(t\\right),v_{pad4}\\left(t\\right),v_{bass}\\left(t\\right),v_{rise1}\\left(t\\right),v_{rise2}\\left(t\\right),v_{rise3}\\left(t\\right),v_{rise4}\\left(t\\right),v_{bell}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
         "color": "#e8e0c8",
@@ -470,7 +610,7 @@
       },
       {
         "type": "expression",
-        "id": "59",
+        "id": "79",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -479,7 +619,7 @@
       },
       {
         "type": "expression",
-        "id": "60",
+        "id": "80",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -489,7 +629,7 @@
       },
       {
         "type": "expression",
-        "id": "61",
+        "id": "81",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -499,7 +639,7 @@
       },
       {
         "type": "expression",
-        "id": "62",
+        "id": "82",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -509,7 +649,7 @@
       },
       {
         "type": "expression",
-        "id": "63",
+        "id": "83",
         "latex": "\\left(64-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",

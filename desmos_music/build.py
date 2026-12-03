@@ -106,8 +106,12 @@ def _min(*terms: str) -> str:
 # --- event -> LaTeX ---------------------------------------------------------
 
 def _adsr(u: str, start: float, end: float, env: dict) -> str:
+    return _adsr_from(f"{u}-{_fmt(start)}", f"{_fmt(end)}-{u}", env)
+
+
+def _adsr_from(since: str, until: str, env: dict) -> str:
+    """ADSR shape from 'time since the note started' and 'time until it ends'."""
     a, d, s, r = (float(env.get(k, dv)) for k, dv in (("a", 0), ("d", 0), ("s", 1), ("r", 0)))
-    since = f"{u}-{_fmt(start)}"
     terms = ["1"]
     if a > 0:
         terms.append(f"\\frac{{{since}}}{{{_fmt(a)}}}")
@@ -119,7 +123,7 @@ def _adsr(u: str, start: float, end: float, env: dict) -> str:
         else:
             terms.append(_fmt(s))
     if r > 0:
-        terms.append(f"\\frac{{{_fmt(end)}-{u}}}{{{_fmt(r)}}}")
+        terms.append(f"\\frac{{{until}}}{{{_fmt(r)}}}")
     return terms[0] if len(terms) == 1 else _min(*terms)
 
 
@@ -268,9 +272,11 @@ def _list(values) -> str:
     return "\\left[" + ",".join(UNDEF if v is None else _fmt(v) for v in values) + "\\right]"
 
 
-def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: float):
+def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: float,
+                    env: dict | None = None):
     """Write a phrase the way you'd write it by hand: a list of semitones, one
-    per grid step, read at the playhead. Returns (pitch latex, data) or None."""
+    per grid step, read at the playhead (P_name). Note starts and ends (S_, E_)
+    drive the envelope and glides. Returns (pitch, amp, data) or None."""
     if not evs:
         return None
     span = float(loop) if loop else max(e for _, e, *_ in evs)
@@ -278,33 +284,56 @@ def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: flo
     if not s or span / s > MAX_GRID:
         return None
     n = round(span / s)
-    pitch: list = [None] * n
-    bend = [0.0] * n
+    cells: list = [None] * n  # (pitch, bend, start - cell, end - cell, loudness)
     prev = None
-    for start, end, p, *_ in evs:
-        k0, k1 = round(start / s), min(n, round(end / s))
-        for k in range(k0, k1):
-            if pitch[k] is None:  # first event wins, like a piecewise
-                pitch[k] = p
-        if glide > 0 and prev is not None and abs(prev[1] - start) < 1e-9 and prev[2] != p and k0 < n:
-            bend[k0] = prev[2] - p
+    for start, end, p, amp in evs:
+        bend = 0.0
+        if glide > 0 and prev is not None and abs(prev[1] - start) < 1e-9 and prev[2] != p:
+            bend = prev[2] - p
+        for k in range(round(start / s), min(n, round(end / s))):
+            if cells[k] is None:  # first event wins, like a piecewise
+                cells[k] = (p, bend, round(start - k * s, 9), round(end - k * s, 9), amp)
         prev = (start, end, p)
     if loop:  # a phrase that repeats inside its loop is written once
-        k = _period(list(zip(pitch, bend)))
-        pitch, bend, loop = pitch[:k], bend[:k], k * s
-    if loop and None not in pitch and len(set(pitch)) == 1 and not any(bend):
-        return _octaves(pitch[0]), []  # one held note: just a number, like v_drone = -1
+        k = _period(cells)
+        cells, loop = cells[:k], k * s
+    col = lambda j, k=0: [None if c is None else c[j] + (k * s if j in (2, 3) else 0) for k, c in enumerate(cells)]
+    pitch, bend, starts, ends, loud = col(0), col(1), col(2), col(3), col(4)
     u = _clock(loop, offset)
     idx = _index(u, s)
-    data = [f"P_{{{name}}}={_list(pitch)}"]
-    if glide > 0 and any(bend):
-        data.append(f"D_{{{name}}}={_list(bend)}")
+    data: list = []
+    glides = glide > 0 and any(bend)
+    levels = {v for v in loud if v is not None}
+    at = lambda lst: f"{lst}_{{{name}}}\\left[i_{{{name}}}\\left(x\\right)\\right]"
+    since, until = f"{u}-{at('S')}", f"{at('E')}-{u}"
+    shape = _adsr_from(since, until, env) if env else "1"
+    timed = glides or shape != "1"  # something needs note start/end times
+    if timed:
+        data += [f"S_{{{name}}}={_list(starts)}", f"E_{{{name}}}={_list(ends)}"]
+    if timed or len(levels) > 1:
         data.append(f"i_{{{name}}}\\left(x\\right)={idx}")
-        i = f"i_{{{name}}}\\left(x\\right)"
-        r = _clock(s, offset)
-        ramp = f"\\max\\left(0,1-\\frac{{{r}}}{{{_fmt(glide)}}}\\right)"
-        return f"\\frac{{P_{{{name}}}\\left[{i}\\right]+D_{{{name}}}\\left[{i}\\right]{ramp}}}{{12}}", data
-    return f"\\frac{{P_{{{name}}}\\left[{idx}\\right]}}{{12}}", data
+
+    if loop and None not in pitch and len(set(pitch)) == 1 and not glides:
+        pitch_latex = _octaves(pitch[0])  # one held note: just a number, like v_drone = -1
+    else:
+        data.insert(0, f"P_{{{name}}}={_list(pitch)}")
+        if glides:
+            data.append(f"D_{{{name}}}={_list(bend)}")
+            ramp = f"\\max\\left(0,1-\\frac{{{since}}}{{{_fmt(glide)}}}\\right)"
+            pitch_latex = f"\\frac{{{at('P')}+{at('D')}{ramp}}}{{12}}"
+        else:
+            plain = at("P") if (timed or len(levels) > 1) else f"P_{{{name}}}\\left[{idx}\\right]"
+            pitch_latex = f"\\frac{{{plain}}}{{12}}"
+
+    amp = None
+    if env is not None or levels != {1}:
+        if len(levels) > 1:
+            data.append(f"V_{{{name}}}={_list(loud)}")
+            amp = at("V") if shape == "1" else f"{at('V')}{shape}"
+        else:
+            (lv,) = levels
+            amp = shape if lv == 1 else (_fmt(lv) if shape == "1" else f"{_fmt(lv)}{shape}")
+    return pitch_latex, amp, data
 
 
 def _shortest_beat(hits: list[Hit], n: int, step: float, delay: float) -> tuple[list[Hit], int]:
@@ -413,13 +442,16 @@ def _tracks_for_voice(v: dict, base_hz: float, song_key=None) -> list[Track]:
     for i in range(width):
         evs = [(n.start, n.end, n.pitches[i], n.amp) for n in notes if len(n.pitches) > i]
         tname = name if width == 1 else f"{name}{i + 1}"
-        as_list = _melody_as_list(tname, evs, loop, offset, glide)
-        pitch, data = as_list if as_list else (_melody_latex(evs, u, glide), [])
-        amp = None
-        if isinstance(env, str) and env not in ENVELOPES:
+        custom = isinstance(env, str) and env not in ENVELOPES  # env given as raw LaTeX
+        as_list = _melody_as_list(tname, evs, loop, offset, glide, None if custom else env_dict)
+        if as_list:
+            pitch, amp, data = as_list
+        else:
+            pitch, data, amp = _melody_latex(evs, u, glide), [], None
+            if env_dict or any(e[3] != 1 for e in evs):
+                amp = _melody_env_latex(evs, u, env_dict or {})
+        if custom:
             amp = env
-        elif env_dict or any(e[3] != 1 for e in evs):
-            amp = _melody_env_latex(evs, u, env_dict or {})
         tracks.append(Track(tname, name, pitch, amp, color, share=1 / width, data=data))
     return tracks
 
