@@ -130,3 +130,16 @@ def test_truncated_files_are_song_errors(data):
     from desmos_music.midi import midi_to_song
     with pytest.raises(SongError):
         midi_to_song(data, "x")
+
+
+def test_imported_song_is_written_clip_style():
+    from desmos_music.build import build_state
+    from desmos_music.midi import midi_to_song
+    data = smf(note_track("Lead", [(0, 240, 69), (240, 240, 72), (480, 480, 76)], tempo=500000),
+               note_track("Kit", [(0, 120, 36), (960, 120, 36)], ch=9))
+    ls = [e.get("latex", "") for e in build_state(midi_to_song(data, "demo"))["expressions"]["list"]]
+    lead = next(l for l in ls if l.startswith("P_{Lead}"))
+    # A4 C5 E5 as semitones from the imported base, on a half-beat grid, then rests to the end
+    assert lead.startswith("P_{Lead}=\\left[-3,0,4,4,\\frac{0}{0}")
+    assert any(l.startswith("v_{kick}") and "h_{kick}" in l for l in ls)
+    assert sum("\\operatorname{tone}" in l for l in ls) == 1
