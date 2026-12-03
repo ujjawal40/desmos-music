@@ -281,3 +281,8 @@ def test_note_can_sit_on_top():
     assert build_state(s)["expressions"]["list"][0]["type"] == "text"
     with pytest.raises(SongError, match="'note'"):
         build_state({**s, "note": "side"})
+
+
+def test_color_must_be_hex():
+    with pytest.raises(SongError, match="color"):
+        build_state(song(latex="0", color="orange"))

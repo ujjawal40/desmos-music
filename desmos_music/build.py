@@ -44,6 +44,7 @@ from .music import (
 )
 
 NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*$")
+COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 PLAYHEAD_ID = "playhead"  # stable id so players can seek with setExpression
 TICK_MS = 50  # ticker step; Desmos fires roughly every 20ms at best
 RESERVED_HELPERS = {"t", "x", "y", "B", "S", "L", "e", "F", "K", "G"}  # F, K, G feed tone()
@@ -494,6 +495,8 @@ def validate(song: dict) -> None:
             raise SongError(f"voice '{name}' needs exactly one of {', '.join(KINDS)}")
         _check_pairs(v, "vibrato", name, single=True)
         _check_pairs(v, "dynamics", name)
+        if "color" in v and not COLOR_RE.match(str(v["color"])):
+            raise SongError(f"voice '{name}': color must look like #c47f1a, got {v['color']!r}")
 
 
 def _is_num(x) -> bool:
