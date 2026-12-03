@@ -252,3 +252,9 @@ def test_equal_hits_need_no_loudness_list():
     ls = latexes(build_state(song(hits="x.x..x..", step=0.25)))
     assert get(ls, "O_{a}") and not any(l.startswith("A_{a}") for l in ls)
     assert get(ls, "a_{a}").startswith("a_{a}\\left(x\\right)=0.6\\max")
+
+
+def test_voice_in_every_section_has_no_condition():
+    s = song(latex="0", **{"in": ["a", "b"]})
+    s["sections"] = [["a", 0, 8], ["b", 8, 16]]
+    assert get(latexes(build_state(s)), "v_{a}") == "v_{a}\\left(x\\right)=0"

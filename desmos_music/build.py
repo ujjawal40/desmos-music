@@ -556,6 +556,8 @@ def build_state(song: dict) -> dict:
     for v, tracks in tracks_by_voice:
         n = v["name"]
         gate = _section_gate(v, sections)
+        if gate and length and len(gate) == 1 and gate[0][0] <= 0 and gate[0][1] >= length:
+            gate = None  # plays in every section: no condition needed
         vib = v.get("vibrato")
         if v.get("dynamics"):
             expr(f"d_{{{n}}}\\left(x\\right)={_dynamics_latex(v['dynamics'])}", settings, hidden=True)
