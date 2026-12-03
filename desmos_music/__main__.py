@@ -50,6 +50,7 @@ def manifest_entry(path) -> dict:
     return {
         "name": Path(path).stem,
         "title": song["title"],
+        "description": song.get("description", ""),
         "length": length,
         "sections": [{"name": n, "start": a, "end": b} for n, (a, b) in sections.items()],
     }

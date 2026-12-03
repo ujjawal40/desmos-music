@@ -129,3 +129,10 @@ def test_explain_prints_the_lines_as_text(capsys):
     assert "B = 220" not in out  # settings hidden by default
     assert main(["explain", "--all", str(ROOT / "songs" / "dune_one.json")]) == 0
     assert "B = 220" in capsys.readouterr().out
+
+
+def test_manifest_carries_the_description():
+    from conftest import ROOT
+    from desmos_music.__main__ import manifest_entry
+    e = manifest_entry(ROOT / "songs" / "arrakis.json")
+    assert e["description"].startswith("Original piece")

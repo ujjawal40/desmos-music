@@ -2,6 +2,7 @@
   {
     "name": "arrakis",
     "title": "Arrakis (Dune-style, original)",
+    "description": "Original piece in the style of a desert-epic score: a beating low D drone, a throat-sung Phrygian chant (D–Eb), war drums, a sliding vocal wail and a sandworm riser. Time unit = 1 beat.",
     "length": 72.0,
     "sections": [
       {
@@ -29,6 +30,7 @@
   {
     "name": "docking",
     "title": "Docking (Interstellar-style, original)",
+    "description": "Original high-tension piece in C minor: a driving organ pulse over i–VI–III–VII, an octave-bouncing bass, a fast Shepard rise, taiko on the downbeats, then everything locks into one held chord. Time unit = 1 beat.",
     "length": 56.0,
     "sections": [
       {
@@ -51,12 +53,14 @@
   {
     "name": "dune_one",
     "title": "Dune — part one (after @measure_plan)",
+    "description": "Recreation of the first section of the viral 'Dune soundtrack on a graphing calculator' clip. Pitch is in octaves relative to base_hz, so 1/12 = one semitone.",
     "length": null,
     "sections": []
   },
   {
     "name": "event_horizon",
     "title": "Event Horizon (Interstellar-style, original)",
+    "description": "Original piece in the style of a space-film organ score: a ticking clock, a swelling pipe-organ drone, an A-minor eighth-note ostinato (i–VI–iv–V), then pads, bass and a slow melody. Time unit = 1 beat.",
     "length": 96.0,
     "sections": [
       {
@@ -84,6 +88,7 @@
   {
     "name": "sietch",
     "title": "Sietch (Dune-style, original)",
+    "description": "Original desert piece in D double-harmonic: a falling Shepard 'wind', a beating reed drone, a chant with ghost notes, swung taiko, a braam at the start of the rite, and a sliding wail. Time unit = 1 beat.",
     "length": 64.0,
     "sections": [
       {
@@ -111,6 +116,7 @@
   {
     "name": "tesseract",
     "title": "Tesseract (Interstellar-style, original)",
+    "description": "Original space-organ piece in E minor: an off-kilter clock (3+3+2), an organ 'pulse' arpeggio over i–VI–III–VII, a Shepard tone that never stops rising, then a quiet bell line. Time unit = 1 beat.",
     "length": 80.0,
     "sections": [
       {
@@ -138,30 +144,35 @@
   {
     "name": "tutorial_1_drone",
     "title": "Tutorial 1 — a drone",
+    "description": "One voice, one number: v_drone(x) = -1 means one octave below B (A2). The tone() line plays it; its harmonics are the K list in settings. Change the timbre and detune, rebuild, and listen.",
     "length": 16,
     "sections": []
   },
   {
     "name": "tutorial_2_melody",
     "title": "Tutorial 2 — a melody with seq",
+    "description": "The seq string becomes P_tune in settings: one semitone per step (0 = A3, 3 = C4, 0/0 = rest). v_tune reads that list at the playhead. '-' holds, '.' rests, ':2' sets a duration in beats. Glide adds the D_tune list of slides.",
     "length": null,
     "sections": []
   },
   {
     "name": "tutorial_3_chords",
     "title": "Tutorial 3 — chords and arpeggios",
+    "description": "Chord symbols like [A3m] become several voices (v_pad1, v_pad2, v_pad3), each with its own note list. The same chords with 'arp' become one moving line, v_arp.",
     "length": null,
     "sections": []
   },
   {
     "name": "tutorial_4_drums",
     "title": "Tutorial 4 — drums",
+    "description": "Drums are written like the clip's kick: h = time since the last hit, pitch = bottom + top·e^(-decay·h). X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.",
     "length": null,
     "sections": []
   },
   {
     "name": "tutorial_5_sections",
     "title": "Tutorial 5 — sections and dynamics",
+    "description": "Sections name stretches of time. 'in' wraps a voice in a condition like {8 ≤ x < 32: ...}; 'dynamics' draws a volume line (d_drone in settings). The playhead loops at the end.",
     "length": 32.0,
     "sections": [
       {
