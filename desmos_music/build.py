@@ -299,6 +299,20 @@ def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: flo
     return f"\\frac{{P_{{{name}}}\\left[{idx}\\right]}}{{12}}", data
 
 
+def _shortest_beat(hits: list[Hit], n: int, step: float, delay: float) -> tuple[list[Hit], int]:
+    """The shortest block of steps that the hits repeat, and the hits inside it."""
+    want = sorted((round(h.start, 9), h.amp) for h in hits)
+    for k in range(1, n):
+        if n % k or (delay and k % 2):
+            continue
+        span = k * step
+        block = [h for h in hits if h.start < span - 1e-9]
+        again = sorted((round(h.start + span * j, 9), h.amp) for j in range(n // k) for h in block)
+        if again == want:
+            return block, k
+    return hits, n
+
+
 def _drum_as_list(name: str, hits: list[Hit], loop, offset: float, step: float, drum: dict,
                   delay: float = 0):
     """A drum the way the clip writes its kick: h = time since the last hit,
@@ -311,6 +325,9 @@ def _drum_as_list(name: str, hits: list[Hit], loop, offset: float, step: float, 
     n = math.ceil(span / step - 1e-9)
     if n > MAX_GRID:
         raise SongError(f"voice '{name}': drum pattern longer than {MAX_GRID} steps")
+    if loop:  # a beat that repeats inside its loop is written once
+        hits, n = _shortest_beat(hits, n, step, delay)
+        loop = n * step
     cell = [k * step + (delay if k % 2 else 0) for k in range(n)]
     onset: list = [None] * n
     level: list = [None] * n

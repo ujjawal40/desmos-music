@@ -326,28 +326,28 @@
       {
         "type": "expression",
         "id": "19",
-        "latex": "O_{pulse}=\\left[0,0,0,0,2,2,2,2\\right]",
+        "latex": "O_{pulse}=\\left[0,0,0,0\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "20",
-        "latex": "A_{pulse}=\\left[0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6\\right]",
+        "latex": "A_{pulse}=\\left[0.6,0.6,0.6,0.6\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "21",
-        "latex": "h_{pulse}\\left(x\\right)=\\operatorname{mod}\\left(x,4\\right)-O_{pulse}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,4\\right)\\right)+1\\right]",
+        "latex": "h_{pulse}\\left(x\\right)=\\operatorname{mod}\\left(x,2\\right)-O_{pulse}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,2\\right)\\right)+1\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "23",
-        "latex": "a_{pulse}\\left(x\\right)=A_{pulse}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,4\\right)\\right)+1\\right]\\max\\left(0,1-\\frac{h_{pulse}\\left(x\\right)}{0.5}\\right)",
+        "latex": "a_{pulse}\\left(x\\right)=A_{pulse}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,2\\right)\\right)+1\\right]\\max\\left(0,1-\\frac{h_{pulse}\\left(x\\right)}{0.5}\\right)",
         "folderId": "settings",
         "hidden": true
       },

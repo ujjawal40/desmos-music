@@ -84,8 +84,8 @@ def test_drums_read_time_since_last_hit_from_a_list():
 
 
 def test_swung_drum_cells_start_on_the_late_hits():
-    ls = latexes(build_state(song(hits="XxXx", step=0.5, swing=0.6)))
-    assert get(ls, "O_{a}") == "O_{a}=\\left[0,0.6,1,1.6\\right]"
+    ls = latexes(build_state(song(hits="XxX.", step=0.5, swing=0.6)))
+    assert get(ls, "O_{a}") == "O_{a}=\\left[0,0.6,1,1\\right]"
     assert "\\ge 0.6:2,1" in get(ls, "h_{a}")
 
 
@@ -234,3 +234,9 @@ def test_repeating_phrase_is_written_once():
     ls = latexes(build_state(song(seq="A3 C4 A3 C4 A3 C4", step=0.5)))
     assert get(ls, "P_{a}") == "P_{a}=\\left[0,3\\right]"
     assert "\\operatorname{mod}\\left(x,1\\right)" in get(ls, "v_{a}")
+
+
+def test_repeating_beat_is_written_once():
+    ls = latexes(build_state(song(hits="X.x. X.x. X.x.", step=0.25)))
+    assert get(ls, "O_{a}") == "O_{a}=\\left[0,0,0.5,0.5\\right]"
+    assert "\\operatorname{mod}\\left(x,1\\right)" in get(ls, "h_{a}")

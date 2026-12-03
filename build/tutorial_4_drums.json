@@ -198,28 +198,28 @@
       {
         "type": "expression",
         "id": "12",
-        "latex": "O_{tick}=\\left[0,0,0.5,0.5,1,1,1.5,1.5,2,2,2.5,2.5,3,3,3.5,3.5\\right]",
+        "latex": "O_{tick}=\\left[0,0\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "13",
-        "latex": "A_{tick}=\\left[0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6,0.6\\right]",
+        "latex": "A_{tick}=\\left[0.6,0.6\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "14",
-        "latex": "h_{tick}\\left(x\\right)=\\operatorname{mod}\\left(x,4\\right)-O_{tick}\\left[\\operatorname{floor}\\left(4\\operatorname{mod}\\left(x,4\\right)\\right)+1\\right]",
+        "latex": "h_{tick}\\left(x\\right)=\\operatorname{mod}\\left(x,0.5\\right)-O_{tick}\\left[\\operatorname{floor}\\left(4\\operatorname{mod}\\left(x,0.5\\right)\\right)+1\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "16",
-        "latex": "a_{tick}\\left(x\\right)=A_{tick}\\left[\\operatorname{floor}\\left(4\\operatorname{mod}\\left(x,4\\right)\\right)+1\\right]\\max\\left(0,1-\\frac{h_{tick}\\left(x\\right)}{0.12}\\right)",
+        "latex": "a_{tick}\\left(x\\right)=A_{tick}\\left[\\operatorname{floor}\\left(4\\operatorname{mod}\\left(x,0.5\\right)\\right)+1\\right]\\max\\left(0,1-\\frac{h_{tick}\\left(x\\right)}{0.12}\\right)",
         "folderId": "settings",
         "hidden": true
       },
