@@ -15,13 +15,14 @@ Our reading of it is that `y` is pitch in octaves (that's why the denominators a
 ## Layout
 - `songs/*.json` — song definitions (the source of truth)
 - `desmos_music/music.py` — note names, scales/degrees, chord symbols, arpeggiator, `seq`/`hits` parsers, presets (ENVELOPES, TIMBRES, DRUMS). No LaTeX here.
-- `desmos_music/stats.py` — `song_stats` and `lint` (frequency range, tone count, gain per section, phrase alignment)
+- `desmos_music/stats.py` — `song_stats` and `lint` (frequency range, tone count, gain per section, phrase alignment, long voice lines, unused helpers)
+- `desmos_music/pretty.py` — `latex_to_text`: Desmos LaTeX → plain text, used by `explain` and the long-line lint
 - `desmos_music/midi.py` — dependency-free MIDI → song importer
 - `docs/COOKBOOK.md` — sound recipes; `tests/test_docs.py` builds every snippet
 - `desmos_music/build.py` — song → Desmos state JSON (`build_state`): voices → Tracks → LaTeX
-- `desmos_music/__main__.py` — CLI: build (`--check`), `new --style`, `serve`, `watch`, `stats`, `import-midi`
+- `desmos_music/__main__.py` — CLI: build (`--check`), `new --style` (basic/clip/dune/interstellar), `serve`, `watch`, `stats`, `explain`, `import-midi`
 - `build/` — generated output: `<song>.json` (state), `<song>.console.js` (`Calc.setState(...)` to paste on desmos.com), `index.json` (song list for the player)
-- Songs: `dune_one` (clip transcription), `arrakis`/`sietch` (original Dune-style), `event_horizon`/`tesseract`/`docking` (original Interstellar-style), `tutorial_1..5`. Bundled pieces are original compositions *in the style of* those scores; don't transcribe the copyrighted film themes.
+- Songs: `dune_one` (clip transcription), `arrakis`/`sietch` (original Dune-style), `event_horizon`/`tesseract`/`docking` (original Interstellar-style), `harvester`/`slingshot` (original, hand-written in `latex` + `helpers` like the clip), `tutorial_1..6`. Bundled pieces are original compositions *in the style of* those scores; don't transcribe the copyrighted film themes.
 - `web/index.html` — local player using the Desmos API (demo key)
 - `tests/` — pytest
 
@@ -52,4 +53,6 @@ Our reading of it is that `y` is pitch in octaves (that's why the denominators a
 
 ## Conventions
 - Pitch is always in octaves relative to `B`. Keep the generator pure (dict in, dict out) and test it.
+- Keep what sits on top of the graph short and hand-readable (check with `python -m desmos_music explain`). Plumbing goes in the `settings` folder. Prefer plain numbers, clocks and short lists over long piecewises.
+- After changing generated LaTeX, compare old vs new builds in Desmos (pitch, F/K/G at many sample points); unit tests alone missed the one-argument `join()` error.
 - Run `python -m pytest -q` and `python -m desmos_music` (or `make check`) before committing. Bundled songs must be lint-clean (`stats`), except `dune_one`.
