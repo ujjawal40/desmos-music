@@ -12,6 +12,8 @@
     select, button { font: inherit; }
     #pos { min-width: 16ch; color: #ffd27a; }
     #calc { flex: 1; min-height: 0; position: relative; }
+    #about { padding: 0 12px 8px; color: #c9b89a; font-size: 0.9em; }
+    #about:empty { display: none; }
   </style>
 </head>
 <body>
@@ -26,6 +28,7 @@
     <button id="copy" title="Copy the Calc.setState(...) script to paste into the console on desmos.com">Copy for desmos.com</button>
     <span>Space = play/pause. No sound? Click the speaker icon above the expression list.</span>
   </header>
+  <div id="about"></div>
   <div id="calc"></div>
   <script>
     const calc = Desmos.GraphingCalculator(document.getElementById('calc'), { expressionsCollapsed: false });
@@ -38,6 +41,9 @@
       lastText = await res.text();
       setGraph(JSON.parse(lastText));
       document.getElementById('play').textContent = '▶ Play';
+      // The song's note lives in the closed settings folder, so show it here.
+      const song = songs.find((s) => s.name === name) || {};
+      document.getElementById('about').textContent = song.description || '';
     }
     let songs = [];
     // calc.setState() disconnects HelperExpressions, so every setState goes
