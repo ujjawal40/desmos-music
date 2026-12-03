@@ -83,3 +83,8 @@ def test_lint_long_voice_line():
     long = "+".join(f"\\sin\\left({k}x\\right)" for k in range(1, 30))
     assert any("v_a is" in w and "helper" in w for w in lint(one_voice(latex=long)))
     assert not any("helper" in w for w in lint(one_voice(latex="\\sin\\left(x\\right)")))
+
+
+def test_stats_counts_lines_on_top():
+    st = song_stats(load_song("dune_one.json"))
+    assert st["top_lines"] == 11  # t, h, w, six voices, y, tone

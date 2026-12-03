@@ -156,7 +156,7 @@ def cmd_stats(argv) -> int:
         print(f"\n{st['title']}  ({path})")
         beats = f"{st['length_beats']:g}" if st["length_beats"] else "-"
         print(f"  {beats} beats, {secs}, B = {st['base_hz']:.1f} Hz, "
-              f"{st['tones']} tones, {st['expressions']} expressions")
+              f"{st['tones']} tones, {st['top_lines']} lines on top ({st['expressions']} in all)")
         if st["sections"]:
             print("  " + " → ".join(f"{x['name']} {x['start']:g}–{x['end']:g}" for x in st["sections"]))
         for v in st["voices"]:

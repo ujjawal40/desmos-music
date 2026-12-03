@@ -101,6 +101,7 @@ def song_stats(song: dict) -> dict:
         "seconds": length / speed if length else None,
         "tones": tone_count(song),
         "expressions": len(state["expressions"]["list"]),
+        "top_lines": sum(1 for e in state["expressions"]["list"] if "folderId" not in e and e["type"] != "folder"),
         "voices": voices,
         "sections": [{"name": n, "start": a, "end": b} for n, (a, b) in sections.items()],
     }
