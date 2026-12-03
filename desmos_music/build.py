@@ -350,10 +350,15 @@ def _drum_as_list(name: str, hits: list[Hit], loop, offset: float, step: float, 
         data = [f"{hx}={u}"]
         amp = fade if hits[0].amp == 1 else f"{_fmt(hits[0].amp)}{fade}"
     else:
-        data = [f"O_{{{name}}}={_list(onset)}",
-                f"A_{{{name}}}={_list(level)}",
-                f"{hx}={u}-O_{{{name}}}\\left[{idx}\\right]"]
-        amp = f"A_{{{name}}}\\left[{idx}\\right]{fade}"
+        data = [f"O_{{{name}}}={_list(onset)}"]
+        levels = {h.amp for h in hits}
+        if len(levels) == 1:  # every hit equally loud: no loudness list
+            (lv,) = levels
+            amp = fade if lv == 1 else f"{_fmt(lv)}{fade}"
+        else:
+            data.append(f"A_{{{name}}}={_list(level)}")
+            amp = f"A_{{{name}}}\\left[{idx}\\right]{fade}"
+        data.append(f"{hx}={u}-O_{{{name}}}\\left[{idx}\\right]")
     body = f"{_fmt(bottom)}+{_fmt(top)}e^{{-{_fmt(decay)}{hx}}}" if top and decay else _fmt(bottom + top)
     pitch = f"\\left\\{{{hx}<{_fmt(ln)}:{body}\\right\\}}"
     return pitch, amp, data

@@ -246,3 +246,9 @@ def test_one_hit_per_bar_needs_no_lists():
     ls = latexes(build_state(song(hits="X...", step=0.5)))
     assert get(ls, "h_{a}") == "h_{a}\\left(x\\right)=\\operatorname{mod}\\left(x,2\\right)"
     assert not any(l.startswith("O_{a}") for l in ls)
+
+
+def test_equal_hits_need_no_loudness_list():
+    ls = latexes(build_state(song(hits="x.x..x..", step=0.25)))
+    assert get(ls, "O_{a}") and not any(l.startswith("A_{a}") for l in ls)
+    assert get(ls, "a_{a}").startswith("a_{a}\\left(x\\right)=0.6\\max")
