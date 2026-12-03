@@ -76,3 +76,10 @@ def test_bundled_songs_are_lint_clean():
     for path in sorted((ROOT / "songs").glob("*.json")):
         if path.name not in LINT_EXEMPT:
             assert lint(load_song(path.name)) == [], path.name
+
+
+def test_lint_long_voice_line():
+    from desmos_music.stats import lint
+    long = "+".join(f"\\sin\\left({k}x\\right)" for k in range(1, 30))
+    assert any("v_a is" in w and "helper" in w for w in lint(one_voice(latex=long)))
+    assert not any("helper" in w for w in lint(one_voice(latex="\\sin\\left(x\\right)")))

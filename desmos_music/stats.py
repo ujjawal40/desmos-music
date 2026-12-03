@@ -108,6 +108,7 @@ def song_stats(song: dict) -> dict:
 
 MAX_TONES = 32
 MAX_GAIN = 1.8
+MAX_LINE = 120  # characters of plain text; the clip's lines are all far shorter
 
 
 def lint(song: dict) -> list[str]:
@@ -137,6 +138,15 @@ def lint(song: dict) -> list[str]:
             if 1e-9 < into < loop - 1e-9:
                 warns.append(f"voice '{v['name']}' enters section '{name}' {into:g} beats into its "
                              f"{loop:g}-beat phrase; set \"offset\": {start:g} to start it from the top")
+    from .pretty import latex_to_text
+    for e in build_state(song)["expressions"]["list"]:
+        latex = e.get("latex", "")
+        if "folderId" not in e and latex.startswith("v_"):
+            text = latex_to_text(latex)
+            if len(text) > MAX_LINE:
+                name = text.split("(")[0]
+                warns.append(f"{name} is {len(text)} characters long; move parts of it into a "
+                             "helper to keep the graph readable like the clip")
     if st["tones"] > MAX_TONES:
         warns.append(f"{st['tones']} tones in tone(); above ~{MAX_TONES} playback may stutter "
                      "(use simpler timbres or fewer voices)")
