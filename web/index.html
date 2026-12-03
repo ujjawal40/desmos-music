@@ -23,6 +23,7 @@
     <button id="load">Load</button>
     <button id="play">▶ Play</button>
     <button id="restart">⏮ Restart</button>
+    <button id="settings" title="Open or close the settings folder (tempo, mix, note lists)">⚙ settings</button>
     <code id="pos">–</code>
     <label title="Reload the graph when build/ changes (run: python -m desmos_music watch)"><input type="checkbox" id="live" /> live</label>
     <button id="copy" title="Copy the Calc.setState(...) script to paste into the console on desmos.com">Copy for desmos.com</button>
@@ -93,6 +94,13 @@
     }
     const isPlaying = () => calc.getState().expressions.ticker?.playing;
     document.getElementById('play').onclick = () => setPlaying(!isPlaying());
+    document.getElementById('settings').onclick = () => {
+      const s = calc.getState();
+      const folder = s.expressions.list.find((e) => e.type === 'folder' && e.id === 'settings');
+      if (!folder) return;
+      folder.collapsed = !folder.collapsed;
+      setGraph(s);
+    };
     document.getElementById('restart').onclick = () => {
       calc.setExpression({ id: 'playhead', latex: 't=0' });
     };
