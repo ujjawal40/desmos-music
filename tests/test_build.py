@@ -240,3 +240,9 @@ def test_repeating_beat_is_written_once():
     ls = latexes(build_state(song(hits="X.x. X.x. X.x.", step=0.25)))
     assert get(ls, "O_{a}") == "O_{a}=\\left[0,0,0.5,0.5\\right]"
     assert "\\operatorname{mod}\\left(x,1\\right)" in get(ls, "h_{a}")
+
+
+def test_one_hit_per_bar_needs_no_lists():
+    ls = latexes(build_state(song(hits="X...", step=0.5)))
+    assert get(ls, "h_{a}") == "h_{a}\\left(x\\right)=\\operatorname{mod}\\left(x,2\\right)"
+    assert not any(l.startswith("O_{a}") for l in ls)

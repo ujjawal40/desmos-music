@@ -344,12 +344,18 @@ def _drum_as_list(name: str, hits: list[Hit], loop, offset: float, step: float, 
     else:
         idx = _index(u, step)
     hx = f"h_{{{name}}}\\left(x\\right)"
-    data = [f"O_{{{name}}}={_list(onset)}",
-            f"A_{{{name}}}={_list(level)}",
-            f"{hx}={u}-O_{{{name}}}\\left[{idx}\\right]"]
+    fade = f"\\max\\left(0,1-\\frac{{{hx}}}{{{_fmt(ln)}}}\\right)"
+    if loop and len(hits) == 1 and hits[0].start == 0:
+        # one hit per bar: h is just the clock, like the clip's h = frac(x/2)
+        data = [f"{hx}={u}"]
+        amp = fade if hits[0].amp == 1 else f"{_fmt(hits[0].amp)}{fade}"
+    else:
+        data = [f"O_{{{name}}}={_list(onset)}",
+                f"A_{{{name}}}={_list(level)}",
+                f"{hx}={u}-O_{{{name}}}\\left[{idx}\\right]"]
+        amp = f"A_{{{name}}}\\left[{idx}\\right]{fade}"
     body = f"{_fmt(bottom)}+{_fmt(top)}e^{{-{_fmt(decay)}{hx}}}" if top and decay else _fmt(bottom + top)
     pitch = f"\\left\\{{{hx}<{_fmt(ln)}:{body}\\right\\}}"
-    amp = f"A_{{{name}}}\\left[{idx}\\right]\\max\\left(0,1-\\frac{{{hx}}}{{{_fmt(ln)}}}\\right)"
     return pitch, amp, data
 
 

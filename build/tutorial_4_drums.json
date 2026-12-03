@@ -37,20 +37,20 @@
       },
       {
         "type": "expression",
-        "id": "15",
+        "id": "13",
         "latex": "v_{tick}\\left(x\\right)=\\left\\{h_{tick}\\left(x\\right)<0.12:2.5\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "17",
+        "id": "15",
         "latex": "y=\\left[v_{kick}\\left(x+t\\right),v_{toms}\\left(x+t\\right),v_{tick}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
         "color": "#f5a623",
         "lineWidth": "3"
       },
       {
         "type": "expression",
-        "id": "18",
+        "id": "16",
         "latex": "\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)"
       },
       {
@@ -61,13 +61,13 @@
       },
       {
         "type": "text",
-        "id": "19",
+        "id": "17",
         "folderId": "settings",
         "text": "Tutorial 4 — drums\nDrums are fast pitch drops: X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
       },
       {
         "type": "expression",
-        "id": "20",
+        "id": "18",
         "latex": "B=220",
         "slider": {
           "hardMin": true,
@@ -79,7 +79,7 @@
       },
       {
         "type": "expression",
-        "id": "21",
+        "id": "19",
         "latex": "S=1.5",
         "slider": {
           "hardMin": true,
@@ -91,7 +91,7 @@
       },
       {
         "type": "expression",
-        "id": "22",
+        "id": "20",
         "latex": "L=8",
         "slider": {
           "hardMin": true,
@@ -102,7 +102,7 @@
       },
       {
         "type": "expression",
-        "id": "23",
+        "id": "21",
         "latex": "g_{kick}=0.7",
         "slider": {
           "hardMin": true,
@@ -115,7 +115,7 @@
       },
       {
         "type": "expression",
-        "id": "24",
+        "id": "22",
         "latex": "g_{toms}=0.35",
         "slider": {
           "hardMin": true,
@@ -128,7 +128,7 @@
       },
       {
         "type": "expression",
-        "id": "25",
+        "id": "23",
         "latex": "g_{tick}=0.08",
         "slider": {
           "hardMin": true,
@@ -198,54 +198,40 @@
       {
         "type": "expression",
         "id": "12",
-        "latex": "O_{tick}=\\left[0,0\\right]",
-        "folderId": "settings",
-        "hidden": true
-      },
-      {
-        "type": "expression",
-        "id": "13",
-        "latex": "A_{tick}=\\left[0.6,0.6\\right]",
+        "latex": "h_{tick}\\left(x\\right)=\\operatorname{mod}\\left(x,0.5\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "14",
-        "latex": "h_{tick}\\left(x\\right)=\\operatorname{mod}\\left(x,0.5\\right)-O_{tick}\\left[\\operatorname{floor}\\left(4\\operatorname{mod}\\left(x,0.5\\right)\\right)+1\\right]",
+        "latex": "a_{tick}\\left(x\\right)=0.6\\max\\left(0,1-\\frac{h_{tick}\\left(x\\right)}{0.12}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "16",
-        "latex": "a_{tick}\\left(x\\right)=A_{tick}\\left[\\operatorname{floor}\\left(4\\operatorname{mod}\\left(x,0.5\\right)\\right)+1\\right]\\max\\left(0,1-\\frac{h_{tick}\\left(x\\right)}{0.12}\\right)",
-        "folderId": "settings",
-        "hidden": true
-      },
-      {
-        "type": "expression",
-        "id": "26",
+        "id": "24",
         "latex": "F\\left(x\\right)=\\left[v_{kick}\\left(x\\right),v_{toms}\\left(x\\right),v_{tick}\\left(x\\right)\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "27",
+        "id": "25",
         "latex": "K=\\left[1,1,1\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "28",
+        "id": "26",
         "latex": "G\\left(x\\right)=\\left[g_{kick}\\cdot a_{kick}\\left(x\\right),g_{toms}\\cdot a_{toms}\\left(x\\right),g_{tick}\\cdot a_{tick}\\left(x\\right)\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "29",
+        "id": "27",
         "latex": "\\left(0,\\left[v_{kick}\\left(t\\right),v_{toms}\\left(t\\right),v_{tick}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
         "color": "#f5a623",
@@ -253,7 +239,7 @@
       },
       {
         "type": "expression",
-        "id": "30",
+        "id": "28",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
