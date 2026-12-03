@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Clip-style graphs
+- Graphs now look like the @measure_plan clip: on top only `t`, helpers, one line per voice, one `y = […]` line and one `tone(…)` line. Arrakis goes from 81 expressions in 5 open folders to 11 lines plus one collapsed `settings` folder.
+- Melodies are lists of semitones read at the playhead (`P_name`), with rests as `0/0`. Drums are written like the clip's kick, from the time since the last hit (`h_name`).
+- All voices play through a single `tone()` list. Mute sliders are gone: set a voice's gain to 0.
+- Touching sections in `in` merge, so a voice in `storm` and `worm` gets one `{16 ≤ x < 64: …}`.
+
 ## 0.2.0 — 2026-11-23
 
 ### Composing
