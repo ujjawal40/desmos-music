@@ -121,6 +121,24 @@
     ]
   },
   {
+    "name": "slingshot",
+    "title": "Slingshot (Interstellar-style, original, hand-written)",
+    "description": "Original piece written the way the clip is. c counts the chord (Am, F, Dm, E, one bar each), r is its root and m its third, both read from short lists. One formula plays the whole sixteenth-note organ arpeggio: root, third, fifth, octave. A clock ticks on the eighths, a pedal holds the root, and a high fifth swells in for the second cycle. Time unit = 1 beat.",
+    "length": 32,
+    "sections": [
+      {
+        "name": "launch",
+        "start": 0.0,
+        "end": 16.0
+      },
+      {
+        "name": "burn",
+        "start": 16.0,
+        "end": 32.0
+      }
+    ]
+  },
+  {
     "name": "tesseract",
     "title": "Tesseract (Interstellar-style, original)",
     "description": "Original space-organ piece in E minor: an off-kilter clock (3+3+2), an organ 'pulse' arpeggio over i–VI–III–VII, a Shepard tone that never stops rising, then a quiet bell line. Time unit = 1 beat.",

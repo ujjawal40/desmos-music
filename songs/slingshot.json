@@ -1,0 +1,32 @@
+{
+  "title": "Slingshot (Interstellar-style, original, hand-written)",
+  "description": "Original piece written the way the clip is. c counts the chord (Am, F, Dm, E, one bar each), r is its root and m its third, both read from short lists. One formula plays the whole sixteenth-note organ arpeggio: root, third, fifth, octave. A clock ticks on the eighths, a pedal holds the root, and a high fifth swells in for the second cycle. Time unit = 1 beat.",
+  "base": "A3",
+  "bpm": 66,
+  "window": 8,
+  "length": 32,
+  "sections": [
+    {"name": "launch", "start": 0, "end": 16},
+    {"name": "burn", "start": 16, "end": 32}
+  ],
+  "helpers": {
+    "h": "\\operatorname{mod}\\left(2x,1\\right)",
+    "q": "\\operatorname{mod}\\left(\\frac{x}{16},1\\right)",
+    "c": "\\operatorname{floor}\\left(4q\\left(x\\right)\\right)+1",
+    "r": "\\left[0,-4,-7,-5\\right]\\left[c\\left(x\\right)\\right]",
+    "m": "\\left[3,4,3,4\\right]\\left[c\\left(x\\right)\\right]"
+  },
+  "voices": [
+    {"name": "tick", "comment": "A short click on every eighth note.",
+     "latex": "\\left\\{h\\left(x\\right)<0.08:3\\right\\}", "gain": 0.05, "color": "#e8e0c8"},
+    {"name": "pedal", "comment": "The chord root, an octave down.",
+     "latex": "\\frac{r\\left(x\\right)-12}{12}", "timbre": "organ", "detune": 5,
+     "dynamics": [[0, 0], [8, 1], [28, 1], [32, 0]], "gain": 0.2, "color": "#3e5f86"},
+    {"name": "arp", "comment": "Root, third, fifth, octave, four to a beat.",
+     "latex": "\\frac{r\\left(x\\right)+\\left[0,m\\left(x\\right),7,12\\right]\\left[\\operatorname{floor}\\left(4\\operatorname{mod}\\left(x,1\\right)\\right)+1\\right]}{12}",
+     "timbre": "organ", "dynamics": [[0, 0.4], [16, 1]], "gain": 0.22, "color": "#9cc3e6"},
+    {"name": "swell", "comment": "A high fifth above the root, fading in during 'burn'.",
+     "latex": "\\frac{r\\left(x\\right)+19}{12}", "in": "burn", "timbre": "hollow",
+     "dynamics": [[16, 0], [24, 1], [30, 1], [32, 0]], "gain": 0.12, "color": "#f2f6fb"}
+  ]
+}
