@@ -218,14 +218,14 @@
       {
         "type": "expression",
         "id": "2",
-        "latex": "d_{drone}\\left(x\\right)=\\left\\{x<0:0,x<8:0+0.125\\left(x-0\\right),x<64:1,x<72:1+-0.125\\left(x-64\\right),0\\right\\}",
+        "latex": "d_{drone}\\left(x\\right)=\\left\\{x<0:0,x<8:0.125x,x<64:1,x<72:1-0.125\\left(x-64\\right),0\\right\\}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "5",
-        "latex": "d_{chant}\\left(x\\right)=\\left\\{x<0:0.6,x<16:0.6+0.025\\left(x-0\\right),x<64:1,x<72:1+-0.0875\\left(x-64\\right),0.3\\right\\}",
+        "latex": "d_{chant}\\left(x\\right)=\\left\\{x<0:0.6,x<16:0.6+0.025x,x<64:1,x<72:1-0.0875\\left(x-64\\right),0.3\\right\\}",
         "folderId": "settings",
         "hidden": true
       },
@@ -372,7 +372,7 @@
       {
         "type": "expression",
         "id": "30",
-        "latex": "d_{riser}\\left(x\\right)=\\left\\{x<48:0,x<62:0+0.071429\\left(x-48\\right),x<64:1+-0.5\\left(x-62\\right),0\\right\\}",
+        "latex": "d_{riser}\\left(x\\right)=\\left\\{x<48:0,x<62:0.071429\\left(x-48\\right),x<64:1-0.5\\left(x-62\\right),0\\right\\}",
         "folderId": "settings",
         "hidden": true
       },

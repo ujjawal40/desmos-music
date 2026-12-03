@@ -242,7 +242,7 @@
       {
         "type": "expression",
         "id": "2",
-        "latex": "d_{wind}\\left(x\\right)=\\left\\{x<0:0,x<6:0+0.166667\\left(x-0\\right),1\\right\\}",
+        "latex": "d_{wind}\\left(x\\right)=\\left\\{x<0:0,x<6:0.166667x,1\\right\\}",
         "folderId": "settings",
         "hidden": true
       },
@@ -291,7 +291,7 @@
       {
         "type": "expression",
         "id": "12",
-        "latex": "d_{drone}\\left(x\\right)=\\left\\{x<0:0,x<10:0+0.1\\left(x-0\\right),x<56:1,x<64:1+-0.125\\left(x-56\\right),0\\right\\}",
+        "latex": "d_{drone}\\left(x\\right)=\\left\\{x<0:0,x<10:0.1x,x<56:1,x<64:1-0.125\\left(x-56\\right),0\\right\\}",
         "folderId": "settings",
         "hidden": true
       },

@@ -164,6 +164,15 @@ def _melody_env_latex(evs: list[tuple], u: str, env: dict) -> str:
     return _piecewise(branches)
 
 
+def _ramp(level: float, slope: float, t0: float) -> str:
+    """level + slope·(x - t0), written the short way: 0.125x, 1-0.125(x-64)."""
+    x = "x" if t0 == 0 else f"\\left(x-{_fmt(t0)}\\right)"
+    term = f"{_fmt(abs(slope))}{x}" if abs(slope) != 1 else x
+    if level == 0:
+        return term if slope > 0 else f"-{term}"
+    return f"{_fmt(level)}{'+' if slope > 0 else '-'}{term}"
+
+
 def _dynamics_latex(points: list) -> str:
     pts = sorted((float(a), float(b)) for a, b in points)
     if not pts:
@@ -173,7 +182,7 @@ def _dynamics_latex(points: list) -> str:
         if t1 <= t0:
             continue
         slope = (l1 - l0) / (t1 - t0)
-        body = _fmt(l0) if slope == 0 else f"{_fmt(l0)}+{_fmt(slope)}\\left(x-{_fmt(t0)}\\right)"
+        body = _fmt(l0) if slope == 0 else _ramp(l0, slope, t0)
         branches.append(f"x<{_fmt(t1)}:{body}")
     branches.append(_fmt(pts[-1][1]))
     return _piecewise(branches)

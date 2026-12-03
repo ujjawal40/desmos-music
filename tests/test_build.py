@@ -314,3 +314,10 @@ def test_envelope_reads_note_times_from_lists():
 def test_glide_longer_than_a_step_is_not_cut_short():
     ls = latexes(build_state(song(seq="A3 E4:2", step=0.25, glide=0.4)))
     assert get(ls, "D_{a}") == "D_{a}=\\left[0" + ",-7" * 8 + "\\right]"  # the whole note glides
+
+
+def test_dynamics_ramps_are_written_short():
+    from desmos_music.build import _dynamics_latex
+    d = _dynamics_latex([[0, 0], [8, 1], [64, 1], [72, 0]])
+    assert "x<8:0.125x," in d and "x<72:1-0.125\\left(x-64\\right)" in d
+    assert "+-" not in d and "0+" not in d

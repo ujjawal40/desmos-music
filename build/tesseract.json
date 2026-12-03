@@ -282,7 +282,7 @@
       {
         "type": "expression",
         "id": "7",
-        "latex": "d_{pedal}\\left(x\\right)=\\left\\{x<0:0,x<10:0+0.09\\left(x-0\\right),x<64:0.9+0.001852\\left(x-10\\right),x<80:1+-0.0625\\left(x-64\\right),0\\right\\}",
+        "latex": "d_{pedal}\\left(x\\right)=\\left\\{x<0:0,x<10:0.09x,x<64:0.9+0.001852\\left(x-10\\right),x<80:1-0.0625\\left(x-64\\right),0\\right\\}",
         "folderId": "settings",
         "hidden": true
       },
@@ -506,7 +506,7 @@
       {
         "type": "expression",
         "id": "46",
-        "latex": "d_{rise}\\left(x\\right)=\\left\\{x<48:0,x<56:0+0.125\\left(x-48\\right),1\\right\\}",
+        "latex": "d_{rise}\\left(x\\right)=\\left\\{x<48:0,x<56:0.125\\left(x-48\\right),1\\right\\}",
         "folderId": "settings",
         "hidden": true
       },
