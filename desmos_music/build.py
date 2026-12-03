@@ -406,7 +406,8 @@ def _drum_as_list(name: str, hits: list[Hit], loop, offset: float, step: float, 
             data.append(f"A_{{{name}}}={_list(level)}")
             amp = f"A_{{{name}}}\\left[{idx}\\right]{fade}"
         data.append(f"{hx}={u}-O_{{{name}}}\\left[{idx}\\right]")
-    body = f"{_fmt(bottom)}+{_fmt(top)}e^{{-{_fmt(decay)}{hx}}}" if top and decay else _fmt(bottom + top)
+    coef = "" if top == 1 else _fmt(top)  # e^(...) rather than 1e^(...)
+    body = f"{_fmt(bottom)}+{coef}e^{{-{_fmt(decay)}{hx}}}" if top and decay else _fmt(bottom + top)
     pitch = f"\\left\\{{{hx}<{_fmt(ln)}:{body}\\right\\}}"
     return pitch, amp, data
 

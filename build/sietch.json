@@ -56,7 +56,7 @@
       {
         "type": "expression",
         "id": "30",
-        "latex": "v_{pulse}\\left(x\\right)=\\left\\{16\\le x<40:\\left\\{h_{pulse}\\left(x\\right)<0.5:-1+1e^{-6h_{pulse}\\left(x\\right)}\\right\\}\\right\\}",
+        "latex": "v_{pulse}\\left(x\\right)=\\left\\{16\\le x<40:\\left\\{h_{pulse}\\left(x\\right)<0.5:-1+e^{-6h_{pulse}\\left(x\\right)}\\right\\}\\right\\}",
         "hidden": true
       },
       {

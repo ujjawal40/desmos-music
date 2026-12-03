@@ -332,3 +332,8 @@ def test_glide_ramp_lives_in_a_helper():
     ls = latexes(build_state(song(seq="A3 E4", glide=0.2)))
     assert "b_{a}\\left(x\\right)" in get(ls, "v_{a}") and "\\max" not in get(ls, "v_{a}")
     assert get(ls, "b_{a}").startswith("b_{a}\\left(x\\right)=\\max\\left(0,1-")
+
+
+def test_unit_drum_drop_has_no_coefficient():
+    v = get(latexes(build_state(song(hits="x.x.", step=0.5, drum="tom"))), "v_{a}")
+    assert "+e^{-6h_{a}" in v and "1e^" not in v

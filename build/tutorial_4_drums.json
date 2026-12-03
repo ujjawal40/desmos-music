@@ -37,7 +37,7 @@
       {
         "type": "expression",
         "id": "10",
-        "latex": "v_{toms}\\left(x\\right)=\\left\\{h_{toms}\\left(x\\right)<0.5:-1+1e^{-6h_{toms}\\left(x\\right)}\\right\\}",
+        "latex": "v_{toms}\\left(x\\right)=\\left\\{h_{toms}\\left(x\\right)<0.5:-1+e^{-6h_{toms}\\left(x\\right)}\\right\\}",
         "hidden": true
       },
       {
