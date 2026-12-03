@@ -66,7 +66,7 @@
     }
     async function init() {
       const sel = document.getElementById('song');
-      const res = await fetch('../build/index.json');
+      const res = await fetch('../build/index.json', { cache: 'no-store' });  // the list changes on every build
       songs = res.ok ? await res.json() : [{ name: 'dune_one', title: 'dune_one' }];
       for (const s of songs) sel.add(new Option(s.title, s.name));
       const want = new URLSearchParams(location.search).get('song') || localStorage.getItem('desmos-music:song');
