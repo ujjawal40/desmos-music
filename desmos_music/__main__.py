@@ -1,7 +1,7 @@
 """CLI.
 
   python -m desmos_music [songs...] [-o build]   build songs (default: songs/*.json)
-  python -m desmos_music new NAME [--style S]    scaffold songs/NAME.json (basic, dune, interstellar)
+  python -m desmos_music new NAME [--style S]    scaffold songs/NAME.json (basic, clip, dune, interstellar)
   python -m desmos_music serve [--port 8000]     build all, then serve the local player
   python -m desmos_music stats [songs...]        duration, tone count, ranges, warnings
   python -m desmos_music import-midi FILE.mid    convert a MIDI file into songs/<name>.json
@@ -58,6 +58,22 @@ def manifest_entry(path) -> dict:
 
 STYLES = {
     "basic": TEMPLATE,
+    "clip": {
+        "title": "Untitled",
+        "description": "Written by hand like the clip: two clocks (h = one beat, w = one bar) and a few short formulas.",
+        "base": "A3", "bpm": 70, "window": 8, "length": 32,
+        "helpers": {"h": "\\operatorname{mod}\\left(x,1\\right)",
+                    "w": "\\operatorname{mod}\\left(\\frac{x}{4},1\\right)"},
+        "voices": [
+            {"name": "kick", "latex": "\\left\\{h\\left(x\\right)<0.25:e^{-12h\\left(x\\right)}-2\\right\\}",
+             "gain": 0.7, "color": "#f5a623"},
+            {"name": "drone", "latex": "-1", "timbre": "organ", "gain": 0.25, "color": "#8a5a1c"},
+            {"name": "steps", "latex": "\\frac{3\\operatorname{floor}\\left(4w\\left(x\\right)\\right)}{12}",
+             "timbre": "hollow", "gain": 0.2, "color": "#ffd27a"},
+            {"name": "rise", "latex": "\\left\\{w\\left(x\\right)>0.5:\\frac{7}{12}+\\frac{w\\left(x\\right)-0.5}{3}\\right\\}",
+             "gain": 0.15, "color": "#fff1c9"},
+        ],
+    },
     "interstellar": {
         "title": "Untitled", "description": "Space-organ starter: clock, pedal, arpeggio, pads.",
         "base": "A3", "key": "A3 minor", "bpm": 70, "window": 8,

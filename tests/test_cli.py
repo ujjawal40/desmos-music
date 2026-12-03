@@ -136,3 +136,11 @@ def test_manifest_carries_the_description():
     from desmos_music.__main__ import manifest_entry
     e = manifest_entry(ROOT / "songs" / "arrakis.json")
     assert e["description"].startswith("Original piece")
+
+
+def test_new_clip_style_is_hand_written_and_lint_clean(in_tmp):
+    from desmos_music.stats import lint
+    assert main(["new", "mine", "--style", "clip"]) == 0
+    song = json.loads((in_tmp / "songs" / "mine.json").read_text())
+    assert set(song["helpers"]) == {"h", "w"} and all("latex" in v for v in song["voices"])
+    assert lint(song) == []
