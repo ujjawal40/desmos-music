@@ -96,3 +96,27 @@ A little `swing` (0.55–0.6) makes it lurch rather than march.
 - Chord voices split their gain across their notes automatically, so a 3-note pad at `gain: 0.3` is as loud as a single voice at 0.3.
 - Above ~25 `tone()` calls the ticker can lag. Drop harmonics on inner voices first (`timbre: "sine"`).
 - Desmos's ticker fires every ~50 ms, so anything shorter than ~0.1 s (at your bpm) may be skipped. Keep drum `len` and `arp_step` above that.
+
+## Write it like the clip
+
+The clip doesn't use `seq` or `hits`. Every sound is one short formula in `x`, built from clocks that restart every beat or bar. You can write voices that way too, with a `latex` voice and optional `helpers` (see `python -m desmos_music new my_song --style clip`, `songs/harvester.json` and tutorial 6).
+
+**A kick from a clock.** `mod(x,1)` restarts every beat, and `{… < 0.3: …}` keeps only the first 0.3 beats. `e^(−12·…)` makes the pitch drop fast:
+
+```json
+{"name": "kick", "latex": "\\left\\{\\operatorname{mod}\\left(x,1\\right)<0.3:1.5e^{-12\\operatorname{mod}\\left(x,1\\right)}-2.2\\right\\}", "gain": 0.6}
+```
+
+**A bass that steps through the bar.** `floor(4·mod(x/4, 1))` counts 0, 1, 2, 3 across a 4-beat bar:
+
+```json
+{"name": "steps", "latex": "-1+\\frac{2\\operatorname{floor}\\left(4\\operatorname{mod}\\left(\\frac{x}{4},1\\right)\\right)}{12}", "timbre": "organ", "gain": 0.2}
+```
+
+**A melody from a list.** Index a list of semitones with the beat number. This is what the generator writes for `seq` voices, and you can write it yourself:
+
+```json
+{"name": "tune", "latex": "\\frac{\\left[0,3,7,5,3,0,-2,0\\right]\\left[\\operatorname{floor}\\left(\\operatorname{mod}\\left(x,8\\right)\\right)+1\\right]}{12}", "timbre": "hollow", "gain": 0.2}
+```
+
+`python -m desmos_music explain songs/<song>.json` prints any song in this form, so you can read what the generator wrote and copy it.
