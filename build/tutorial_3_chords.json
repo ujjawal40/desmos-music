@@ -14,6 +14,11 @@
   "expressions": {
     "list": [
       {
+        "type": "text",
+        "id": "16",
+        "text": "Tutorial 3 — chords and arpeggios\nChord symbols like [A3m] become several voices (v_pad1, v_pad2, v_pad3), each with its own note list. The same chords with 'arp' become one moving line, v_arp.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+      },
+      {
         "type": "expression",
         "id": "playhead",
         "latex": "t=0",
@@ -64,12 +69,6 @@
         "id": "settings",
         "title": "settings",
         "collapsed": true
-      },
-      {
-        "type": "text",
-        "id": "16",
-        "text": "Tutorial 3 — chords and arpeggios\nChord symbols like [A3m] become several voices (pad1, pad2, pad3). The same chords with 'arp' become one moving line.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
-        "folderId": "settings"
       },
       {
         "type": "expression",

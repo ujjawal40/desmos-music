@@ -1,6 +1,7 @@
 {
   "title": "Tutorial 3 — chords and arpeggios",
-  "description": "Chord symbols like [A3m] become several voices (pad1, pad2, pad3). The same chords with 'arp' become one moving line.",
+  "note": "top",
+  "description": "Chord symbols like [A3m] become several voices (v_pad1, v_pad2, v_pad3), each with its own note list. The same chords with 'arp' become one moving line, v_arp.",
   "base": "A3",
   "bpm": 72,
   "voices": [

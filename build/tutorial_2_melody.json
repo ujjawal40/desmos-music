@@ -14,6 +14,11 @@
   "expressions": {
     "list": [
       {
+        "type": "text",
+        "id": "9",
+        "text": "Tutorial 2 — a melody with seq\nThe seq string becomes P_tune in settings: one semitone per step (0 = A3, 3 = C4, 0/0 = rest). v_tune reads that list at the playhead. '-' holds, '.' rests, ':2' sets a duration in beats. Glide adds the D_tune list of slides.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+      },
+      {
         "type": "expression",
         "id": "playhead",
         "latex": "t=0",
@@ -46,12 +51,6 @@
         "id": "settings",
         "title": "settings",
         "collapsed": true
-      },
-      {
-        "type": "text",
-        "id": "9",
-        "text": "Tutorial 2 — a melody with seq\nEach token lasts one step; '-' holds, '.' rests, ':2' sets a duration in beats. Glide slides between touching notes.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
-        "folderId": "settings"
       },
       {
         "type": "expression",

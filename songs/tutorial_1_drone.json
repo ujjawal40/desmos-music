@@ -1,6 +1,7 @@
 {
   "title": "Tutorial 1 — a drone",
-  "description": "One voice, one number. y = -1 means one octave below B (A2). Change the timbre and detune, rebuild, and listen.",
+  "note": "top",
+  "description": "One voice, one number: v_drone(x) = -1 means one octave below B (A2). The tone() line plays it; its harmonics are the K list in settings. Change the timbre and detune, rebuild, and listen.",
   "base": "A3",
   "bpm": 60,
   "length": 16,

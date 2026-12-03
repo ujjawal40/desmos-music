@@ -14,6 +14,11 @@
   "expressions": {
     "list": [
       {
+        "type": "text",
+        "id": "17",
+        "text": "Tutorial 4 — drums\nDrums are written like the clip's kick: h = time since the last hit, pitch = bottom + top·e^(-decay·h). X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+      },
+      {
         "type": "expression",
         "id": "playhead",
         "latex": "t=0",
@@ -58,12 +63,6 @@
         "id": "settings",
         "title": "settings",
         "collapsed": true
-      },
-      {
-        "type": "text",
-        "id": "17",
-        "text": "Tutorial 4 — drums\nDrums are fast pitch drops: X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
-        "folderId": "settings"
       },
       {
         "type": "expression",

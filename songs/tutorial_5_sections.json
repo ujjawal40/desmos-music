@@ -1,6 +1,7 @@
 {
   "title": "Tutorial 5 — sections and dynamics",
-  "description": "Sections name stretches of time; 'in' picks where a voice plays; 'dynamics' draws a volume line. The playhead loops at the end.",
+  "note": "top",
+  "description": "Sections name stretches of time. 'in' wraps a voice in a condition like {8 ≤ x < 32: ...}; 'dynamics' draws a volume line (d_drone in settings). The playhead loops at the end.",
   "base": "D4",
   "key": "D3 phrygian",
   "bpm": 70,
