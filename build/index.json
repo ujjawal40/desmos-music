@@ -86,6 +86,13 @@
     ]
   },
   {
+    "name": "harvester",
+    "title": "Harvester (Dune-style, original, hand-written)",
+    "description": "Original piece written the way the clip is: three clocks (h = beat, w = 8-beat phrase, q = 32-beat cycle) and one short formula per voice. A low D drone, a Phrygian sway between D and Eb, a thumping machine pulse, a howl that bends up a half step and back, and a rising engine whine. Time unit = 1 beat.",
+    "length": 32,
+    "sections": []
+  },
+  {
     "name": "sietch",
     "title": "Sietch (Dune-style, original)",
     "description": "Original desert piece in D double-harmonic: a falling Shepard 'wind', a beating reed drone, a chant with ghost notes, swung taiko, a braam at the start of the rite, and a sliding wail. Time unit = 1 beat.",

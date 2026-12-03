@@ -1,0 +1,29 @@
+{
+  "title": "Harvester (Dune-style, original, hand-written)",
+  "description": "Original piece written the way the clip is: three clocks (h = beat, w = 8-beat phrase, q = 32-beat cycle) and one short formula per voice. A low D drone, a Phrygian sway between D and Eb, a thumping machine pulse, a howl that bends up a half step and back, and a rising engine whine. Time unit = 1 beat.",
+  "base": "D4",
+  "bpm": 72,
+  "window": 8,
+  "length": 32,
+  "helpers": {
+    "h": "\\operatorname{mod}\\left(x,1\\right)",
+    "w": "\\operatorname{mod}\\left(\\frac{x}{8},1\\right)",
+    "q": "\\operatorname{mod}\\left(\\frac{x}{32},1\\right)"
+  },
+  "voices": [
+    {"name": "drone", "comment": "D2, beating against a detuned copy.",
+     "latex": "-2", "timbre": "reed", "detune": 8, "gain": 0.22, "color": "#8a5a1c"},
+    {"name": "sway", "comment": "D3 for four beats, Eb3 for four: the Phrygian half step.",
+     "latex": "-1+\\frac{\\operatorname{floor}\\left(2w\\left(x\\right)\\right)}{12}",
+     "timbre": "brass", "gain": 0.16, "color": "#c47f1a"},
+    {"name": "thump", "comment": "A machine pulse on every beat, like the clip's kick.",
+     "latex": "\\left\\{h\\left(x\\right)<0.35:1.2e^{-10h\\left(x\\right)}-2.4\\right\\}",
+     "gain": 0.55, "color": "#f5a623"},
+    {"name": "howl", "comment": "Second half of each phrase: A4 bends up to Bb4 and back.",
+     "latex": "\\left\\{w\\left(x\\right)>0.5:\\frac{7+\\sin\\left(\\pi\\left(2w\\left(x\\right)-1\\right)\\right)}{12}\\right\\}",
+     "timbre": "hollow", "vibrato": [3, 0.25], "gain": 0.18, "color": "#ffd27a"},
+    {"name": "whine", "comment": "Last 8 beats of the cycle: an octave glissando up from D3.",
+     "latex": "\\left\\{q\\left(x\\right)>0.75:-1+4\\left(q\\left(x\\right)-0.75\\right)\\right\\}",
+     "gain": 0.08, "color": "#fff1c9"}
+  ]
+}
