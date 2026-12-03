@@ -47,13 +47,18 @@ def test_rejects_bad_helper():
 def test_chord_splits_into_voices_and_shares_gain():
     ls = latexes(build_state(song(seq="A3+C4+E4:4")))
     assert any(l.startswith("v_{a1}") for l in ls) and any(l.startswith("v_{a3}") for l in ls)
-    assert get(ls, "G\\left(x\\right)").count("0.3333\\cdot g_{a}") == 3
+    assert get(ls, "G\\left(x\\right)").count("0.3333\\cdot g_{a}") == 3  # sine: no lists
     assert not any(l.startswith("m_{") for l in ls)  # no mute sliders any more
 
 
 def test_timbre_adds_partials():
     ls = latexes(build_state(song(latex="0", timbre="organ")))
-    assert get(ls, "K=") == "K=\\left[1,2,4\\right]"
+    assert get(ls, "H_{a}") == "H_{a}=\\left[1,2,4\\right]"
+    assert get(ls, "K=") == "K=H_{a}"  # join() needs two arguments, so one voice is used as is
+    assert get(ls, "F\\left(x\\right)") == "F\\left(x\\right)=v_{a}\\left(x\\right)+C_{a}"
+    two = song(latex="0", timbre="organ")
+    two["voices"].append({"name": "b", "latex": "1"})
+    assert get(latexes(build_state(two)), "K=") == "K=\\operatorname{join}\\left(H_{a},1\\right)"
 
 
 def test_envelope_and_dynamics_in_gain():

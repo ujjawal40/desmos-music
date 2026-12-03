@@ -15,7 +15,7 @@
     "list": [
       {
         "type": "text",
-        "id": "11",
+        "id": "14",
         "text": "Tutorial 2 — a melody with seq\nThe seq string becomes P_tune in settings: one semitone per step (0 = A3, 3 = C4, 0/0 = rest). v_tune reads that list at the playhead. '-' holds, '.' rests, ':2' sets a duration in beats. Glide adds the D_tune list of slides.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
       },
       {
@@ -36,14 +36,14 @@
       },
       {
         "type": "expression",
-        "id": "9",
+        "id": "12",
         "latex": "y=\\left[v_{tune}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
         "color": "#f2f6fb",
         "lineWidth": "3"
       },
       {
         "type": "expression",
-        "id": "10",
+        "id": "13",
         "latex": "\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)"
       },
       {
@@ -54,7 +54,7 @@
       },
       {
         "type": "expression",
-        "id": "12",
+        "id": "15",
         "latex": "B=220",
         "slider": {
           "hardMin": true,
@@ -66,7 +66,7 @@
       },
       {
         "type": "expression",
-        "id": "13",
+        "id": "16",
         "latex": "S=1.3333",
         "slider": {
           "hardMin": true,
@@ -78,7 +78,7 @@
       },
       {
         "type": "expression",
-        "id": "14",
+        "id": "17",
         "latex": "L=8",
         "slider": {
           "hardMin": true,
@@ -89,7 +89,7 @@
       },
       {
         "type": "expression",
-        "id": "15",
+        "id": "18",
         "latex": "g_{tune}=0.4",
         "slider": {
           "hardMin": true,
@@ -144,27 +144,45 @@
       },
       {
         "type": "expression",
-        "id": "16",
-        "latex": "F\\left(x\\right)=\\left[v_{tune}\\left(x\\right),v_{tune}\\left(x\\right),v_{tune}\\left(x\\right)\\right]",
-        "folderId": "settings",
-        "hidden": true
-      },
-      {
-        "type": "expression",
-        "id": "17",
-        "latex": "K=\\left[1,3,5\\right]",
+        "id": "9",
+        "latex": "H_{tune}=\\left[1,3,5\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "18",
-        "latex": "G\\left(x\\right)=\\left[0.6536\\cdot g_{tune}\\cdot a_{tune}\\left(x\\right),0.2157\\cdot g_{tune}\\cdot a_{tune}\\left(x\\right),0.1307\\cdot g_{tune}\\cdot a_{tune}\\left(x\\right)\\right]",
+        "id": "10",
+        "latex": "W_{tune}=\\left[0.6536,0.2157,0.1307\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "11",
+        "latex": "C_{tune}=\\left[0,0,0\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "19",
+        "latex": "F\\left(x\\right)=v_{tune}\\left(x\\right)+C_{tune}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "19",
+        "id": "20",
+        "latex": "K=H_{tune}",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "21",
+        "latex": "G\\left(x\\right)=W_{tune}\\cdot g_{tune}\\cdot a_{tune}\\left(x\\right)",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "22",
         "latex": "\\left(0,\\left[v_{tune}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
         "color": "#f2f6fb",
@@ -172,7 +190,7 @@
       },
       {
         "type": "expression",
-        "id": "20",
+        "id": "23",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",

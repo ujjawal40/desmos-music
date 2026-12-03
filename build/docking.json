@@ -37,74 +37,74 @@
       },
       {
         "type": "expression",
-        "id": "18",
+        "id": "21",
         "latex": "v_{bass}\\left(x\\right)=\\left\\{16\\le x<48:\\frac{P_{bass}\\left[i_{bass}\\left(x\\right)\\right]}{12}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "23",
+        "id": "29",
         "latex": "v_{drums}\\left(x\\right)=\\left\\{16\\le x<48:\\left\\{h_{drums}\\left(x\\right)<1:-1.9+1.2e^{-4h_{drums}\\left(x\\right)}\\right\\}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "26",
+        "id": "32",
         "latex": "v_{rise1}\\left(x\\right)=\\left\\{16\\le x<48:-1+4\\operatorname{mod}\\left(\\frac{x}{4}+0,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "28",
+        "id": "34",
         "latex": "v_{rise2}\\left(x\\right)=\\left\\{16\\le x<48:-1+4\\operatorname{mod}\\left(\\frac{x}{4}+0.25,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "30",
+        "id": "36",
         "latex": "v_{rise3}\\left(x\\right)=\\left\\{16\\le x<48:-1+4\\operatorname{mod}\\left(\\frac{x}{4}+0.5,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "32",
+        "id": "38",
         "latex": "v_{rise4}\\left(x\\right)=\\left\\{16\\le x<48:-1+4\\operatorname{mod}\\left(\\frac{x}{4}+0.75,1\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "38",
+        "id": "44",
         "latex": "v_{lock1}\\left(x\\right)=\\frac{P_{lock1}\\left[i_{lock1}\\left(x\\right)\\right]}{12}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "44",
+        "id": "53",
         "latex": "v_{lock2}\\left(x\\right)=\\frac{P_{lock2}\\left[i_{lock2}\\left(x\\right)\\right]}{12}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "50",
+        "id": "59",
         "latex": "v_{lock3}\\left(x\\right)=\\frac{P_{lock3}\\left[i_{lock3}\\left(x\\right)\\right]}{12}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "56",
+        "id": "65",
         "latex": "v_{lock4}\\left(x\\right)=\\frac{P_{lock4}\\left[i_{lock4}\\left(x\\right)\\right]}{12}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "58",
+        "id": "67",
         "latex": "y=\\left[v_{tick}\\left(x+t\\right),v_{arp}\\left(x+t\\right),v_{bass}\\left(x+t\\right),v_{drums}\\left(x+t\\right),v_{rise1}\\left(x+t\\right),v_{rise2}\\left(x+t\\right),v_{rise3}\\left(x+t\\right),v_{rise4}\\left(x+t\\right),v_{lock1}\\left(x+t\\right),v_{lock2}\\left(x+t\\right),v_{lock3}\\left(x+t\\right),v_{lock4}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
         "color": "#e8e0c8",
         "lineWidth": "3"
       },
       {
         "type": "expression",
-        "id": "59",
+        "id": "68",
         "latex": "\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)"
       },
       {
@@ -115,13 +115,13 @@
       },
       {
         "type": "text",
-        "id": "60",
+        "id": "69",
         "text": "Docking (Interstellar-style, original)\nOriginal high-tension piece in C minor: a driving organ pulse over i–VI–III–VII, an octave-bouncing bass, a fast Shepard rise, taiko on the downbeats, then everything locks into one held chord. Time unit = 1 beat.\nSections: approach (0–16) → spin (16–48) → lock (48–56)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "61",
+        "id": "70",
         "latex": "B=261.6256",
         "slider": {
           "hardMin": true,
@@ -133,7 +133,7 @@
       },
       {
         "type": "expression",
-        "id": "62",
+        "id": "71",
         "latex": "S=1.6667",
         "slider": {
           "hardMin": true,
@@ -145,7 +145,7 @@
       },
       {
         "type": "expression",
-        "id": "63",
+        "id": "72",
         "latex": "L=8",
         "slider": {
           "hardMin": true,
@@ -156,7 +156,7 @@
       },
       {
         "type": "expression",
-        "id": "64",
+        "id": "73",
         "latex": "g_{tick}=0.1",
         "slider": {
           "hardMin": true,
@@ -169,7 +169,7 @@
       },
       {
         "type": "expression",
-        "id": "65",
+        "id": "74",
         "latex": "g_{arp}=0.26",
         "slider": {
           "hardMin": true,
@@ -182,7 +182,7 @@
       },
       {
         "type": "expression",
-        "id": "66",
+        "id": "75",
         "latex": "g_{bass}=0.3",
         "slider": {
           "hardMin": true,
@@ -195,7 +195,7 @@
       },
       {
         "type": "expression",
-        "id": "67",
+        "id": "76",
         "latex": "g_{drums}=0.55",
         "slider": {
           "hardMin": true,
@@ -208,7 +208,7 @@
       },
       {
         "type": "expression",
-        "id": "68",
+        "id": "77",
         "latex": "g_{rise}=0.14",
         "slider": {
           "hardMin": true,
@@ -221,7 +221,7 @@
       },
       {
         "type": "expression",
-        "id": "69",
+        "id": "78",
         "latex": "g_{lock}=0.35",
         "slider": {
           "hardMin": true,
@@ -305,264 +305,318 @@
       {
         "type": "expression",
         "id": "14",
+        "latex": "H_{arp}=\\left[1,2,4\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "15",
+        "latex": "W_{arp}=\\left[0.4651,0.3256,0.2093\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "16",
+        "latex": "C_{arp}=\\left[0,0,0\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "17",
         "latex": "P_{bass}=\\left[-24,-24,-12,-24,-28,-28,-16,-28,-21,-21,-9,-21,-26,-26,-14,-26\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "15",
+        "id": "18",
         "latex": "S_{bass}=\\left[0,0,2,3,4,4,6,7,8,8,10,11,12,12,14,15\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "16",
+        "id": "19",
         "latex": "E_{bass}=\\left[2,2,3,4,6,6,7,8,10,10,11,12,14,14,15,16\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "17",
+        "id": "20",
         "latex": "i_{bass}\\left(x\\right)=\\operatorname{floor}\\left(\\operatorname{mod}\\left(x,16\\right)\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "19",
+        "id": "22",
         "latex": "a_{bass}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x,16\\right)-S_{bass}\\left[i_{bass}\\left(x\\right)\\right]}{0.01},\\max\\left(0.25,1-\\frac{0.75\\left(\\operatorname{mod}\\left(x,16\\right)-S_{bass}\\left[i_{bass}\\left(x\\right)\\right]-0.01\\right)}{0.35}\\right),\\frac{E_{bass}\\left[i_{bass}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x,16\\right)}{0.05}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "20",
+        "id": "23",
+        "latex": "H_{bass}=\\left[1,2,4\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "24",
+        "latex": "W_{bass}=\\left[0.4651,0.3256,0.2093\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "25",
+        "latex": "C_{bass}=\\left[0,0,0\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "26",
         "latex": "O_{drums}=\\left[0,0,0,0,2,2,2,2,4,4,4,4,6,6,7,7\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "21",
+        "id": "27",
         "latex": "A_{drums}=\\left[1,1,1,1,0.6,0.6,0.6,0.6,1,1,1,1,0.6,0.6,0.6,0.6\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "22",
+        "id": "28",
         "latex": "h_{drums}\\left(x\\right)=\\operatorname{mod}\\left(x,8\\right)-O_{drums}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,8\\right)\\right)+1\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "24",
+        "id": "30",
         "latex": "a_{drums}\\left(x\\right)=A_{drums}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,8\\right)\\right)+1\\right]\\max\\left(0,1-\\frac{h_{drums}\\left(x\\right)}{1}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "25",
+        "id": "31",
         "latex": "d_{rise}\\left(x\\right)=\\left\\{x<16:0,x<32:0.0375\\left(x-16\\right),x<48:0.6+0.025\\left(x-32\\right),1\\right\\}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "27",
+        "id": "33",
         "latex": "a_{rise1}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{4}+0,1\\right)\\right)^{2}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "29",
+        "id": "35",
         "latex": "a_{rise2}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{4}+0.25,1\\right)\\right)^{2}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "31",
+        "id": "37",
         "latex": "a_{rise3}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{4}+0.5,1\\right)\\right)^{2}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "33",
+        "id": "39",
         "latex": "a_{rise4}\\left(x\\right)=\\sin\\left(\\pi\\operatorname{mod}\\left(\\frac{x}{4}+0.75,1\\right)\\right)^{2}",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "34",
+        "id": "40",
         "latex": "P_{lock1}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},-12\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "35",
+        "id": "41",
         "latex": "S_{lock1}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},48\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "36",
+        "id": "42",
         "latex": "E_{lock1}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},56\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "37",
+        "id": "43",
         "latex": "i_{lock1}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{x}{8}\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "39",
+        "id": "45",
         "latex": "a_{lock1}\\left(x\\right)=\\min\\left(1,\\frac{x-S_{lock1}\\left[i_{lock1}\\left(x\\right)\\right]}{0.8},\\frac{E_{lock1}\\left[i_{lock1}\\left(x\\right)\\right]-x}{0.8}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "40",
+        "id": "46",
+        "latex": "H_{lock}=\\left[1,2,4,1\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "47",
+        "latex": "W_{lock}=\\left[0.0847,0.0593,0.0381,0.0678\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "48",
+        "latex": "C_{lock}=\\left[0,0,0,0.005\\right]",
+        "folderId": "settings"
+      },
+      {
+        "type": "expression",
+        "id": "49",
         "latex": "P_{lock2}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},-5\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "41",
+        "id": "50",
         "latex": "S_{lock2}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},48\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "42",
+        "id": "51",
         "latex": "E_{lock2}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},56\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "43",
+        "id": "52",
         "latex": "i_{lock2}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{x}{8}\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "45",
+        "id": "54",
         "latex": "a_{lock2}\\left(x\\right)=\\min\\left(1,\\frac{x-S_{lock2}\\left[i_{lock2}\\left(x\\right)\\right]}{0.8},\\frac{E_{lock2}\\left[i_{lock2}\\left(x\\right)\\right]-x}{0.8}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "46",
+        "id": "55",
         "latex": "P_{lock3}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},3\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "47",
+        "id": "56",
         "latex": "S_{lock3}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},48\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "48",
+        "id": "57",
         "latex": "E_{lock3}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},56\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "49",
+        "id": "58",
         "latex": "i_{lock3}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{x}{8}\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "51",
+        "id": "60",
         "latex": "a_{lock3}\\left(x\\right)=\\min\\left(1,\\frac{x-S_{lock3}\\left[i_{lock3}\\left(x\\right)\\right]}{0.8},\\frac{E_{lock3}\\left[i_{lock3}\\left(x\\right)\\right]-x}{0.8}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "52",
+        "id": "61",
         "latex": "P_{lock4}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},7\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "53",
+        "id": "62",
         "latex": "S_{lock4}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},48\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "54",
+        "id": "63",
         "latex": "E_{lock4}=\\left[\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},\\frac{0}{0},56\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "55",
+        "id": "64",
         "latex": "i_{lock4}\\left(x\\right)=\\operatorname{floor}\\left(\\frac{x}{8}\\right)+1",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "57",
+        "id": "66",
         "latex": "a_{lock4}\\left(x\\right)=\\min\\left(1,\\frac{x-S_{lock4}\\left[i_{lock4}\\left(x\\right)\\right]}{0.8},\\frac{E_{lock4}\\left[i_{lock4}\\left(x\\right)\\right]-x}{0.8}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "70",
-        "latex": "F\\left(x\\right)=\\left[v_{tick}\\left(x\\right),v_{arp}\\left(x\\right),v_{arp}\\left(x\\right),v_{arp}\\left(x\\right),v_{bass}\\left(x\\right),v_{bass}\\left(x\\right),v_{bass}\\left(x\\right),v_{drums}\\left(x\\right),v_{rise1}\\left(x\\right),v_{rise2}\\left(x\\right),v_{rise3}\\left(x\\right),v_{rise4}\\left(x\\right),v_{lock1}\\left(x\\right),v_{lock1}\\left(x\\right),v_{lock1}\\left(x\\right),v_{lock1}\\left(x\\right)+0.005,v_{lock2}\\left(x\\right),v_{lock2}\\left(x\\right),v_{lock2}\\left(x\\right),v_{lock2}\\left(x\\right)+0.005,v_{lock3}\\left(x\\right),v_{lock3}\\left(x\\right),v_{lock3}\\left(x\\right),v_{lock3}\\left(x\\right)+0.005,v_{lock4}\\left(x\\right),v_{lock4}\\left(x\\right),v_{lock4}\\left(x\\right),v_{lock4}\\left(x\\right)+0.005\\right]",
+        "id": "79",
+        "latex": "F\\left(x\\right)=\\operatorname{join}\\left(v_{tick}\\left(x\\right),v_{arp}\\left(x\\right)+C_{arp},v_{bass}\\left(x\\right)+C_{bass},v_{drums}\\left(x\\right),v_{rise1}\\left(x\\right),v_{rise2}\\left(x\\right),v_{rise3}\\left(x\\right),v_{rise4}\\left(x\\right),v_{lock1}\\left(x\\right)+C_{lock},v_{lock2}\\left(x\\right)+C_{lock},v_{lock3}\\left(x\\right)+C_{lock},v_{lock4}\\left(x\\right)+C_{lock}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "71",
-        "latex": "K=\\left[1,1,2,4,1,2,4,1,1,1,1,1,1,2,4,1,1,2,4,1,1,2,4,1,1,2,4,1\\right]",
+        "id": "80",
+        "latex": "K=\\operatorname{join}\\left(1,H_{arp},H_{bass},1,1,1,1,1,H_{lock},H_{lock},H_{lock},H_{lock}\\right)",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "72",
-        "latex": "G\\left(x\\right)=\\left[g_{tick}\\cdot a_{tick}\\left(x\\right),0.4651\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.3256\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.2093\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),0.4651\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.3256\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.2093\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),g_{drums}\\cdot a_{drums}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise1}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise2}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise3}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise4}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.0847\\cdot g_{lock}\\cdot a_{lock1}\\left(x\\right),0.0593\\cdot g_{lock}\\cdot a_{lock1}\\left(x\\right),0.0381\\cdot g_{lock}\\cdot a_{lock1}\\left(x\\right),0.0678\\cdot g_{lock}\\cdot a_{lock1}\\left(x\\right),0.0847\\cdot g_{lock}\\cdot a_{lock2}\\left(x\\right),0.0593\\cdot g_{lock}\\cdot a_{lock2}\\left(x\\right),0.0381\\cdot g_{lock}\\cdot a_{lock2}\\left(x\\right),0.0678\\cdot g_{lock}\\cdot a_{lock2}\\left(x\\right),0.0847\\cdot g_{lock}\\cdot a_{lock3}\\left(x\\right),0.0593\\cdot g_{lock}\\cdot a_{lock3}\\left(x\\right),0.0381\\cdot g_{lock}\\cdot a_{lock3}\\left(x\\right),0.0678\\cdot g_{lock}\\cdot a_{lock3}\\left(x\\right),0.0847\\cdot g_{lock}\\cdot a_{lock4}\\left(x\\right),0.0593\\cdot g_{lock}\\cdot a_{lock4}\\left(x\\right),0.0381\\cdot g_{lock}\\cdot a_{lock4}\\left(x\\right),0.0678\\cdot g_{lock}\\cdot a_{lock4}\\left(x\\right)\\right]",
+        "id": "81",
+        "latex": "G\\left(x\\right)=\\operatorname{join}\\left(g_{tick}\\cdot a_{tick}\\left(x\\right),W_{arp}\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),W_{bass}\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),g_{drums}\\cdot a_{drums}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise1}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise2}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise3}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise4}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),W_{lock}\\cdot g_{lock}\\cdot a_{lock1}\\left(x\\right),W_{lock}\\cdot g_{lock}\\cdot a_{lock2}\\left(x\\right),W_{lock}\\cdot g_{lock}\\cdot a_{lock3}\\left(x\\right),W_{lock}\\cdot g_{lock}\\cdot a_{lock4}\\left(x\\right)\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "73",
+        "id": "82",
         "latex": "\\left(0,\\left[v_{tick}\\left(t\\right),v_{arp}\\left(t\\right),v_{bass}\\left(t\\right),v_{drums}\\left(t\\right),v_{rise1}\\left(t\\right),v_{rise2}\\left(t\\right),v_{rise3}\\left(t\\right),v_{rise4}\\left(t\\right),v_{lock1}\\left(t\\right),v_{lock2}\\left(t\\right),v_{lock3}\\left(t\\right),v_{lock4}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
         "color": "#e8e0c8",
@@ -570,7 +624,7 @@
       },
       {
         "type": "expression",
-        "id": "74",
+        "id": "83",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -579,7 +633,7 @@
       },
       {
         "type": "expression",
-        "id": "75",
+        "id": "84",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -589,7 +643,7 @@
       },
       {
         "type": "expression",
-        "id": "76",
+        "id": "85",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -599,7 +653,7 @@
       },
       {
         "type": "expression",
-        "id": "77",
+        "id": "86",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",

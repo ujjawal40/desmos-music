@@ -616,6 +616,11 @@ def build_state(song: dict) -> dict:
         expr(f"{name}\\left(x\\right)={latex}", top, hidden=True)
 
     curves, dots, freqs, mults, gains = [], [], [], [], []
+    timbre_lists: set = set()
+
+    def lst(items: list[str]) -> str:
+        return "\\left[" + ",".join(items) + "\\right]"
+
     for v, tracks in tracks_by_voice:
         n = v["name"]
         gate = _section_gate(v, sections)
@@ -645,22 +650,41 @@ def build_state(song: dict) -> dict:
             if not v.get("muted"):  # a muted voice stays defined but isn't drawn
                 curves.append((n, tr.color, f"v_{{{tr.name}}}\\left(x+t\\right)"))
                 dots.append((n, tr.color, f"v_{{{tr.name}}}\\left(t\\right)"))
-            for mult, cents, weight in _partials(v):
-                weight *= tr.share
-                f = f"v_{{{tr.name}}}\\left(x\\right)"
+            # One entry per track in each of F, K and G. A voice with several
+            # harmonics gets its lists in settings: H (multiples), W (weights)
+            # and C (pitch offsets, for detune), shared by its chord tracks.
+            parts = _partials(v)
+            f = f"v_{{{tr.name}}}\\left(x\\right)"
+            gain = [f"g_{{{n}}}"]
+            if tr.amp:
+                gain.append(f"a_{{{tr.name}}}\\left(x\\right)")
+            if v.get("dynamics"):
+                gain.append(f"d_{{{n}}}\\left(x\\right)")
+            if len(parts) == 1:
+                (mult, cents, weight), = parts
                 freqs.append(f"{f}+{_fmt(cents / 1200)}" if cents else f)
                 mults.append(str(mult))
-                gain = [f"g_{{{n}}}"]
+                weight *= tr.share
                 if abs(weight - 1) > 1e-9:
                     gain.insert(0, _fmt(round(weight, 4)))
-                if tr.amp:
-                    gain.append(f"a_{{{tr.name}}}\\left(x\\right)")
-                if v.get("dynamics"):
-                    gain.append(f"d_{{{n}}}\\left(x\\right)")
-                gains.append("\\cdot ".join(gain))
+            else:
+                if n not in timbre_lists:
+                    timbre_lists.add(n)
+                    expr(f"H_{{{n}}}={lst([str(m) for m, _, _ in parts])}", settings)
+                    expr(f"W_{{{n}}}={lst([_fmt(round(w * tr.share, 4)) for _, _, w in parts])}", settings)
+                    expr(f"C_{{{n}}}={lst([_fmt(c / 1200) for _, c, _ in parts])}", settings)
+                freqs.append(f"{f}+C_{{{n}}}")
+                mults.append(f"H_{{{n}}}")
+                gain.insert(0, f"W_{{{n}}}")
+            gains.append("\\cdot ".join(gain))
 
-    def lst(items: list[str]) -> str:
-        return "\\left[" + ",".join(items) + "\\right]"
+    def joined(items: list[str]) -> str:
+        """join(...) when some voice has harmonic lists, else a plain [ ... ]."""
+        if timbre_lists and len(items) == 1:
+            return items[0]  # Desmos' join() needs at least two arguments
+        if timbre_lists:
+            return "\\operatorname{join}\\left(" + ",".join(items) + "\\right)"
+        return lst(items)
 
     def one(items: list[str]) -> str:
         return items[0] if len(items) == 1 else lst(items)
@@ -700,9 +724,9 @@ def build_state(song: dict) -> dict:
     for e in head:
         e["folderId"] = fid
     settings[:0] = head
-    expr(f"F\\left(x\\right)={lst(freqs)}", settings, hidden=True)
-    expr(f"K={lst(mults)}", settings)
-    expr(f"G\\left(x\\right)={lst(gains)}", settings, hidden=True)
+    expr(f"F\\left(x\\right)={joined(freqs)}", settings, hidden=True)
+    expr(f"K={joined(mults)}", settings)
+    expr(f"G\\left(x\\right)={joined(gains)}", settings, hidden=True)
     if song.get("curves", "one") == "voice":
         groups = {}
         for n, c, latex in dots:
