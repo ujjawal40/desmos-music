@@ -328,8 +328,9 @@ def _melody_as_list(name: str, evs: list[tuple], loop, offset: float, glide: flo
         data.insert(0, f"P_{{{name}}}={_list(pitch)}")
         if glides:
             data.append(f"D_{{{name}}}={_list(bend)}")
-            ramp = f"\\max\\left(0,1-\\frac{{{since}}}{{{_fmt(glide)}}}\\right)"
-            pitch_latex = f"\\frac{{{at('P')}+{at('D')}{ramp}}}{{12}}"
+            # b_name(x): how far the slide still has to go, 1 at the note start -> 0
+            data.append(f"b_{{{name}}}\\left(x\\right)=\\max\\left(0,1-\\frac{{{since}}}{{{_fmt(glide)}}}\\right)")
+            pitch_latex = f"\\frac{{{at('P')}+{at('D')}b_{{{name}}}\\left(x\\right)}}{{12}}"
         else:
             plain = at("P") if (timed or len(levels) > 1) else f"P_{{{name}}}\\left[{idx}\\right]"
             pitch_latex = f"\\frac{{{plain}}}{{12}}"

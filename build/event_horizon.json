@@ -67,20 +67,20 @@
       },
       {
         "type": "expression",
-        "id": "58",
-        "latex": "v_{melody}\\left(x\\right)=\\left\\{48\\le x<80:\\frac{P_{melody}\\left[i_{melody}\\left(x\\right)\\right]+D_{melody}\\left[i_{melody}\\left(x\\right)\\right]\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-48,32\\right)-S_{melody}\\left[i_{melody}\\left(x\\right)\\right]}{0.08}\\right)}{12}+\\frac{0.15}{12}\\sin\\left(5\\pi x\\right)\\right\\}",
+        "id": "59",
+        "latex": "v_{melody}\\left(x\\right)=\\left\\{48\\le x<80:\\frac{P_{melody}\\left[i_{melody}\\left(x\\right)\\right]+D_{melody}\\left[i_{melody}\\left(x\\right)\\right]b_{melody}\\left(x\\right)}{12}+\\frac{0.15}{12}\\sin\\left(5\\pi x\\right)\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "63",
+        "id": "64",
         "latex": "y=\\left[v_{tick}\\left(x+t\\right),v_{drone}\\left(x+t\\right),v_{arp}\\left(x+t\\right),v_{pad1}\\left(x+t\\right),v_{pad2}\\left(x+t\\right),v_{pad3}\\left(x+t\\right),v_{bass}\\left(x+t\\right),v_{melody}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
         "color": "#e8e0c8",
         "lineWidth": "3"
       },
       {
         "type": "expression",
-        "id": "64",
+        "id": "65",
         "latex": "\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)"
       },
       {
@@ -91,13 +91,13 @@
       },
       {
         "type": "text",
-        "id": "65",
+        "id": "66",
         "text": "Event Horizon (Interstellar-style, original)\nOriginal piece in the style of a space-film organ score: a ticking clock, a swelling pipe-organ drone, an A-minor eighth-note ostinato (i–VI–iv–V), then pads, bass and a slow melody. Time unit = 1 beat.\nSections: clock (0–16) → orbit (16–48) → gravity (48–80) → horizon (80–96)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "66",
+        "id": "67",
         "latex": "B=220",
         "slider": {
           "hardMin": true,
@@ -109,7 +109,7 @@
       },
       {
         "type": "expression",
-        "id": "67",
+        "id": "68",
         "latex": "S=1.2",
         "slider": {
           "hardMin": true,
@@ -121,7 +121,7 @@
       },
       {
         "type": "expression",
-        "id": "68",
+        "id": "69",
         "latex": "L=8",
         "slider": {
           "hardMin": true,
@@ -132,7 +132,7 @@
       },
       {
         "type": "expression",
-        "id": "69",
+        "id": "70",
         "latex": "g_{tick}=0.12",
         "slider": {
           "hardMin": true,
@@ -145,7 +145,7 @@
       },
       {
         "type": "expression",
-        "id": "70",
+        "id": "71",
         "latex": "g_{drone}=0.22",
         "slider": {
           "hardMin": true,
@@ -158,7 +158,7 @@
       },
       {
         "type": "expression",
-        "id": "71",
+        "id": "72",
         "latex": "g_{arp}=0.26",
         "slider": {
           "hardMin": true,
@@ -171,7 +171,7 @@
       },
       {
         "type": "expression",
-        "id": "72",
+        "id": "73",
         "latex": "g_{pad}=0.3",
         "slider": {
           "hardMin": true,
@@ -184,7 +184,7 @@
       },
       {
         "type": "expression",
-        "id": "73",
+        "id": "74",
         "latex": "g_{bass}=0.28",
         "slider": {
           "hardMin": true,
@@ -197,7 +197,7 @@
       },
       {
         "type": "expression",
-        "id": "74",
+        "id": "75",
         "latex": "g_{melody}=0.26",
         "slider": {
           "hardMin": true,
@@ -541,52 +541,59 @@
       },
       {
         "type": "expression",
-        "id": "59",
-        "latex": "a_{melody}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-48,32\\right)-S_{melody}\\left[i_{melody}\\left(x\\right)\\right]}{0.25},\\max\\left(0.75,1-\\frac{0.25\\left(\\operatorname{mod}\\left(x-48,32\\right)-S_{melody}\\left[i_{melody}\\left(x\\right)\\right]-0.25\\right)}{0.4}\\right),\\frac{E_{melody}\\left[i_{melody}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x-48,32\\right)}{0.3}\\right)",
+        "id": "58",
+        "latex": "b_{melody}\\left(x\\right)=\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-48,32\\right)-S_{melody}\\left[i_{melody}\\left(x\\right)\\right]}{0.08}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "60",
+        "latex": "a_{melody}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-48,32\\right)-S_{melody}\\left[i_{melody}\\left(x\\right)\\right]}{0.25},\\max\\left(0.75,1-\\frac{0.25\\left(\\operatorname{mod}\\left(x-48,32\\right)-S_{melody}\\left[i_{melody}\\left(x\\right)\\right]-0.25\\right)}{0.4}\\right),\\frac{E_{melody}\\left[i_{melody}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x-48,32\\right)}{0.3}\\right)",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "61",
         "latex": "H_{melody}=\\left[1,3,5\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "61",
+        "id": "62",
         "latex": "W_{melody}=\\left[0.6536,0.2157,0.1307\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "62",
+        "id": "63",
         "latex": "C_{melody}=\\left[0,0,0\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "75",
+        "id": "76",
         "latex": "F\\left(x\\right)=\\operatorname{join}\\left(v_{tick}\\left(x\\right),v_{drone}\\left(x\\right)+C_{drone},v_{arp}\\left(x\\right)+C_{arp},v_{pad1}\\left(x\\right)+C_{pad},v_{pad2}\\left(x\\right)+C_{pad},v_{pad3}\\left(x\\right)+C_{pad},v_{bass}\\left(x\\right)+C_{bass},v_{melody}\\left(x\\right)+C_{melody}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "76",
+        "id": "77",
         "latex": "K=\\operatorname{join}\\left(1,H_{drone},H_{arp},H_{pad},H_{pad},H_{pad},H_{bass},H_{melody}\\right)",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "77",
+        "id": "78",
         "latex": "G\\left(x\\right)=\\operatorname{join}\\left(g_{tick}\\cdot a_{tick}\\left(x\\right),W_{drone}\\cdot g_{drone}\\cdot d_{drone}\\left(x\\right),W_{arp}\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),W_{pad}\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right)\\cdot d_{pad}\\left(x\\right),W_{pad}\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right)\\cdot d_{pad}\\left(x\\right),W_{pad}\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right)\\cdot d_{pad}\\left(x\\right),W_{bass}\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),W_{melody}\\cdot g_{melody}\\cdot a_{melody}\\left(x\\right)\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "78",
+        "id": "79",
         "latex": "\\left(0,\\left[v_{tick}\\left(t\\right),v_{drone}\\left(t\\right),v_{arp}\\left(t\\right),v_{pad1}\\left(t\\right),v_{pad2}\\left(t\\right),v_{pad3}\\left(t\\right),v_{bass}\\left(t\\right),v_{melody}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
         "color": "#e8e0c8",
@@ -594,7 +601,7 @@
       },
       {
         "type": "expression",
-        "id": "79",
+        "id": "80",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -603,7 +610,7 @@
       },
       {
         "type": "expression",
-        "id": "80",
+        "id": "81",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -613,7 +620,7 @@
       },
       {
         "type": "expression",
-        "id": "81",
+        "id": "82",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -623,7 +630,7 @@
       },
       {
         "type": "expression",
-        "id": "82",
+        "id": "83",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -633,7 +640,7 @@
       },
       {
         "type": "expression",
-        "id": "83",
+        "id": "84",
         "latex": "\\left(80-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",

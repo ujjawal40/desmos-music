@@ -97,20 +97,20 @@
       },
       {
         "type": "expression",
-        "id": "72",
-        "latex": "v_{bell}\\left(x\\right)=\\left\\{64\\le x<80:\\frac{P_{bell}\\left[i_{bell}\\left(x\\right)\\right]+D_{bell}\\left[i_{bell}\\left(x\\right)\\right]\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-64,16\\right)-S_{bell}\\left[i_{bell}\\left(x\\right)\\right]}{0.05}\\right)}{12}\\right\\}",
+        "id": "73",
+        "latex": "v_{bell}\\left(x\\right)=\\left\\{64\\le x<80:\\frac{P_{bell}\\left[i_{bell}\\left(x\\right)\\right]+D_{bell}\\left[i_{bell}\\left(x\\right)\\right]b_{bell}\\left(x\\right)}{12}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "74",
+        "id": "75",
         "latex": "y=\\left[v_{tick}\\left(x+t\\right),v_{pedal}\\left(x+t\\right),v_{arp}\\left(x+t\\right),v_{pad1}\\left(x+t\\right),v_{pad2}\\left(x+t\\right),v_{pad3}\\left(x+t\\right),v_{pad4}\\left(x+t\\right),v_{bass}\\left(x+t\\right),v_{rise1}\\left(x+t\\right),v_{rise2}\\left(x+t\\right),v_{rise3}\\left(x+t\\right),v_{rise4}\\left(x+t\\right),v_{bell}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
         "color": "#e8e0c8",
         "lineWidth": "3"
       },
       {
         "type": "expression",
-        "id": "75",
+        "id": "76",
         "latex": "\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)"
       },
       {
@@ -121,13 +121,13 @@
       },
       {
         "type": "text",
-        "id": "76",
+        "id": "77",
         "text": "Tesseract (Interstellar-style, original)\nOriginal space-organ piece in E minor: an off-kilter clock (3+3+2), an organ 'pulse' arpeggio over i–VI–III–VII, a Shepard tone that never stops rising, then a quiet bell line. Time unit = 1 beat.\nSections: drift (0–16) → fold (16–48) → collapse (48–64) → return (64–80)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "77",
+        "id": "78",
         "latex": "B=164.8138",
         "slider": {
           "hardMin": true,
@@ -139,7 +139,7 @@
       },
       {
         "type": "expression",
-        "id": "78",
+        "id": "79",
         "latex": "S=1.0667",
         "slider": {
           "hardMin": true,
@@ -151,7 +151,7 @@
       },
       {
         "type": "expression",
-        "id": "79",
+        "id": "80",
         "latex": "L=8",
         "slider": {
           "hardMin": true,
@@ -162,7 +162,7 @@
       },
       {
         "type": "expression",
-        "id": "80",
+        "id": "81",
         "latex": "g_{tick}=0.1",
         "slider": {
           "hardMin": true,
@@ -175,7 +175,7 @@
       },
       {
         "type": "expression",
-        "id": "81",
+        "id": "82",
         "latex": "g_{pedal}=0.22",
         "slider": {
           "hardMin": true,
@@ -188,7 +188,7 @@
       },
       {
         "type": "expression",
-        "id": "82",
+        "id": "83",
         "latex": "g_{arp}=0.26",
         "slider": {
           "hardMin": true,
@@ -201,7 +201,7 @@
       },
       {
         "type": "expression",
-        "id": "83",
+        "id": "84",
         "latex": "g_{pad}=0.26",
         "slider": {
           "hardMin": true,
@@ -214,7 +214,7 @@
       },
       {
         "type": "expression",
-        "id": "84",
+        "id": "85",
         "latex": "g_{bass}=0.24",
         "slider": {
           "hardMin": true,
@@ -227,7 +227,7 @@
       },
       {
         "type": "expression",
-        "id": "85",
+        "id": "86",
         "latex": "g_{rise}=0.14",
         "slider": {
           "hardMin": true,
@@ -240,7 +240,7 @@
       },
       {
         "type": "expression",
-        "id": "86",
+        "id": "87",
         "latex": "g_{bell}=0.3",
         "slider": {
           "hardMin": true,
@@ -647,34 +647,41 @@
       },
       {
         "type": "expression",
-        "id": "73",
+        "id": "72",
+        "latex": "b_{bell}\\left(x\\right)=\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-64,16\\right)-S_{bell}\\left[i_{bell}\\left(x\\right)\\right]}{0.05}\\right)",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "74",
         "latex": "a_{bell}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-64,16\\right)-S_{bell}\\left[i_{bell}\\left(x\\right)\\right]}{0.005},\\max\\left(0,1-\\frac{1\\left(\\operatorname{mod}\\left(x-64,16\\right)-S_{bell}\\left[i_{bell}\\left(x\\right)\\right]-0.005\\right)}{1.2}\\right),\\frac{E_{bell}\\left[i_{bell}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x-64,16\\right)}{0.05}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "87",
+        "id": "88",
         "latex": "F\\left(x\\right)=\\operatorname{join}\\left(v_{tick}\\left(x\\right),v_{pedal}\\left(x\\right)+C_{pedal},v_{arp}\\left(x\\right)+C_{arp},v_{pad1}\\left(x\\right)+C_{pad},v_{pad2}\\left(x\\right)+C_{pad},v_{pad3}\\left(x\\right)+C_{pad},v_{pad4}\\left(x\\right)+C_{pad},v_{bass}\\left(x\\right)+C_{bass},v_{rise1}\\left(x\\right),v_{rise2}\\left(x\\right),v_{rise3}\\left(x\\right),v_{rise4}\\left(x\\right),v_{bell}\\left(x\\right)\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "88",
+        "id": "89",
         "latex": "K=\\operatorname{join}\\left(1,H_{pedal},H_{arp},H_{pad},H_{pad},H_{pad},H_{pad},H_{bass},1,1,1,1,1\\right)",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "89",
+        "id": "90",
         "latex": "G\\left(x\\right)=\\operatorname{join}\\left(g_{tick}\\cdot a_{tick}\\left(x\\right),W_{pedal}\\cdot g_{pedal}\\cdot d_{pedal}\\left(x\\right),W_{arp}\\cdot g_{arp}\\cdot a_{arp}\\left(x\\right)\\cdot d_{arp}\\left(x\\right),W_{pad}\\cdot g_{pad}\\cdot a_{pad1}\\left(x\\right),W_{pad}\\cdot g_{pad}\\cdot a_{pad2}\\left(x\\right),W_{pad}\\cdot g_{pad}\\cdot a_{pad3}\\left(x\\right),W_{pad}\\cdot g_{pad}\\cdot a_{pad4}\\left(x\\right),W_{bass}\\cdot g_{bass}\\cdot a_{bass}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise1}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise2}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise3}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),0.5\\cdot g_{rise}\\cdot a_{rise4}\\left(x\\right)\\cdot d_{rise}\\left(x\\right),g_{bell}\\cdot a_{bell}\\left(x\\right)\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "90",
+        "id": "91",
         "latex": "\\left(0,\\left[v_{tick}\\left(t\\right),v_{pedal}\\left(t\\right),v_{arp}\\left(t\\right),v_{pad1}\\left(t\\right),v_{pad2}\\left(t\\right),v_{pad3}\\left(t\\right),v_{pad4}\\left(t\\right),v_{bass}\\left(t\\right),v_{rise1}\\left(t\\right),v_{rise2}\\left(t\\right),v_{rise3}\\left(t\\right),v_{rise4}\\left(t\\right),v_{bell}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
         "color": "#e8e0c8",
@@ -682,7 +689,7 @@
       },
       {
         "type": "expression",
-        "id": "91",
+        "id": "92",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -691,7 +698,7 @@
       },
       {
         "type": "expression",
-        "id": "92",
+        "id": "93",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -701,7 +708,7 @@
       },
       {
         "type": "expression",
-        "id": "93",
+        "id": "94",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -711,7 +718,7 @@
       },
       {
         "type": "expression",
-        "id": "94",
+        "id": "95",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -721,7 +728,7 @@
       },
       {
         "type": "expression",
-        "id": "95",
+        "id": "96",
         "latex": "\\left(64-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",

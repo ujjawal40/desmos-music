@@ -96,7 +96,7 @@ def test_swung_drum_cells_start_on_the_late_hits():
 
 def test_glide_and_offset():
     ls = latexes(build_state(song(seq="A3 E4", glide=0.2, offset=4)))
-    assert "\\max" in get(ls, "v_{a}") and "D_{a}" in get(ls, "v_{a}")
+    assert "b_{a}" in get(ls, "v_{a}") and "D_{a}" in get(ls, "v_{a}")
     assert get(ls, "D_{a}") == "D_{a}=\\left[0,-7\\right]"
     assert "x-4" in get(ls, "i_{a}")
 
@@ -326,3 +326,9 @@ def test_dynamics_ramps_are_written_short():
     d = _dynamics_latex([[0, 0], [8, 1], [64, 1], [72, 0]])
     assert "x<8:0.125x," in d and "x<72:1-0.125\\left(x-64\\right)" in d
     assert "+-" not in d and "0+" not in d
+
+
+def test_glide_ramp_lives_in_a_helper():
+    ls = latexes(build_state(song(seq="A3 E4", glide=0.2)))
+    assert "b_{a}\\left(x\\right)" in get(ls, "v_{a}") and "\\max" not in get(ls, "v_{a}")
+    assert get(ls, "b_{a}").startswith("b_{a}\\left(x\\right)=\\max\\left(0,1-")

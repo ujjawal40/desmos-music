@@ -15,7 +15,7 @@
     "list": [
       {
         "type": "text",
-        "id": "24",
+        "id": "25",
         "text": "Tutorial 5 — sections and dynamics\nSections name stretches of time. 'in' wraps a voice in a condition like {8 ≤ x < 32: ...}; 'dynamics' draws a volume line (d_drone in settings). The playhead loops at the end.\nSections: quiet (0–8) → loud (8–24) → fade (24–32)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
       },
       {
@@ -36,26 +36,26 @@
       },
       {
         "type": "expression",
-        "id": "12",
-        "latex": "v_{chant}\\left(x\\right)=\\left\\{8\\le x<32:\\frac{P_{chant}\\left[i_{chant}\\left(x\\right)\\right]+D_{chant}\\left[i_{chant}\\left(x\\right)\\right]\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-8,8\\right)-S_{chant}\\left[i_{chant}\\left(x\\right)\\right]}{0.25}\\right)}{12}\\right\\}",
+        "id": "13",
+        "latex": "v_{chant}\\left(x\\right)=\\left\\{8\\le x<32:\\frac{P_{chant}\\left[i_{chant}\\left(x\\right)\\right]+D_{chant}\\left[i_{chant}\\left(x\\right)\\right]b_{chant}\\left(x\\right)}{12}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "20",
+        "id": "21",
         "latex": "v_{drums}\\left(x\\right)=\\left\\{8\\le x<24:\\left\\{h_{drums}\\left(x\\right)<1:-1.9+1.2e^{-4h_{drums}\\left(x\\right)}\\right\\}\\right\\}",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "22",
+        "id": "23",
         "latex": "y=\\left[v_{drone}\\left(x+t\\right),v_{chant}\\left(x+t\\right),v_{drums}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
         "color": "#8a5a1c",
         "lineWidth": "3"
       },
       {
         "type": "expression",
-        "id": "23",
+        "id": "24",
         "latex": "\\operatorname{tone}\\left(B\\cdot2^{F\\left(t\\right)}\\cdot K,G\\left(t\\right)\\right)"
       },
       {
@@ -66,7 +66,7 @@
       },
       {
         "type": "expression",
-        "id": "25",
+        "id": "26",
         "latex": "B=293.6648",
         "slider": {
           "hardMin": true,
@@ -78,7 +78,7 @@
       },
       {
         "type": "expression",
-        "id": "26",
+        "id": "27",
         "latex": "S=1.1667",
         "slider": {
           "hardMin": true,
@@ -90,7 +90,7 @@
       },
       {
         "type": "expression",
-        "id": "27",
+        "id": "28",
         "latex": "L=8",
         "slider": {
           "hardMin": true,
@@ -101,7 +101,7 @@
       },
       {
         "type": "expression",
-        "id": "28",
+        "id": "29",
         "latex": "g_{drone}=0.3",
         "slider": {
           "hardMin": true,
@@ -114,7 +114,7 @@
       },
       {
         "type": "expression",
-        "id": "29",
+        "id": "30",
         "latex": "g_{chant}=0.25",
         "slider": {
           "hardMin": true,
@@ -127,7 +127,7 @@
       },
       {
         "type": "expression",
-        "id": "30",
+        "id": "31",
         "latex": "g_{drums}=0.6",
         "slider": {
           "hardMin": true,
@@ -200,80 +200,87 @@
       },
       {
         "type": "expression",
-        "id": "13",
-        "latex": "a_{chant}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-8,8\\right)-S_{chant}\\left[i_{chant}\\left(x\\right)\\right]}{0.25},\\max\\left(0.75,1-\\frac{0.25\\left(\\operatorname{mod}\\left(x-8,8\\right)-S_{chant}\\left[i_{chant}\\left(x\\right)\\right]-0.25\\right)}{0.4}\\right),\\frac{E_{chant}\\left[i_{chant}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x-8,8\\right)}{0.3}\\right)",
+        "id": "12",
+        "latex": "b_{chant}\\left(x\\right)=\\max\\left(0,1-\\frac{\\operatorname{mod}\\left(x-8,8\\right)-S_{chant}\\left[i_{chant}\\left(x\\right)\\right]}{0.25}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
         "id": "14",
+        "latex": "a_{chant}\\left(x\\right)=\\min\\left(1,\\frac{\\operatorname{mod}\\left(x-8,8\\right)-S_{chant}\\left[i_{chant}\\left(x\\right)\\right]}{0.25},\\max\\left(0.75,1-\\frac{0.25\\left(\\operatorname{mod}\\left(x-8,8\\right)-S_{chant}\\left[i_{chant}\\left(x\\right)\\right]-0.25\\right)}{0.4}\\right),\\frac{E_{chant}\\left[i_{chant}\\left(x\\right)\\right]-\\operatorname{mod}\\left(x-8,8\\right)}{0.3}\\right)",
+        "folderId": "settings",
+        "hidden": true
+      },
+      {
+        "type": "expression",
+        "id": "15",
         "latex": "H_{chant}=\\left[1,2,3,4,5\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "15",
+        "id": "16",
         "latex": "W_{chant}=\\left[0.3279,0.2623,0.1967,0.1311,0.082\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "16",
+        "id": "17",
         "latex": "C_{chant}=\\left[0,0,0,0,0\\right]",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "17",
+        "id": "18",
         "latex": "O_{drums}=\\left[0,0,0,1.5,2,2,3,3\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "18",
+        "id": "19",
         "latex": "A_{drums}=\\left[1,1,1,0.6,1,1,0.6,0.6\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "19",
+        "id": "20",
         "latex": "h_{drums}\\left(x\\right)=\\operatorname{mod}\\left(x,4\\right)-O_{drums}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,4\\right)\\right)+1\\right]",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "21",
+        "id": "22",
         "latex": "a_{drums}\\left(x\\right)=A_{drums}\\left[\\operatorname{floor}\\left(2\\operatorname{mod}\\left(x,4\\right)\\right)+1\\right]\\max\\left(0,1-\\frac{h_{drums}\\left(x\\right)}{1}\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "31",
+        "id": "32",
         "latex": "F\\left(x\\right)=\\operatorname{join}\\left(v_{drone}\\left(x\\right)+C_{drone},v_{chant}\\left(x\\right)+C_{chant},v_{drums}\\left(x\\right)\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "32",
+        "id": "33",
         "latex": "K=\\operatorname{join}\\left(H_{drone},H_{chant},1\\right)",
         "folderId": "settings"
       },
       {
         "type": "expression",
-        "id": "33",
+        "id": "34",
         "latex": "G\\left(x\\right)=\\operatorname{join}\\left(W_{drone}\\cdot g_{drone}\\cdot d_{drone}\\left(x\\right),W_{chant}\\cdot g_{chant}\\cdot a_{chant}\\left(x\\right),g_{drums}\\cdot a_{drums}\\left(x\\right)\\right)",
         "folderId": "settings",
         "hidden": true
       },
       {
         "type": "expression",
-        "id": "34",
+        "id": "35",
         "latex": "\\left(0,\\left[v_{drone}\\left(t\\right),v_{chant}\\left(t\\right),v_{drums}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
         "color": "#8a5a1c",
@@ -281,7 +288,7 @@
       },
       {
         "type": "expression",
-        "id": "35",
+        "id": "36",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -290,7 +297,7 @@
       },
       {
         "type": "expression",
-        "id": "36",
+        "id": "37",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -300,7 +307,7 @@
       },
       {
         "type": "expression",
-        "id": "37",
+        "id": "38",
         "latex": "\\left(8-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -310,7 +317,7 @@
       },
       {
         "type": "expression",
-        "id": "38",
+        "id": "39",
         "latex": "\\left(24-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
