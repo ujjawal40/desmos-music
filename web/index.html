@@ -27,7 +27,7 @@
     <code id="pos">–</code>
     <label title="Reload the graph when build/ changes (run: python -m desmos_music watch)"><input type="checkbox" id="live" /> live</label>
     <button id="copy" title="Copy the Calc.setState(...) script to paste into the console on desmos.com">Copy for desmos.com</button>
-    <span>Space = play/pause. No sound? Click the speaker icon above the expression list.</span>
+    <span>Space = play/pause, R = restart. No sound? Click the speaker icon above the expression list.</span>
   </header>
   <div id="about"></div>
   <div id="calc"></div>
@@ -105,10 +105,14 @@
       calc.setExpression({ id: 'playhead', latex: 't=0' });
     };
     document.addEventListener('keydown', (e) => {
-      // Space toggles playback unless the user is typing in Desmos or a control.
-      if (e.code !== 'Space' || e.target.closest('.dcg-container, input, select, textarea, button')) return;
-      e.preventDefault();
-      setPlaying(!isPlaying());
+      // Space toggles playback and R restarts, unless the user is typing in Desmos or a control.
+      if (e.target.closest('.dcg-container, input, select, textarea, button')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setPlaying(!isPlaying());
+      } else if (e.code === 'KeyR' && !e.metaKey && !e.ctrlKey) {
+        calc.setExpression({ id: 'playhead', latex: 't=0' });
+      }
     });
     document.getElementById('copy').onclick = async () => {
       const name = document.getElementById('song').value;
