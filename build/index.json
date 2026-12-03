@@ -216,5 +216,12 @@
         "end": 32.0
       }
     ]
+  },
+  {
+    "name": "tutorial_6_by_hand",
+    "title": "Tutorial 6 — write it by hand, like the clip",
+    "description": "No seq or hits: every voice is a formula in x. h(x) = mod(x, 1) restarts every beat and w(x) = mod(x/4, 1) every bar. {h(x) < 0.3: ...} only sounds for the first 0.3 of each beat, and e^(-12h) makes it drop fast, which is how the clip's kick works. floor(4w) counts 0, 1, 2, 3 across the bar, so the bass steps up. Edit a formula in songs/tutorial_6_by_hand.json, rebuild, and watch the curve change.",
+    "length": 16,
+    "sections": []
   }
 ]
