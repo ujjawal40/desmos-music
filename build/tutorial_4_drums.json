@@ -62,8 +62,8 @@
       {
         "type": "text",
         "id": "17",
-        "folderId": "settings",
-        "text": "Tutorial 4 — drums\nDrums are fast pitch drops: X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+        "text": "Tutorial 4 — drums\nDrums are fast pitch drops: X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
+        "folderId": "settings"
       },
       {
         "type": "expression",

@@ -50,8 +50,8 @@
       {
         "type": "text",
         "id": "6",
-        "folderId": "settings",
-        "text": "Tutorial 1 — a drone\nOne voice, one number. y = -1 means one octave below B (A2). Change the timbre and detune, rebuild, and listen.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+        "text": "Tutorial 1 — a drone\nOne voice, one number. y = -1 means one octave below B (A2). Change the timbre and detune, rebuild, and listen.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
+        "folderId": "settings"
       },
       {
         "type": "expression",

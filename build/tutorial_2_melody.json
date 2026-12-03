@@ -50,8 +50,8 @@
       {
         "type": "text",
         "id": "9",
-        "folderId": "settings",
-        "text": "Tutorial 2 — a melody with seq\nEach token lasts one step; '-' holds, '.' rests, ':2' sets a duration in beats. Glide slides between touching notes.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+        "text": "Tutorial 2 — a melody with seq\nEach token lasts one step; '-' holds, '.' rests, ':2' sets a duration in beats. Glide slides between touching notes.\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
+        "folderId": "settings"
       },
       {
         "type": "expression",

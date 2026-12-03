@@ -116,8 +116,8 @@
       {
         "type": "text",
         "id": "42",
-        "folderId": "settings",
-        "text": "Docking (Interstellar-style, original)\nOriginal high-tension piece in C minor: a driving organ pulse over i–VI–III–VII, an octave-bouncing bass, a fast Shepard rise, taiko on the downbeats, then everything locks into one held chord. Time unit = 1 beat.\nSections: approach (0–16) → spin (16–48) → lock (48–56)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+        "text": "Docking (Interstellar-style, original)\nOriginal high-tension piece in C minor: a driving organ pulse over i–VI–III–VII, an octave-bouncing bass, a fast Shepard rise, taiko on the downbeats, then everything locks into one held chord. Time unit = 1 beat.\nSections: approach (0–16) → spin (16–48) → lock (48–56)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
+        "folderId": "settings"
       },
       {
         "type": "expression",

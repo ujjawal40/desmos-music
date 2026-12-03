@@ -62,8 +62,8 @@
       {
         "type": "text",
         "id": "16",
-        "folderId": "settings",
-        "text": "Tutorial 5 — sections and dynamics\nSections name stretches of time; 'in' picks where a voice plays; 'dynamics' draws a volume line. The playhead loops at the end.\nSections: quiet (0–8) → loud (8–24) → fade (24–32)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted)."
+        "text": "Tutorial 5 — sections and dynamics\nSections name stretches of time; 'in' picks where a voice plays; 'dynamics' draws a volume line. The playhead loops at the end.\nSections: quiet (0–8) → loud (8–24) → fade (24–32)\nPress ▶ on the ticker, then click the speaker icon above the list to unmute (Desmos starts muted).",
+        "folderId": "settings"
       },
       {
         "type": "expression",

@@ -271,3 +271,13 @@ def test_curves_can_be_one_coloured_line_per_voice():
     assert lines[0]["latex"].startswith("y=\\left[v_{a1}") and lines[1]["latex"].startswith("y=v_{b}")
     with pytest.raises(SongError, match="curves"):
         build_state({**s, "curves": "rainbow"})
+
+
+def test_note_can_sit_on_top():
+    s = song(latex="0")
+    items = build_state(s)["expressions"]["list"]
+    assert next(e for e in items if e["type"] == "text").get("folderId") == "settings"
+    s["note"] = "top"
+    assert build_state(s)["expressions"]["list"][0]["type"] == "text"
+    with pytest.raises(SongError, match="'note'"):
+        build_state({**s, "note": "side"})

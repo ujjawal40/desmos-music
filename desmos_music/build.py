@@ -48,7 +48,7 @@ PLAYHEAD_ID = "playhead"  # stable id so players can seek with setExpression
 TICK_MS = 50  # ticker step; Desmos fires roughly every 20ms at best
 RESERVED_HELPERS = {"t", "x", "y", "B", "S", "L", "e", "F", "K", "G"}  # F, K, G feed tone()
 KINDS = ("latex", "notes", "seq", "hits", "shepard")
-SONG_KEYS = {"title", "description", "curves", "base", "base_hz", "key", "bpm", "time_scale", "window",
+SONG_KEYS = {"title", "description", "curves", "note", "base", "base_hz", "key", "bpm", "time_scale", "window",
              "length", "sections", "helpers", "voices", "comment"}
 VOICE_KEYS = set(KINDS) | {"name", "key", "step", "loop", "offset", "in", "env", "timbre", "detune",
                            "glide", "vibrato", "transpose", "swing", "arp", "arp_step", "dynamics", "drum", "gain", "muted", "color", "comment"}
@@ -469,6 +469,8 @@ def validate(song: dict) -> None:
     if song.get("curves", "one") not in ("one", "voice"):
         raise SongError(f"'curves' must be 'one' (the clip: one line) or 'voice' (a coloured line each), "
                         f"got {song['curves']!r}")
+    if song.get("note", "settings") not in ("top", "settings"):
+        raise SongError(f"'note' must be 'top' or 'settings', got {song['note']!r}")
     helpers = song.get("helpers", {})
     for name in helpers:
         if len(name) != 1 or not name.isalpha() or name in RESERVED_HELPERS:
@@ -627,10 +629,15 @@ def build_state(song: dict) -> dict:
     plan = ""
     if sections:
         plan = "\nSections: " + " → ".join(f"{s} ({_fmt(a)}–{_fmt(b)})" for s, (a, b) in sections.items())
-    head = [{"type": "text", "id": nid(), "folderId": fid,
-             "text": f"{song['title']}\n{song.get('description', '')}{plan}\n"
-                     "Press ▶ on the ticker, then click the speaker icon above the list "
-                     "to unmute (Desmos starts muted)."}]
+    note = {"type": "text", "id": nid(),
+            "text": f"{song['title']}\n{song.get('description', '')}{plan}\n"
+                    "Press ▶ on the ticker, then click the speaker icon above the list "
+                    "to unmute (Desmos starts muted)."}
+    if song.get("note", "settings") == "top":  # tutorials: the explanation comes first
+        top.insert(0, note)
+        head = []
+    else:
+        head = [note]
     expr(f"B={_fmt(round(base_hz, 4))}", head,
          slider={"hardMin": True, "hardMax": True, "min": "55", "max": "880"})
     expr(f"S={_fmt(round(speed, 4))}", head,
