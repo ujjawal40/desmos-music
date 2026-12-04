@@ -25,7 +25,11 @@
         "start": 64.0,
         "end": 72.0
       }
-    ]
+    ],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "docking",
@@ -48,14 +52,22 @@
         "start": 48.0,
         "end": 56.0
       }
-    ]
+    ],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "dune_one",
     "title": "Dune — part one (after @measure_plan)",
     "description": "Recreation of the first section of the viral 'Dune soundtrack on a graphing calculator' clip. Pitch is in octaves relative to base_hz, so 1/12 = one semitone.",
     "length": null,
-    "sections": []
+    "sections": [],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "event_horizon",
@@ -83,14 +95,22 @@
         "start": 80.0,
         "end": 96.0
       }
-    ]
+    ],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "harvester",
     "title": "Harvester (Dune-style, original, hand-written)",
     "description": "Original piece written the way the clip is: three clocks (h = beat, w = 8-beat phrase, q = 32-beat cycle) and one short formula per voice. A low D drone, a Phrygian sway between D and Eb, a thumping machine pulse, a howl that bends up a half step and back, and a rising engine whine. Time unit = 1 beat.",
     "length": 32,
-    "sections": []
+    "sections": [],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "sietch",
@@ -118,7 +138,11 @@
         "start": 56.0,
         "end": 64.0
       }
-    ]
+    ],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "slingshot",
@@ -136,7 +160,11 @@
         "start": 16.0,
         "end": 32.0
       }
-    ]
+    ],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "tesseract",
@@ -164,35 +192,55 @@
         "start": 64.0,
         "end": 80.0
       }
-    ]
+    ],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "tutorial_1_drone",
     "title": "Tutorial 1 — a drone",
     "description": "One voice, one number: v_drone(x) = -1 means one octave below B (A2). The tone() line plays it; its harmonics are the K list in settings. Change the timbre and detune, rebuild, and listen.",
     "length": 16,
-    "sections": []
+    "sections": [],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "tutorial_2_melody",
     "title": "Tutorial 2 — a melody with seq",
     "description": "The seq string becomes P_tune in settings: one semitone per step (0 = A3, 3 = C4, 0/0 = rest). v_tune reads that list at the playhead. '-' holds, '.' rests, ':2' sets a duration in beats. Glide adds the D_tune list of slides.",
     "length": null,
-    "sections": []
+    "sections": [],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "tutorial_3_chords",
     "title": "Tutorial 3 — chords and arpeggios",
     "description": "Chord symbols like [A3m] become several voices (v_pad1, v_pad2, v_pad3), each with its own note list. The same chords with 'arp' become one moving line, v_arp.",
     "length": null,
-    "sections": []
+    "sections": [],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "tutorial_4_drums",
     "title": "Tutorial 4 — drums",
     "description": "Drums are written like the clip's kick: h = time since the last hit, pitch = bottom + top·e^(-decay·h). X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.",
     "length": null,
-    "sections": []
+    "sections": [],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "tutorial_5_sections",
@@ -215,13 +263,21 @@
         "start": 24.0,
         "end": 32.0
       }
-    ]
+    ],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   },
   {
     "name": "tutorial_6_by_hand",
     "title": "Tutorial 6 — write it by hand, like the clip",
     "description": "No seq or hits: every voice is a formula in x. h(x) = mod(x, 1) restarts every beat and w(x) = mod(x/4, 1) every bar. {h(x) < 0.3: ...} only sounds for the first 0.3 of each beat, and e^(-12h) makes it drop fast, which is how the clip's kick works. floor(4w) counts 0, 1, 2, 3 across the bar, so the bass steps up. Edit a formula in songs/tutorial_6_by_hand.json, rebuild, and watch the curve change.",
     "length": 16,
-    "sections": []
+    "sections": [],
+    "paper": {
+      "backgroundColor": "#16120d",
+      "textColor": "#c89a55"
+    }
   }
 ]

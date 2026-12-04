@@ -42,7 +42,7 @@ TEMPLATE = {
 
 def manifest_entry(path) -> dict:
     """What the player needs to know about a song without parsing its state."""
-    from .build import _sections
+    from .build import _sections, paper
 
     song = load_song(path)
     sections = _sections(song)
@@ -53,7 +53,9 @@ def manifest_entry(path) -> dict:
         "description": song.get("description", ""),
         "length": length,
         "sections": [{"name": n, "start": a, "end": b} for n, (a, b) in sections.items()],
+        "paper": paper(song),
     }
+
 
 
 STYLES = {
