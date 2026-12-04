@@ -347,3 +347,12 @@ def test_song_colours_are_checked():
     for key, bad in (("background", "black"), ("grid", "#fff"), ("bar", 0)):
         with pytest.raises(SongError, match=key):
             build_state({**s, key: bad})
+
+
+def paper_lines(state, colour="#c89a55"):
+    return [e for e in state["expressions"]["list"] if e.get("color") == colour and e.get("folderId")]
+
+
+def test_beat_lines_scroll_with_the_playhead():
+    lines = paper_lines(build_state(song(latex="0")))
+    assert "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)" in [e["latex"] for e in lines]

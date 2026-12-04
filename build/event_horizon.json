@@ -602,6 +602,15 @@
       {
         "type": "expression",
         "id": "80",
+        "latex": "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)",
+        "folderId": "settings",
+        "color": "#c89a55",
+        "lineWidth": "1",
+        "lineOpacity": "0.25"
+      },
+      {
+        "type": "expression",
+        "id": "81",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -610,7 +619,7 @@
       },
       {
         "type": "expression",
-        "id": "81",
+        "id": "82",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -620,7 +629,7 @@
       },
       {
         "type": "expression",
-        "id": "82",
+        "id": "83",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -630,7 +639,7 @@
       },
       {
         "type": "expression",
-        "id": "83",
+        "id": "84",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -640,7 +649,7 @@
       },
       {
         "type": "expression",
-        "id": "84",
+        "id": "85",
         "latex": "\\left(80-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",

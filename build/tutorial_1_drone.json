@@ -156,6 +156,15 @@
       {
         "type": "expression",
         "id": "18",
+        "latex": "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)",
+        "folderId": "settings",
+        "color": "#c89a55",
+        "lineWidth": "1",
+        "lineOpacity": "0.25"
+      },
+      {
+        "type": "expression",
+        "id": "19",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
