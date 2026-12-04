@@ -6,11 +6,12 @@
   <!-- Desmos API demo key: fine for local testing only. Get your own key for anything public: https://www.desmos.com/my-api -->
   <script src="https://www.desmos.com/api/v1.11/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
   <style>
-    html, body { margin: 0; height: 100%; background: #1d1a16; color: #f5e6c8; font-family: system-ui, sans-serif; }
+    :root { --paper: #1d1a16; --ink: #ffd27a; }
+    html, body { margin: 0; height: 100%; background: var(--paper); color: #f5e6c8; font-family: system-ui, sans-serif; }
     body { display: flex; flex-direction: column; overflow: hidden; }
-    header { padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    header { border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
     select, button { font: inherit; }
-    #pos { min-width: 16ch; color: #ffd27a; }
+    #pos { min-width: 16ch; color: var(--ink); }
     #calc { flex: 1; min-height: 0; position: relative; }
     #about { padding: 0 12px 8px; color: #c9b89a; font-size: 0.9em; }
     #about:empty { display: none; }
@@ -44,7 +45,11 @@
       document.getElementById('play').textContent = '▶ Play';
       // The song's note lives in the closed settings folder, so show it here.
       const song = songs.find((s) => s.name === name) || {};
-      if (song.paper) calc.updateSettings(song.paper);  // background and grid colours
+      if (song.paper) {  // background and grid colours; the page around the graph follows
+        calc.updateSettings(song.paper);
+        document.documentElement.style.setProperty('--paper', song.paper.backgroundColor);
+        document.documentElement.style.setProperty('--ink', song.paper.textColor);
+      }
       document.getElementById('about')
 .textContent = song.description || '';
     }
