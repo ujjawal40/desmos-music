@@ -1,5 +1,7 @@
 {
   "title": "Tutorial 2 — a melody with seq",
+  "background": "#121417",
+  "grid": "#8fa3b8",
   "note": "top",
   "description": "The seq string becomes P_tune in settings: one semitone per step (0 = A3, 3 = C4, 0/0 = rest). v_tune reads that list at the playhead. '-' holds, '.' rests, ':2' sets a duration in beats. Glide adds the D_tune list of slides.",
   "base": "A3",
