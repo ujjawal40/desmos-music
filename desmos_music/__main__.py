@@ -79,6 +79,7 @@ STYLES = {
     "interstellar": {
         "title": "Untitled", "description": "Space-organ starter: clock, pedal, arpeggio, pads.",
         "base": "A3", "key": "A3 minor", "bpm": 70, "window": 8,
+        "background": "#0b111b", "grid": "#7fa3c8",
         "sections": [{"name": "intro", "start": 0, "end": 16}, {"name": "build", "start": 16, "end": 48}],
         "voices": [
             {"name": "tick", "hits": "X . x . x . x .", "step": 0.5, "drum": "tick", "gain": 0.1},
@@ -93,6 +94,7 @@ STYLES = {
     "dune": {
         "title": "Untitled", "description": "Desert starter: drone, chant, war drums.",
         "base": "D4", "key": "D3 phrygian", "bpm": 64, "window": 8,
+        "background": "#1a130b", "grid": "#d4a259",
         "sections": [{"name": "intro", "start": 0, "end": 16}, {"name": "drums", "start": 16, "end": 48}],
         "voices": [
             {"name": "drone", "latex": "-2", "timbre": "reed", "detune": 9,

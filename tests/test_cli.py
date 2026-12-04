@@ -162,3 +162,9 @@ def test_watch_prints_lint_warnings_for_changed_songs(in_tmp, capsys):
         '{"title": "x", "base": "A3", "voices": [{"name": "a", "latex": "-5"}]}')
     rebuild_changed({})
     assert "! low.json: voice 'a' reaches" in capsys.readouterr().out
+
+
+def test_new_styles_come_with_their_own_paper(in_tmp):
+    for style, bg in (("interstellar", "#0b111b"), ("dune", "#1a130b")):
+        assert main(["new", style, "--style", style]) == 0
+        assert json.loads((in_tmp / "songs" / f"{style}.json").read_text())["background"] == bg
