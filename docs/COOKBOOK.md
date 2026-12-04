@@ -96,6 +96,22 @@ A little `swing` (0.55–0.6) makes it lurch rather than march.
 - Chord voices split their gain across their notes automatically, so a 3-note pad at `gain: 0.3` is as loud as a single voice at 0.3.
 - Above ~25 `tone()` calls the ticker can lag. Drop harmonics on inner voices first (`timbre: "sine"`).
 - Desmos's ticker fires every ~50 ms, so anything shorter than ~0.1 s (at your bpm) may be skipped. Keep drum `len` and `arp_step` above that.
+- Curves are drawn in the first voice's colour (or each voice's, with `"curves": "voice"`). On the dark paper, keep them light: `stats` warns below a contrast of 3.
+
+## Graph paper
+
+Each song sets its own paper. The grid has a line on every beat and every half octave (octaves brighter) and a faint band on every other bar; the beat lines and bands scroll with the music.
+
+| mood | `background` | `grid` |
+|---|---|---|
+| desert dusk (Arrakis) | `#1a130b` | `#d4a259` |
+| spice and rust (Harvester) | `#1b0f0a` | `#d0743c` |
+| deep space (Event Horizon) | `#07070d` | `#8c7bd6` |
+| teal void (Tesseract) | `#071316` | `#5fb3b3` |
+| navy (Slingshot) | `#0b111b` | `#7fa3c8` |
+| graphite (tutorials) | `#121417` | `#8fa3b8` |
+
+`"bar": 3` makes the bands three beats wide, for music in 3/4.
 
 ## Write it like the clip
 
