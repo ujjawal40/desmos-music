@@ -1,5 +1,7 @@
 {
   "title": "Event Horizon (Interstellar-style, original)",
+  "background": "#07070d",
+  "grid": "#8c7bd6",
   "description": "Original piece in the style of a space-film organ score: a ticking clock, a swelling pipe-organ drone, an A-minor eighth-note ostinato (i–VI–iv–V), then pads, bass and a slow melody. Time unit = 1 beat.",
   "base": "A3",
   "bpm": 72,
