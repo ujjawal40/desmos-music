@@ -1,5 +1,7 @@
 {
   "title": "Dune — part one (after @measure_plan)",
+  "background": "#14110c",
+  "grid": "#e0b060",
   "description": "Recreation of the first section of the viral 'Dune soundtrack on a graphing calculator' clip. Pitch is in octaves relative to base_hz, so 1/12 = one semitone.",
   "base_hz": 220,
   "time_scale": 1.0,
