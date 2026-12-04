@@ -47,10 +47,12 @@ NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*$")
 COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 PLAYHEAD_ID = "playhead"  # stable id so players can seek with setExpression
 TICK_MS = 50  # ticker step; Desmos fires roughly every 20ms at best
+BACKGROUND = "#16120d"  # graph paper: a dark, warm desert night
+GRID = "#c89a55"  # beat and pitch lines, and the bar bands
 RESERVED_HELPERS = {"t", "x", "y", "B", "S", "L", "e", "F", "K", "G"}  # F, K, G feed tone()
 KINDS = ("latex", "notes", "seq", "hits", "shepard")
 SONG_KEYS = {"title", "description", "curves", "note", "base", "base_hz", "key", "bpm", "time_scale", "window",
-             "length", "sections", "helpers", "voices", "comment"}
+             "length", "sections", "helpers", "voices", "comment", "background", "grid", "bar"}
 VOICE_KEYS = set(KINDS) | {"name", "key", "step", "loop", "offset", "in", "env", "timbre", "detune",
                            "glide", "vibrato", "transpose", "swing", "arp", "arp_step", "dynamics", "drum", "gain", "muted", "color", "comment"}
 
@@ -513,7 +515,10 @@ def validate(song: dict) -> None:
     if song.get("curves", "one") not in ("one", "voice"):
         raise SongError(f"'curves' must be 'one' (the clip: one line) or 'voice' (a coloured line each), "
                         f"got {song['curves']!r}")
-    for key in ("window", "bpm", "time_scale", "length"):
+    for key in ("background", "grid"):
+        if key in song and not COLOR_RE.match(str(song[key])):
+            raise SongError(f"'{key}' must be a colour like #16120d, got {song[key]!r}")
+    for key in ("window", "bpm", "time_scale", "length", "bar"):
         if key in song and not (_is_num(song[key]) and song[key] > 0):
             raise SongError(f"'{key}' must be a positive number, got {song[key]!r}")
     if song.get("note", "settings") not in ("top", "settings"):
@@ -766,7 +771,19 @@ def build_state(song: dict) -> dict:
     }
 
 
+def theme(song: dict) -> dict:
+    """Colours for the graph paper (Desmos' backgroundColor and textColor)."""
+    return {"background": song.get("background", BACKGROUND), "grid": song.get("grid", GRID)}
+
+
+def paper(song: dict) -> dict:
+    """theme() as Desmos calculator settings."""
+    th = theme(song)
+    return {"backgroundColor": th["background"], "textColor": th["grid"]}
+
+
 def tone_count(song: dict) -> int:
+
     """How many oscillators the tone() list asks Desmos for."""
     base_hz = base_frequency(song)
     song_key = parse_key(song["key"]) if "key" in song else None

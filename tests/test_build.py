@@ -337,3 +337,13 @@ def test_glide_ramp_lives_in_a_helper():
 def test_unit_drum_drop_has_no_coefficient():
     v = get(latexes(build_state(song(hits="x.x.", step=0.5, drum="tom"))), "v_{a}")
     assert "+e^{-6h_{a}" in v and "1e^" not in v
+
+
+def test_song_colours_are_checked():
+    from desmos_music.build import paper
+    s = song(latex="0")
+    assert paper(s) == {"backgroundColor": "#16120d", "textColor": "#c89a55"}
+    assert paper({**s, "background": "#000000"})["backgroundColor"] == "#000000"
+    for key, bad in (("background", "black"), ("grid", "#fff"), ("bar", 0)):
+        with pytest.raises(SongError, match=key):
+            build_state({**s, key: bad})
