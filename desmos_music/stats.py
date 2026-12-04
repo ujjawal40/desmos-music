@@ -110,6 +110,17 @@ def song_stats(song: dict) -> dict:
 MAX_TONES = 32
 MAX_GAIN = 1.8
 MAX_LINE = 120  # characters of plain text; the clip's lines are all far shorter
+MIN_CONTRAST = 3.0  # WCAG's floor for graphics; below it a curve fades into the paper
+
+
+def contrast(a: str, b: str) -> float:
+    """WCAG contrast ratio between two #rrggbb colours (1 to 21)."""
+    def lum(c: str) -> float:
+        ch = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in ch)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
 
 
 def lint(song: dict) -> list[str]:
@@ -145,8 +156,15 @@ def lint(song: dict) -> list[str]:
         call = f"{name}\\left("
         if not any(call in text for text in used_in if text is not own):
             warns.append(f"helper '{name}' is never used")
+    from .build import theme
     from .pretty import latex_to_text
+    paper = theme(song)["background"]
     for e in build_state(song)["expressions"]["list"]:
+        if "folderId" not in e and e.get("latex", "").startswith("y="):
+            ratio = contrast(e["color"], paper)
+            if ratio < MIN_CONTRAST:
+                warns.append(f"curve colour {e['color']} is hard to see on the background {paper} "
+                             f"(contrast {ratio:.1f}, aim for {MIN_CONTRAST:g}+); pick a lighter colour")
         latex = e.get("latex", "")
         if "folderId" not in e and latex.startswith("v_"):
             text = latex_to_text(latex)

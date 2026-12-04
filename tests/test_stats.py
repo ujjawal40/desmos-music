@@ -97,3 +97,18 @@ def test_lint_unused_helper():
     warns = lint(s)
     assert "helper 'q' is never used" in warns
     assert "helper 'w' is never used" in warns and not any("'h'" in w for w in warns)
+
+
+def test_contrast_ratio():
+    from desmos_music.stats import contrast
+    assert round(contrast("#000000", "#ffffff")) == 21
+    assert contrast("#777777", "#777777") == 1
+
+
+def test_lint_dark_curve_on_dark_paper():
+    from desmos_music.stats import lint
+    song = {"title": "t", "base": "A3", "background": "#101010",
+            "voices": [{"name": "a", "latex": "0", "color": "#202020"}]}
+    assert any("hard to see" in w for w in lint(song))
+    song["voices"][0]["color"] = "#f0d0a0"
+    assert not any("hard to see" in w for w in lint(song))
