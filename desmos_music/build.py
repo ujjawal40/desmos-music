@@ -746,7 +746,7 @@ def build_state(song: dict) -> dict:
     # scroll with the music, like the curves.
     grid = theme(song)["grid"]
     expr("x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)", settings,
-         color=grid, lineWidth="1", lineOpacity="0.25")
+         color=grid, lineWidth="1", lineOpacity="0.18")
     expr("y=\\frac{\\left[-7...8\\right]-0.5}{2}", settings, color=grid, lineWidth="1", lineOpacity="0.15")
     expr("y=\\left[-4...4\\right]", settings, color=grid, lineWidth="1.5", lineOpacity="0.4")
 
