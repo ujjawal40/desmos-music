@@ -112,3 +112,12 @@ def test_lint_dark_curve_on_dark_paper():
     assert any("hard to see" in w for w in lint(song))
     song["voices"][0]["color"] = "#f0d0a0"
     assert not any("hard to see" in w for w in lint(song))
+
+
+def test_every_bundled_curve_is_easy_to_see():
+    import json
+    from conftest import ROOT
+    from desmos_music.stats import lint
+    for path in sorted((ROOT / "songs").glob("*.json")):
+        song = json.loads(path.read_text())
+        assert not [w for w in lint(song) if "hard to see" in w], path
