@@ -1,5 +1,7 @@
 {
   "title": "Tutorial 5 — sections and dynamics",
+  "background": "#121417",
+  "grid": "#8fa3b8",
   "note": "top",
   "description": "Sections name stretches of time. 'in' wraps a voice in a condition like {8 ≤ x < 32: ...}; 'dynamics' draws a volume line (d_drone in settings). The playhead loops at the end.",
   "base": "D4",
@@ -12,7 +14,7 @@
   ],
   "voices": [
     {"name": "drone", "latex": "-2", "timbre": "reed", "dynamics": [[0, 0.3], [8, 1], [24, 1], [32, 0]],
-     "gain": 0.3, "color": "#8a5a1c"},
+     "gain": 0.3, "color": "#e0a458"},
     {"name": "chant", "seq": "^1:3 ^b2 ^1:2 ^7,:2", "in": ["loud", "fade"], "offset": 8, "env": "voice",
      "timbre": "brass", "glide": 0.25, "gain": 0.25, "color": "#c47f1a"},
     {"name": "drums", "hits": "X . . x X . x .", "step": 0.5, "drum": "taiko", "in": "loud",
