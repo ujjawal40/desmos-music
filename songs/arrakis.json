@@ -1,5 +1,7 @@
 {
   "title": "Arrakis (Dune-style, original)",
+  "background": "#1a130b",
+  "grid": "#d4a259",
   "description": "Original piece in the style of a desert-epic score: a beating low D drone, a throat-sung Phrygian chant (D–Eb), war drums, a sliding vocal wail and a sandworm riser. Time unit = 1 beat.",
   "base": "D4",
   "bpm": 66,
@@ -18,7 +20,7 @@
       "detune": 9,
       "dynamics": [[0, 0], [8, 1], [64, 1], [72, 0]],
       "gain": 0.25,
-      "color": "#8a5a1c"
+      "color": "#e0a458"
     },
     {
       "name": "fifth",
