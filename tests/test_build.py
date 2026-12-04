@@ -363,3 +363,10 @@ def test_beat_lines_scroll_with_the_playhead():
 def test_pitch_lines_every_half_octave():
     lines = [e["latex"] for e in paper_lines(build_state(song(latex="0")))]
     assert "y=\\frac{\\left[-8...8\\right]}{2}" in lines
+
+
+def test_bar_bands_follow_the_bar_length():
+    lines = [e["latex"] for e in paper_lines(build_state(song(latex="0")))]
+    assert "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4" in lines
+    lines = [e["latex"] for e in paper_lines(build_state({**song(latex="0"), "bar": 3}))]
+    assert "\\operatorname{mod}\\left(x+t,2\\cdot 3\\right)<3" in lines

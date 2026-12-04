@@ -312,6 +312,15 @@
       {
         "type": "expression",
         "id": "39",
+        "latex": "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4",
+        "folderId": "settings",
+        "color": "#c89a55",
+        "fillOpacity": "0.07",
+        "lineOpacity": "0"
+      },
+      {
+        "type": "expression",
+        "id": "40",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -320,7 +329,7 @@
       },
       {
         "type": "expression",
-        "id": "40",
+        "id": "41",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -330,7 +339,7 @@
       },
       {
         "type": "expression",
-        "id": "41",
+        "id": "42",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",

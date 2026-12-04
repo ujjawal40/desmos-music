@@ -338,6 +338,15 @@
       {
         "type": "expression",
         "id": "43",
+        "latex": "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4",
+        "folderId": "settings",
+        "color": "#c89a55",
+        "fillOpacity": "0.07",
+        "lineOpacity": "0"
+      },
+      {
+        "type": "expression",
+        "id": "44",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
