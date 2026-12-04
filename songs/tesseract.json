@@ -1,5 +1,7 @@
 {
   "title": "Tesseract (Interstellar-style, original)",
+  "background": "#071316",
+  "grid": "#5fb3b3",
   "description": "Original space-organ piece in E minor: an off-kilter clock (3+3+2), an organ 'pulse' arpeggio over i–VI–III–VII, a Shepard tone that never stops rising, then a quiet bell line. Time unit = 1 beat.",
   "base": "E3",
   "key": "E3 minor",
