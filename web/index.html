@@ -44,7 +44,9 @@
       document.getElementById('play').textContent = '▶ Play';
       // The song's note lives in the closed settings folder, so show it here.
       const song = songs.find((s) => s.name === name) || {};
-      document.getElementById('about').textContent = song.description || '';
+      if (song.paper) calc.updateSettings(song.paper);  // background and grid colours
+      document.getElementById('about')
+.textContent = song.description || '';
     }
     let songs = [];
     // calc.setState() disconnects HelperExpressions, so every setState goes
