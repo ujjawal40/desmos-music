@@ -824,5 +824,7 @@ def build_file(song_path: Path, out_dir: Path) -> list[Path]:
     console_path.write_text(
         "// Paste into the browser console on https://www.desmos.com/calculator\n"
         f"Calc.setState({json.dumps(state, ensure_ascii=False)});\n"
+        f"Calc.updateSettings({json.dumps(paper(song))});\n"
+
     )
     return [json_path, console_path]
