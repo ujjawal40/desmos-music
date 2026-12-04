@@ -62,6 +62,9 @@ Time is in **beats** (set `bpm`), pitch is in note names or semitones, and every
   "base": "A3",            // B = this note's frequency (or "base_hz": 220)
   "bpm": 72,               // or "time_scale": units per second
   "window": 8,             // beats of history drawn behind the playhead
+  "background": "#16120d", // graph paper colour (optional)
+  "grid": "#c89a55",       // grid lines and bar bands (optional)
+  "bar": 4,                // beats per bar band (optional)
   "curves": "one",         // "one" y=[...] line like the clip, or "voice" for a coloured line each
   "note": "settings",      // where the title/description note goes: "settings" or "top"
   "helpers": {"h": "\\operatorname{mod}\\left(x,1\\right)"},   // your own clocks, used by latex voices
