@@ -652,7 +652,7 @@
         "id": "86",
         "latex": "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "lineWidth": "1",
         "lineOpacity": "0.18"
       },
@@ -661,7 +661,7 @@
         "id": "87",
         "latex": "y=\\frac{\\left[-7...8\\right]-0.5}{2}",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "lineWidth": "1",
         "lineOpacity": "0.15"
       },
@@ -670,7 +670,7 @@
         "id": "88",
         "latex": "y=\\left[-4...4\\right]",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "lineWidth": "1.5",
         "lineOpacity": "0.4"
       },
@@ -679,7 +679,7 @@
         "id": "89",
         "latex": "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "fillOpacity": "0.07",
         "lineOpacity": "0"
       },
@@ -688,7 +688,7 @@
         "id": "90",
         "latex": "x=0",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "lineStyle": "DASHED",
         "lineOpacity": "0.6"
       },
@@ -697,7 +697,7 @@
         "id": "91",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "label": "wind",
         "showLabel": true,
         "pointSize": "6"
@@ -707,7 +707,7 @@
         "id": "92",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "label": "gathering",
         "showLabel": true,
         "pointSize": "6"
@@ -717,7 +717,7 @@
         "id": "93",
         "latex": "\\left(40-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "label": "rite",
         "showLabel": true,
         "pointSize": "6"
@@ -727,7 +727,7 @@
         "id": "94",
         "latex": "\\left(56-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#b07a4a",
         "label": "dusk",
         "showLabel": true,
         "pointSize": "6"

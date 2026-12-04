@@ -1,5 +1,7 @@
 {
   "title": "Sietch (Dune-style, original)",
+  "background": "#120e0c",
+  "grid": "#b07a4a",
   "description": "Original desert piece in D double-harmonic: a falling Shepard 'wind', a beating reed drone, a chant with ghost notes, swung taiko, a braam at the start of the rite, and a sliding wail. Time unit = 1 beat.",
   "base": "D4",
   "key": "D3 double_harmonic",
