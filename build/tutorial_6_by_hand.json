@@ -226,15 +226,24 @@
       {
         "type": "expression",
         "id": "27",
-        "latex": "y=\\frac{\\left[-8...8\\right]}{2}",
+        "latex": "y=\\frac{\\left[-7...8\\right]-0.5}{2}",
         "folderId": "settings",
         "color": "#c89a55",
         "lineWidth": "1",
-        "lineOpacity": "0.25"
+        "lineOpacity": "0.15"
       },
       {
         "type": "expression",
         "id": "28",
+        "latex": "y=\\left[-4...4\\right]",
+        "folderId": "settings",
+        "color": "#c89a55",
+        "lineWidth": "1.5",
+        "lineOpacity": "0.4"
+      },
+      {
+        "type": "expression",
+        "id": "29",
         "latex": "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4",
         "folderId": "settings",
         "color": "#c89a55",
@@ -243,7 +252,7 @@
       },
       {
         "type": "expression",
-        "id": "29",
+        "id": "30",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",

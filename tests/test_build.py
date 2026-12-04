@@ -360,9 +360,11 @@ def test_beat_lines_scroll_with_the_playhead():
     assert "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)" in [e["latex"] for e in lines]
 
 
-def test_pitch_lines_every_half_octave():
-    lines = [e["latex"] for e in paper_lines(build_state(song(latex="0")))]
-    assert "y=\\frac{\\left[-8...8\\right]}{2}" in lines
+def test_pitch_lines_every_half_octave_with_stronger_octaves():
+    lines = {e["latex"]: e for e in paper_lines(build_state(song(latex="0")))}
+    half, octave = lines["y=\\frac{\\left[-7...8\\right]-0.5}{2}"], lines["y=\\left[-4...4\\right]"]
+    assert float(octave["lineOpacity"]) > float(half["lineOpacity"])
+
 
 
 def test_bar_bands_follow_the_bar_length():
