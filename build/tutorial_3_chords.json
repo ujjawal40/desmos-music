@@ -329,6 +329,15 @@
       {
         "type": "expression",
         "id": "42",
+        "latex": "y=\\frac{\\left[-8...8\\right]}{2}",
+        "folderId": "settings",
+        "color": "#c89a55",
+        "lineWidth": "1",
+        "lineOpacity": "0.25"
+      },
+      {
+        "type": "expression",
+        "id": "43",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",

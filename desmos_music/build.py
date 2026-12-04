@@ -747,7 +747,9 @@ def build_state(song: dict) -> dict:
     grid = theme(song)["grid"]
     expr("x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)", settings,
          color=grid, lineWidth="1", lineOpacity="0.25")
-    expr("x=0", settings, color="#888888", lineStyle="DASHED", lineOpacity="0.4")
+    expr("y=\\frac{\\left[-8...8\\right]}{2}", settings, color=grid, lineWidth="1", lineOpacity="0.25")
+    expr("x=0"
+, settings, color="#888888", lineStyle="DASHED", lineOpacity="0.4")
 
     for sname, (a, _) in sections.items():
         expr(f"\\left({_fmt(a)}-t,2.6\\right)", settings, color="#888888", label=sname,

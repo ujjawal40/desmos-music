@@ -273,7 +273,9 @@ def test_voice_in_every_section_has_no_condition():
 def test_curves_can_be_one_coloured_line_per_voice():
     s = {"title": "x", "base": "A3", "curves": "voice", "voices": [
         {"name": "a", "seq": "A3+C4", "color": "#111111"}, {"name": "b", "latex": "0", "color": "#222222"}]}
-    lines = [e for e in build_state(s)["expressions"]["list"] if e.get("latex", "").startswith("y=")]
+    lines = [e for e in build_state(s)["expressions"]["list"]
+             if e.get("latex", "").startswith("y=") and "folderId" not in e]
+
     assert [e["color"] for e in lines] == ["#111111", "#222222"]
     assert lines[0]["latex"].startswith("y=\\left[v_{a1}") and lines[1]["latex"].startswith("y=v_{b}")
     with pytest.raises(SongError, match="curves"):
@@ -356,3 +358,8 @@ def paper_lines(state, colour="#c89a55"):
 def test_beat_lines_scroll_with_the_playhead():
     lines = paper_lines(build_state(song(latex="0")))
     assert "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)" in [e["latex"] for e in lines]
+
+
+def test_pitch_lines_every_half_octave():
+    lines = [e["latex"] for e in paper_lines(build_state(song(latex="0")))]
+    assert "y=\\frac{\\left[-8...8\\right]}{2}" in lines

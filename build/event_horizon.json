@@ -611,6 +611,15 @@
       {
         "type": "expression",
         "id": "81",
+        "latex": "y=\\frac{\\left[-8...8\\right]}{2}",
+        "folderId": "settings",
+        "color": "#c89a55",
+        "lineWidth": "1",
+        "lineOpacity": "0.25"
+      },
+      {
+        "type": "expression",
+        "id": "82",
         "latex": "x=0",
         "folderId": "settings",
         "color": "#888888",
@@ -619,7 +628,7 @@
       },
       {
         "type": "expression",
-        "id": "82",
+        "id": "83",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -629,7 +638,7 @@
       },
       {
         "type": "expression",
-        "id": "83",
+        "id": "84",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -639,7 +648,7 @@
       },
       {
         "type": "expression",
-        "id": "84",
+        "id": "85",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
@@ -649,7 +658,7 @@
       },
       {
         "type": "expression",
-        "id": "85",
+        "id": "86",
         "latex": "\\left(80-t,2.6\\right)",
         "folderId": "settings",
         "color": "#888888",
