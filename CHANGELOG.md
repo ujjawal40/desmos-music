@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Graph paper
+- Dark paper behind every graph (`"background"`) and a grid in the song's colour (`"grid"`): a line on every beat and every half octave, brighter octaves, and a faint band on every other bar (`"bar"`, default 4 beats). The beat lines and bands scroll with the music; the playhead line and section labels match.
+- Axis numbers are the grid colour mixed toward white, so they stay readable.
+- Every bundled song has its own palette: dusk sand, cave copper, rust, amber, violet, teal, steel, navy and graphite for the tutorials. Curves that were too dark on the new paper are lighter.
+- The player's page takes the song's colours, and the desmos.com console script sets the background too.
+- `stats` warns when a curve's contrast with the background is under 3. `new --style dune/interstellar` starts with a matching paper.
+
 ## 0.3.0 — 2026-12-02
 
 ### Clip-style graphs
