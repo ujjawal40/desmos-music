@@ -1,5 +1,7 @@
 {
   "title": "Docking (Interstellar-style, original)",
+  "background": "#0b1118",
+  "grid": "#8fb0cc",
   "description": "Original high-tension piece in C minor: a driving organ pulse over i–VI–III–VII, an octave-bouncing bass, a fast Shepard rise, taiko on the downbeats, then everything locks into one held chord. Time unit = 1 beat.",
   "base": "C4",
   "bpm": 100,

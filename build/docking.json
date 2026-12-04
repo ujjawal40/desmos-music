@@ -627,7 +627,7 @@
         "id": "83",
         "latex": "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "lineWidth": "1",
         "lineOpacity": "0.18"
       },
@@ -636,7 +636,7 @@
         "id": "84",
         "latex": "y=\\frac{\\left[-7...8\\right]-0.5}{2}",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "lineWidth": "1",
         "lineOpacity": "0.15"
       },
@@ -645,7 +645,7 @@
         "id": "85",
         "latex": "y=\\left[-4...4\\right]",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "lineWidth": "1.5",
         "lineOpacity": "0.4"
       },
@@ -654,7 +654,7 @@
         "id": "86",
         "latex": "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "fillOpacity": "0.07",
         "lineOpacity": "0"
       },
@@ -663,7 +663,7 @@
         "id": "87",
         "latex": "x=0",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "lineStyle": "DASHED",
         "lineOpacity": "0.6"
       },
@@ -672,7 +672,7 @@
         "id": "88",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "label": "approach",
         "showLabel": true,
         "pointSize": "6"
@@ -682,7 +682,7 @@
         "id": "89",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "label": "spin",
         "showLabel": true,
         "pointSize": "6"
@@ -692,7 +692,7 @@
         "id": "90",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#8fb0cc",
         "label": "lock",
         "showLabel": true,
         "pointSize": "6"
