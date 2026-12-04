@@ -75,7 +75,7 @@
         "type": "expression",
         "id": "19",
         "latex": "y=\\left[v_{drone}\\left(x+t\\right),v_{sway}\\left(x+t\\right),v_{thump}\\left(x+t\\right),v_{howl}\\left(x+t\\right),v_{whine}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
-        "color": "#8a5a1c",
+        "color": "#f08a4b",
         "lineWidth": "3"
       },
       {
@@ -274,7 +274,7 @@
         "id": "33",
         "latex": "\\left(0,\\left[v_{drone}\\left(t\\right),v_{sway}\\left(t\\right),v_{thump}\\left(t\\right),v_{howl}\\left(t\\right),v_{whine}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
-        "color": "#8a5a1c",
+        "color": "#f08a4b",
         "pointSize": "12"
       },
       {
@@ -282,7 +282,7 @@
         "id": "34",
         "latex": "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#d0743c",
         "lineWidth": "1",
         "lineOpacity": "0.18"
       },
@@ -291,7 +291,7 @@
         "id": "35",
         "latex": "y=\\frac{\\left[-7...8\\right]-0.5}{2}",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#d0743c",
         "lineWidth": "1",
         "lineOpacity": "0.15"
       },
@@ -300,7 +300,7 @@
         "id": "36",
         "latex": "y=\\left[-4...4\\right]",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#d0743c",
         "lineWidth": "1.5",
         "lineOpacity": "0.4"
       },
@@ -309,7 +309,7 @@
         "id": "37",
         "latex": "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#d0743c",
         "fillOpacity": "0.07",
         "lineOpacity": "0"
       },
@@ -318,7 +318,7 @@
         "id": "38",
         "latex": "x=0",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#d0743c",
         "lineStyle": "DASHED",
         "lineOpacity": "0.6"
       }

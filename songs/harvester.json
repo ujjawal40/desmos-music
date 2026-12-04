@@ -1,5 +1,7 @@
 {
   "title": "Harvester (Dune-style, original, hand-written)",
+  "background": "#1b0f0a",
+  "grid": "#d0743c",
   "description": "Original piece written the way the clip is: three clocks (h = beat, w = 8-beat phrase, q = 32-beat cycle) and one short formula per voice. A low D drone, a Phrygian sway between D and Eb, a thumping machine pulse, a howl that bends up a half step and back, and a rising engine whine. Time unit = 1 beat.",
   "base": "D4",
   "bpm": 72,
@@ -12,7 +14,7 @@
   },
   "voices": [
     {"name": "drone", "comment": "D2, beating against a detuned copy.",
-     "latex": "-2", "timbre": "reed", "detune": 8, "gain": 0.22, "color": "#8a5a1c"},
+     "latex": "-2", "timbre": "reed", "detune": 8, "gain": 0.22, "color": "#f08a4b"},
     {"name": "sway", "comment": "D3 for four beats, Eb3 for four: the Phrygian half step.",
      "latex": "-1+\\frac{\\operatorname{floor}\\left(2w\\left(x\\right)\\right)}{12}",
      "timbre": "brass", "gain": 0.16, "color": "#c47f1a"},
