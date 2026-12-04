@@ -327,9 +327,9 @@
         "id": "40",
         "latex": "x=0",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "lineStyle": "DASHED",
-        "lineOpacity": "0.4"
+        "lineOpacity": "0.6"
       },
       {
         "type": "expression",

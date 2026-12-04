@@ -749,14 +749,10 @@ def build_state(song: dict) -> dict:
          color=grid, lineWidth="1", lineOpacity="0.18")
     expr("y=\\frac{\\left[-7...8\\right]-0.5}{2}", settings, color=grid, lineWidth="1", lineOpacity="0.15")
     expr("y=\\left[-4...4\\right]", settings, color=grid, lineWidth="1.5", lineOpacity="0.4")
-
     bar = _fmt(song.get("bar", 4))  # a faint band on every other bar
     expr(f"\\operatorname{{mod}}\\left(x+t,2\\cdot {bar}\\right)<{bar}", settings,
          color=grid, fillOpacity="0.07", lineOpacity="0")
-
-    expr("x=0"
-, settings, color="#888888", lineStyle="DASHED", lineOpacity="0.4")
-
+    expr("x=0", settings, color=grid, lineStyle="DASHED", lineOpacity="0.6")
     for sname, (a, _) in sections.items():
         expr(f"\\left({_fmt(a)}-t,2.6\\right)", settings, color=grid, label=sname,
              showLabel=True, pointSize="6")
