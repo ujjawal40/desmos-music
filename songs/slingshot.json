@@ -1,5 +1,7 @@
 {
   "title": "Slingshot (Interstellar-style, original, hand-written)",
+  "background": "#0b111b",
+  "grid": "#7fa3c8",
   "description": "Original piece written the way the clip is. c counts the chord (Am, F, Dm, E, one bar each), r is its root and m its third, both read from short lists. One formula plays the whole sixteenth-note organ arpeggio: root, third, fifth, octave. A clock ticks on the eighths, a pedal holds the root, and a high fifth swells in for the second cycle. Time unit = 1 beat.",
   "base": "A3",
   "bpm": 66,
@@ -18,7 +20,7 @@
   },
   "voices": [
     {"name": "tick", "comment": "A short click on every eighth note.",
-     "latex": "\\left\\{h\\left(x\\right)<0.08:3\\right\\}", "gain": 0.05, "color": "#e8e0c8"},
+     "latex": "\\left\\{h\\left(x\\right)<0.08:3\\right\\}", "gain": 0.05, "color": "#cfe3f7"},
     {"name": "pedal", "comment": "The chord root, an octave down.",
      "latex": "\\frac{r\\left(x\\right)-12}{12}", "timbre": "organ", "detune": 5,
      "dynamics": [[0, 0], [8, 1], [28, 1], [32, 0]], "gain": 0.2, "color": "#3e5f86"},

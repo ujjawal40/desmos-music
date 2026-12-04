@@ -81,7 +81,7 @@
         "type": "expression",
         "id": "23",
         "latex": "y=\\left[v_{tick}\\left(x+t\\right),v_{pedal}\\left(x+t\\right),v_{arp}\\left(x+t\\right),v_{swell}\\left(x+t\\right)\\right]\\left\\{-L<x<0\\right\\}",
-        "color": "#e8e0c8",
+        "color": "#cfe3f7",
         "lineWidth": "3"
       },
       {
@@ -288,7 +288,7 @@
         "id": "36",
         "latex": "\\left(0,\\left[v_{tick}\\left(t\\right),v_{pedal}\\left(t\\right),v_{arp}\\left(t\\right),v_{swell}\\left(t\\right)\\right]\\right)",
         "folderId": "settings",
-        "color": "#e8e0c8",
+        "color": "#cfe3f7",
         "pointSize": "12"
       },
       {
@@ -296,7 +296,7 @@
         "id": "37",
         "latex": "x=\\left[-L...1\\right]-\\operatorname{mod}\\left(t,1\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#7fa3c8",
         "lineWidth": "1",
         "lineOpacity": "0.18"
       },
@@ -305,7 +305,7 @@
         "id": "38",
         "latex": "y=\\frac{\\left[-7...8\\right]-0.5}{2}",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#7fa3c8",
         "lineWidth": "1",
         "lineOpacity": "0.15"
       },
@@ -314,7 +314,7 @@
         "id": "39",
         "latex": "y=\\left[-4...4\\right]",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#7fa3c8",
         "lineWidth": "1.5",
         "lineOpacity": "0.4"
       },
@@ -323,7 +323,7 @@
         "id": "40",
         "latex": "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#7fa3c8",
         "fillOpacity": "0.07",
         "lineOpacity": "0"
       },
@@ -332,7 +332,7 @@
         "id": "41",
         "latex": "x=0",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#7fa3c8",
         "lineStyle": "DASHED",
         "lineOpacity": "0.6"
       },
@@ -341,7 +341,7 @@
         "id": "42",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#7fa3c8",
         "label": "launch",
         "showLabel": true,
         "pointSize": "6"
@@ -351,7 +351,7 @@
         "id": "43",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#c89a55",
+        "color": "#7fa3c8",
         "label": "burn",
         "showLabel": true,
         "pointSize": "6"
