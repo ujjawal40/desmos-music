@@ -649,7 +649,7 @@
         "id": "85",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "clock",
         "showLabel": true,
         "pointSize": "6"
@@ -659,7 +659,7 @@
         "id": "86",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "orbit",
         "showLabel": true,
         "pointSize": "6"
@@ -669,7 +669,7 @@
         "id": "87",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "gravity",
         "showLabel": true,
         "pointSize": "6"
@@ -679,7 +679,7 @@
         "id": "88",
         "latex": "\\left(80-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "horizon",
         "showLabel": true,
         "pointSize": "6"

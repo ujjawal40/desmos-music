@@ -672,7 +672,7 @@
         "id": "88",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "approach",
         "showLabel": true,
         "pointSize": "6"
@@ -682,7 +682,7 @@
         "id": "89",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "spin",
         "showLabel": true,
         "pointSize": "6"
@@ -692,7 +692,7 @@
         "id": "90",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "lock",
         "showLabel": true,
         "pointSize": "6"

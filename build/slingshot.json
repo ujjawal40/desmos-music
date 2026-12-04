@@ -341,7 +341,7 @@
         "id": "42",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "launch",
         "showLabel": true,
         "pointSize": "6"
@@ -351,7 +351,7 @@
         "id": "43",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "burn",
         "showLabel": true,
         "pointSize": "6"

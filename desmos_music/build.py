@@ -758,7 +758,7 @@ def build_state(song: dict) -> dict:
 , settings, color="#888888", lineStyle="DASHED", lineOpacity="0.4")
 
     for sname, (a, _) in sections.items():
-        expr(f"\\left({_fmt(a)}-t,2.6\\right)", settings, color="#888888", label=sname,
+        expr(f"\\left({_fmt(a)}-t,2.6\\right)", settings, color=grid, label=sname,
              showLabel=True, pointSize="6")
 
     folder = {"type": "folder", "id": fid, "title": "settings", "collapsed": True}

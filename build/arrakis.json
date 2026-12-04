@@ -540,7 +540,7 @@
         "id": "68",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "dawn",
         "showLabel": true,
         "pointSize": "6"
@@ -550,7 +550,7 @@
         "id": "69",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "storm",
         "showLabel": true,
         "pointSize": "6"
@@ -560,7 +560,7 @@
         "id": "70",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "worm",
         "showLabel": true,
         "pointSize": "6"
@@ -570,7 +570,7 @@
         "id": "71",
         "latex": "\\left(64-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "settle",
         "showLabel": true,
         "pointSize": "6"

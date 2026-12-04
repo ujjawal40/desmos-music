@@ -336,7 +336,7 @@
         "id": "41",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "quiet",
         "showLabel": true,
         "pointSize": "6"
@@ -346,7 +346,7 @@
         "id": "42",
         "latex": "\\left(8-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "loud",
         "showLabel": true,
         "pointSize": "6"
@@ -356,7 +356,7 @@
         "id": "43",
         "latex": "\\left(24-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "fade",
         "showLabel": true,
         "pointSize": "6"

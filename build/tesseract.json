@@ -737,7 +737,7 @@
         "id": "97",
         "latex": "\\left(0-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "drift",
         "showLabel": true,
         "pointSize": "6"
@@ -747,7 +747,7 @@
         "id": "98",
         "latex": "\\left(16-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "fold",
         "showLabel": true,
         "pointSize": "6"
@@ -757,7 +757,7 @@
         "id": "99",
         "latex": "\\left(48-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "collapse",
         "showLabel": true,
         "pointSize": "6"
@@ -767,7 +767,7 @@
         "id": "100",
         "latex": "\\left(64-t,2.6\\right)",
         "folderId": "settings",
-        "color": "#888888",
+        "color": "#c89a55",
         "label": "return",
         "showLabel": true,
         "pointSize": "6"
