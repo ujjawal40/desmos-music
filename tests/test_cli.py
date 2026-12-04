@@ -24,7 +24,7 @@ def test_build_writes_manifest_and_console_script(in_tmp):
     assert [e["name"] for e in index] == ["one", "two"]
     js = (in_tmp / "build" / "one.console.js").read_text()
     assert js.splitlines()[1].startswith("Calc.setState(")
-    assert js.splitlines()[2] == 'Calc.updateSettings({"backgroundColor": "#16120d", "textColor": "#c89a55"});'
+    assert js.splitlines()[2] == 'Calc.updateSettings({"backgroundColor": "#16120d", "textColor": "#e1c7a2"});'
 
 
 def test_bad_song_exits_nonzero(in_tmp, capsys):

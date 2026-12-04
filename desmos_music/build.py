@@ -786,10 +786,17 @@ def theme(song: dict) -> dict:
     return {"background": song.get("background", BACKGROUND), "grid": song.get("grid", GRID)}
 
 
+def mix(a: str, b: str, amount: float) -> str:
+    """Blend two #rrggbb colours: 0 gives a, 1 gives b."""
+    ca, cb = (int(a[i:i + 2], 16) for i in (1, 3, 5)), (int(b[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(x + (y - x) * amount):02x}" for x, y in zip(ca, cb))
+
+
 def paper(song: dict) -> dict:
-    """theme() as Desmos calculator settings."""
+    """theme() as Desmos calculator settings. Axis numbers are the grid colour,
+    lightened so they stay readable on the dark paper."""
     th = theme(song)
-    return {"backgroundColor": th["background"], "textColor": th["grid"]}
+    return {"backgroundColor": th["background"], "textColor": mix(th["grid"], "#ffffff", 0.45)}
 
 
 def tone_count(song: dict) -> int:

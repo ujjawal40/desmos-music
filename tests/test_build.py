@@ -344,7 +344,7 @@ def test_unit_drum_drop_has_no_coefficient():
 def test_song_colours_are_checked():
     from desmos_music.build import paper
     s = song(latex="0")
-    assert paper(s) == {"backgroundColor": "#16120d", "textColor": "#c89a55"}
+    assert paper(s) == {"backgroundColor": "#16120d", "textColor": "#e1c7a2"}
     assert paper({**s, "background": "#000000"})["backgroundColor"] == "#000000"
     for key, bad in (("background", "black"), ("grid", "#fff"), ("bar", 0)):
         with pytest.raises(SongError, match=key):
@@ -372,3 +372,10 @@ def test_bar_bands_follow_the_bar_length():
     assert "\\operatorname{mod}\\left(x+t,2\\cdot 4\\right)<4" in lines
     lines = [e["latex"] for e in paper_lines(build_state({**song(latex="0"), "bar": 3}))]
     assert "\\operatorname{mod}\\left(x+t,2\\cdot 3\\right)<3" in lines
+
+
+def test_mix_blends_colours():
+    from desmos_music.build import mix
+    assert mix("#000000", "#ffffff", 0) == "#000000"
+    assert mix("#000000", "#ffffff", 1) == "#ffffff"
+    assert mix("#204060", "#ffffff", 0.5) == "#90a0b0"
