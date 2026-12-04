@@ -24,6 +24,7 @@ def test_build_writes_manifest_and_console_script(in_tmp):
     assert [e["name"] for e in index] == ["one", "two"]
     js = (in_tmp / "build" / "one.console.js").read_text()
     assert js.splitlines()[1].startswith("Calc.setState(")
+    assert js.splitlines()[2] == 'Calc.updateSettings({"backgroundColor": "#16120d", "textColor": "#c89a55"});'
 
 
 def test_bad_song_exits_nonzero(in_tmp, capsys):
@@ -136,6 +137,8 @@ def test_manifest_carries_the_description():
     from desmos_music.__main__ import manifest_entry
     e = manifest_entry(ROOT / "songs" / "arrakis.json")
     assert e["description"].startswith("Original piece")
+    assert set(e["paper"]) == {"backgroundColor", "textColor"}
+
 
 
 def test_new_clip_style_is_hand_written_and_lint_clean(in_tmp):
