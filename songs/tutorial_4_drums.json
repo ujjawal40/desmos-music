@@ -1,5 +1,7 @@
 {
   "title": "Tutorial 4 — drums",
+  "background": "#121417",
+  "grid": "#8fa3b8",
   "note": "top",
   "description": "Drums are written like the clip's kick: h = time since the last hit, pitch = bottom + top·e^(-decay·h). X is an accent, x a normal hit, . a rest. Try swing 0.6 on the toms.",
   "base": "A3",
